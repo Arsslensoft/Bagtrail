@@ -1,0 +1,38 @@
+Bagtrail keeps track of your trips, the bags in them and what is packed in each one, and has your back when a bag goes missing. It is free, needs no account and never goes online.
+
+<b>Pack</b>
+<ul>
+<li>Fill each bag item by item. Scan a barcode and Bagtrail names the product from its own list of about 57,500, or take a photo and it names the thing.</li>
+<li>Start from a template or a list suggested for your destination and season.</li>
+<li>Check that everything is coming back with you before you head home.</li>
+</ul>
+
+<b>Fly</b>
+<ul>
+<li>Scan your boarding pass to fill in the flight, and the airline's bag tag to save its number.</li>
+<li>See your flight on a split-flap departure board, in the app and in a widget.</li>
+<li>Check each bag against your airline's weight, size, liquids and battery rules.</li>
+</ul>
+
+<b>Cross borders</b>
+<ul>
+<li>Bagtrail checks what you packed against the rules of where you are going and lists what to declare or leave at home, with the official pages it comes from. 15 regions, such as the EU, the UK, the US, Canada, Australia and Japan.</li>
+<li>It works out your duty-free allowance, item by item.</li>
+</ul>
+The customs check is guidance, not legal advice. Confirm with the border agency before you travel.
+
+<b>Be ready if a bag goes missing</b>
+<ul>
+<li>Tag guard records each bag, its tag and the scale at the check-in desk, then seals and signs the record.</li>
+<li>The claim pack puts your items, their value, photos and receipts in one PDF, and tracks the deadlines.</li>
+<li>Print an "if found" tag: whoever scans it sees the contact details you chose.</li>
+</ul>
+
+<b>Private by design</b>
+<ul>
+<li>No account, no server, no ads and no tracking. The app doesn't even ask for the internet permission.</li>
+<li>Lock it with a PIN, and everything it keeps is encrypted.</li>
+<li>Save an encrypted backup, and send a trip or a bag to another phone as a file or a QR code.</li>
+</ul>
+
+Bagtrail is free software under the AGPLv3: https://github.com/Arsslensoft/Bagtrail
