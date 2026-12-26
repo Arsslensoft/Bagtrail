@@ -1,0 +1,13 @@
+# The rules of the Secret scan workflow (.github/workflows/secret-scan.yml): gitleaks' default
+# rules, with the files that hold made-up keys on purpose set aside.
+title = "Bagtrail gitleaks rules"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Keys made up for tag guard's tests: they seal nothing"
+paths = [
+  '''mobile/test/fixtures/tag_guard/''',
+  '''mobile/test/features/tag_guard/tag_guard_page_test\.dart''',
+]

@@ -1,0 +1,65 @@
+name: Set up Flutter
+description: >
+  Installs the Flutter SDK Bagtrail is built with, caches it and the pub cache (unless cache is
+  false), and resolves mobile/'s packages against the committed lockfile (--enforce-lockfile).
+
+inputs:
+  packages:
+    description: "Run flutter pub get --enforce-lockfile: true or false"
+    required: false
+    default: "true"
+  cache:
+    description: >
+      Restore and save the Flutter SDK and pub caches: true or false. A job that signs a release
+      sets false, so it runs nothing that another job could have written to a cache.
+    required: false
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    # The one place the Flutter version is named for CI. Keep it equal to
+    # mobile/tool/docker/flutter.sh.
+    # Flutter from its own repository at the release tag. flutter-action calls actions/cache by tag inside
+    # itself, and this repository runs only actions pinned to a commit, so it can't be used.
+    - name: Cache the Flutter SDK
+      id: sdk
+      if: inputs.cache == 'true'
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ runner.tool_cache }}/flutter-3.47.7
+        key: flutter-3.47.7-${{ runner.os }}-${{ runner.arch }}
+
+    - name: Flutter 3.47.7
+      shell: bash
+      env:
+        SDK: ${{ runner.tool_cache }}/flutter-3.47.7
+        HIT: ${{ steps.sdk.outputs.cache-hit }}
+      run: |
+        if [ "$HIT" != true ]; then
+          # GitHub drops a clone now and then: try three times before failing the job.
+          for attempt in 1 2 3; do
+            rm -rf "$SDK"
+            git clone --depth 1 --branch 3.47.7 https://github.com/flutter/flutter.git "$SDK" && break
+            [ "$attempt" = 3 ] && exit 1
+            echo "::warning::cloning Flutter failed (attempt $attempt of 3), retrying in $((attempt * 15))s"
+            sleep $((attempt * 15))
+          done
+        fi
+        echo "$SDK/bin" >> "$GITHUB_PATH"
+        "$SDK/bin/flutter" config --no-analytics >/dev/null
+        "$SDK/bin/flutter" --version
+
+    - name: Cache the pub packages
+      if: inputs.cache == 'true'
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.pub-cache
+        key: pub-${{ runner.os }}-${{ hashFiles('mobile/pubspec.lock') }}
+        restore-keys: pub-${{ runner.os }}-
+
+    - name: Packages
+      if: inputs.packages == 'true'
+      shell: bash
+      working-directory: mobile
+      run: flutter pub get --enforce-lockfile

@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+#
+# CodeRabbit reviews every pull request to main. Its comments come first; a maintainer decides.
+# The path instructions say what this repository holds itself to: CLAUDE.md and CONTRIBUTING.md.
+language: en-US
+early_access: false
+
+reviews:
+  profile: assertive
+  request_changes_workflow: true
+  high_level_summary: true
+  review_status: true
+  collapse_walkthrough: false
+  poem: false
+  sequence_diagrams: false
+  estimate_code_review_effort: false
+
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - main
+    ignore_title_keywords:
+      - "WIP"
+      - "chore(release):"
+    ignore_usernames:
+      - dependabot[bot]
+      - github-actions[bot]
+
+  # Not reviewed: lockfiles, data made by scripts, models, images and fonts, and the test fixtures.
+  path_filters:
+    - "!**/pubspec.lock"
+    - "!**/Podfile.lock"
+    - "!**/GeneratedPluginRegistrant.*"
+    - "!mobile/test/fixtures/**"
+    - "!mobile/assets/*.txt"
+    - "!mobile/assets/models/**"
+    - "!mobile/assets/fonts/**"
+    - "!mobile/assets/pdf_fonts/**"
+    - "!**/*.png"
+    - "!**/*.svg"
+    - "!LICENSE"
+    - "!LICENSES/**"
+    - "!CHANGELOG.md"
+
+  path_instructions:
+    - path: "**"
+      instructions: |
+        Bagtrail keeps people's trips, bags and belongings on their phone and never goes online.
+        Treat as HIGH severity, and say so first, anything that could open a connection, add a
+        network permission or a package made for one, send data anywhere the person didn't choose,
+        write their data to a log, or lose or fail to open what is already on their phone.
+        Don't comment on formatting: `dart format` decides it, with a page width of 140.
+        Commits follow Conventional Commits, one change per commit, with an
+        `Assisted-by: <model> via <tool>` footer (never `Co-Authored-By`) for AI work.
+        If a pull request mixes unrelated changes, ask for it to be split.
+
+    - path: "mobile/lib/features/{app_lock,backup,tag_guard}/**"
+      instructions: |
+        Encryption and evidence. Records, backups and tag guard's event chain written by earlier
+        versions must still open and verify: hashes are over canonical JSON, byte for byte.
+
+    - path: "mobile/assets/customs/**"
+      instructions: |
+        Rules people act on at a border. Each needs an official source and the date it was read
+        (docs/customs-rules.md). Ask for the source when one is missing.
+
+    - path: ".github/workflows/**"
+      instructions: |
+        Every action is pinned to a full commit SHA, permissions are the least that work, and
+        text from a pull request never goes into a script except through an environment variable.

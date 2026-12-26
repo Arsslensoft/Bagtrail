@@ -1,0 +1,107 @@
+name: Device tests
+
+# The tests in mobile/integration_test and the end-to-end flows in mobile/e2e, on an iOS simulator
+# and an Android emulator. They are slow, so they don't run on pull requests and aren't required:
+# start them from the Actions tab, or with `gh workflow run device-tests.yml`, before a release.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: device-tests-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  ios-simulator:
+    # Simulator builds are x86_64 only and run under Rosetta, on the newest
+    # iOS runtime the runner has (see tool/devices.sh).
+    runs-on: macos-15
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-flutter
+
+      - name: Xcode and Rosetta
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.3.app
+          sudo softwareupdate --install-rosetta --agree-to-license
+
+      - name: Maestro
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL -o maestro.zip https://github.com/mobile-dev-inc/maestro/releases/download/cli-2.11.0/maestro.zip
+          echo "5384593cb4e7a106489e75a821d157dd43f4e438df6bc308b72e82c685e1283a  maestro.zip" | shasum -a 256 -c
+          unzip -q maestro.zip
+          echo "$PWD/maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Test on the simulator
+        run: tool/simulator_test.sh ios
+
+      - name: End-to-end flows on the simulator
+        run: tool/e2e.sh ios
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: e2e-ios
+          path: mobile/build/e2e
+
+  android-emulator:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: ./.github/actions/setup-flutter
+
+      - name: Maestro
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL -o maestro.zip https://github.com/mobile-dev-inc/maestro/releases/download/cli-2.11.0/maestro.zip
+          echo "5384593cb4e7a106489e75a821d157dd43f4e438df6bc308b72e82c685e1283a  maestro.zip" | shasum -a 256 -c
+          unzip -q maestro.zip
+          echo "$PWD/maestro/bin" >> "$GITHUB_PATH"
+
+      # The emulator needs hardware acceleration, which needs access to KVM.
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Test on the emulator
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          working-directory: mobile
+          script: |
+            tool/simulator_test.sh android
+            tool/e2e.sh android
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: e2e-android
+          path: mobile/build/e2e

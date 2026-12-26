@@ -1,0 +1,300 @@
+name: CI
+
+# Checks the Flutter app in mobile/ on every pull request, on every push to main, in the merge
+# queue, and when started by hand from the Actions tab: formatting, analysis and the tests, the
+# Kotlin tests and lint, the release build of the Android app, and the Swift tests and an
+# unsigned release archive of the iOS app.
+#
+# The jobs are skipped, not removed, on a pull request that touches nothing they read, so this
+# workflow can be required without a path filter. Require only "CI gate": it is green when every
+# job it waits for passed or was skipped. A failed iOS job fails the gate too, unless the
+# repository variable CI_REQUIRE_IOS is set to "false".
+#
+# A newer run for the same pull request or branch cancels the one still going. A run started by
+# hand has a group of its own, so a push never cancels it. The tests that need a simulator or an
+# emulator are device-tests.yml's.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  merge_group:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  changes:
+    name: Changed paths
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+    outputs:
+      mobile: ${{ steps.filter.outputs.mobile }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      # Everything but a pull request runs every job. A pull request runs them when it touches the
+      # app, the workflows and actions under .github/, the scripts under tool/, or a document that
+      # names the pinned Flutter.
+      - id: filter
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          mobile=true
+          if [ "$EVENT" = pull_request ]; then
+            if files="$(git diff --name-only "$BASE...$HEAD")"; then
+              if grep -Eq '^(mobile/|\.github/|tool/|CONTRIBUTING\.md$)' <<<"$files"; then
+                mobile=true
+              else
+                mobile=false
+              fi
+            fi
+          fi
+          echo "mobile=$mobile" >> "$GITHUB_OUTPUT"
+          echo "Jobs that read mobile/ run: $mobile"
+
+  # mobile/pubspec.yaml's version is .release-please-manifest.json's, and a release raises the build
+  # number: release-please writes only the manifest, so its pull request fails here until the
+  # pubspec is edited.
+  version:
+    name: Release version
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: tool/ci/check_release_version.sh "$BASE"
+
+  format:
+    name: Format and analyze
+    needs: changes
+    if: needs.changes.outputs.mobile == 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: The pinned Flutter and its checksum
+        working-directory: .
+        run: node tool/ci/check_flutter_pin.mjs
+
+      - uses: ./.github/actions/setup-flutter
+
+      # The page width, 140, is in analysis_options.yaml's formatter section: never pass -l.
+      - name: Format
+        run: dart format --output=none --set-exit-if-changed lib test integration_test
+
+      - name: Analyze
+        run: flutter analyze
+
+  test:
+    name: Test (${{ matrix.shard }} of 2)
+    needs: changes
+    if: needs.changes.outputs.mobile == 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-flutter
+
+      - name: Test
+        run: flutter test --total-shards 2 --shard-index "$((SHARD - 1))"
+        env:
+          SHARD: ${{ matrix.shard }}
+
+  android-unit:
+    name: Android unit tests
+    needs: changes
+    if: needs.changes.outputs.mobile == 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-flutter
+
+      - name: Cache Gradle
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-unit-${{ hashFiles('mobile/android/**/*.gradle*', 'mobile/android/gradle/wrapper/gradle-wrapper.properties', 'mobile/pubspec.lock') }}
+          restore-keys: gradle-${{ runner.os }}-unit-
+
+      # gradlew and its wrapper jar are made by Flutter, not kept in git: --config-only writes them,
+      # and builds nothing.
+      - name: Kotlin tests and lint
+        working-directory: mobile/android
+        run: |
+          (cd .. && flutter build apk --config-only --debug)
+          JAVA_HOME="$JAVA_HOME_17_X64" ./gradlew :app:testDebugUnitTest :app:lintDebug
+
+      - name: Upload the test reports
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-unit-reports
+          path: mobile/build/app/reports
+          if-no-files-found: ignore
+          retention-days: 7
+
+  android-build:
+    name: Android build
+    needs: changes
+    if: needs.changes.outputs.mobile == 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-flutter
+
+      - name: Cache Gradle
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-build-${{ hashFiles('mobile/android/**/*.gradle*', 'mobile/android/gradle/wrapper/gradle-wrapper.properties', 'mobile/pubspec.lock') }}
+          restore-keys: gradle-${{ runner.os }}-build-
+
+      # R8 and ahead-of-time compilation run only in a release build, which a tag would otherwise be
+      # the first to make. Unsigned: there is no key here.
+      - name: Release build
+        run: JAVA_HOME="$JAVA_HOME_17_X64" flutter build apk --release --target-platform android-arm64
+
+      # The promise of docs/privacy.md: Android itself refuses the app any connection.
+      - name: The release build can't go online
+        run: ../tool/ci/check_offline_apk.sh build/app/outputs/flutter-apk/app-release.apk
+
+      # The libraries the release build ships, held to licences an AGPL-3.0-only program may carry.
+      - name: Check the Android libraries' licences
+        working-directory: mobile/android
+        run: |
+          JAVA_HOME="$JAVA_HOME_17_X64" ./gradlew -q :app:dependencies --configuration releaseRuntimeClasspath \
+            > "$RUNNER_TEMP/android-dependencies.txt"
+          node ../../tool/ci/check_gradle_licenses.mjs "$RUNNER_TEMP/android-dependencies.txt"
+
+  ios:
+    name: iOS tests
+    needs: changes
+    if: needs.changes.outputs.mobile == 'true'
+    runs-on: macos-26-intel
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-flutter
+
+      # Builds the pods, the app and the departure board widget for the simulator, unsigned. Xcode
+      # doesn't build the Pods-Runner framework Runner links on its own here, so its scheme is first.
+      - name: Build
+        run: |
+          flutter build ios --simulator --debug --no-codesign --config-only
+          xcodebuild -workspace ios/Runner.xcworkspace -scheme Pods-Runner -configuration Debug \
+            -sdk iphonesimulator SYMROOT="$PWD/build/ios" -quiet build
+          flutter build ios --simulator --debug --no-codesign
+
+      - name: Swift tests
+        working-directory: mobile/ios
+        run: |
+          iphone=$(xcrun simctl list devices available -j | python3 -c 'import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          print(next(d["udid"] for runtime, ds in devices.items() if "iOS" in runtime for d in ds if d["name"].startswith("iPhone")))')
+          # One simulator, started before the tests. Xcode would otherwise run them on several copies of it,
+          # and fails when a copy takes over 60 seconds to start, which happens on this machine.
+          xcrun simctl bootstatus "$iphone" -b
+          xcodebuild test -workspace Runner.xcworkspace -scheme Runner -only-testing:RunnerTests \
+            -parallel-testing-enabled NO \
+            -destination "id=$iphone,arch=x86_64" EXCLUDED_ARCHS=arm64 CODE_SIGNING_ALLOWED=NO \
+            SYMROOT="$PWD/../build/ios"
+
+      # The device build in release mode, as store.yml archives it, unsigned
+      - name: Release archive
+        run: |
+          flutter build ios --release --no-codesign --config-only
+          xcodebuild archive -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Bagtrail.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO -quiet
+
+  gate:
+    name: CI gate
+    if: always()
+    needs: [changes, version, format, test, android-unit, android-build, ios]
+    runs-on: ubuntu-26.04
+    permissions: {}
+    steps:
+      - name: Every job passed, or was skipped
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+          REQUIRE_IOS: ${{ vars.CI_REQUIRE_IOS }}
+        run: |
+          failed=0
+          while read -r job result; do
+            echo "$job: $result"
+            case "$result" in
+              success | skipped) ;;
+              *)
+                if [ "$job" = ios ] && [ "$REQUIRE_IOS" = false ]; then
+                  echo "::warning::$job is $result; it is not required while CI_REQUIRE_IOS is false"
+                else
+                  failed=1
+                fi
+                ;;
+            esac
+          done < <(jq -r 'to_entries[] | "\(.key) \(.value.result)"' <<<"$NEEDS")
+          exit "$failed"
