@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Arsslensoft/Bagtrail/security/advisories/new
+    about: "A way past the app lock, into a backup or around tag guard's seal. This is private, so don't open an issue for it."
+  - name: Ask a question or get help
+    url: https://github.com/Arsslensoft/Bagtrail/blob/main/SUPPORT.md
+    about: "How to use Bagtrail, and where to ask."

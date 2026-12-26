@@ -1,0 +1,117 @@
+name: Bug report
+description: Something in Bagtrail doesn't work as it should.
+title: "bug: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report this.
+
+        **Is it a security problem?** (a way past the app lock, into a backup, or around tag guard's seal)
+        Don't post it here: [report it privately](https://github.com/Arsslensoft/Bagtrail/security/advisories/new).
+
+        **Issues are public.** Leave out boarding passes, booking references, bag tag numbers, backups, trip
+        files, and photos that show a name or an address.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you post
+      options:
+        - label: I searched the existing issues, and this isn't one of them.
+          required: true
+        - label: This is not a vulnerability, and nothing private is in this report.
+          required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did and what you saw. A screenshot helps (with nothing private on it).
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a trip
+        2. Tap ...
+        3. See ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Bagtrail version
+      placeholder: "1.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: source
+    attributes:
+      label: Where did you get it?
+      options:
+        - Google Play
+        - App Store
+        - A release on GitHub
+        - I built it myself
+        - Another way
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Android
+        - iOS
+    validations:
+      required: true
+
+  - type: input
+    id: system
+    attributes:
+      label: Phone and system version
+      placeholder: "Pixel 8, Android 16"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part?
+      multiple: true
+      options:
+        - Trips, bags and packing
+        - Scanning (barcodes, boarding passes, bag tags)
+        - Snap to add
+        - Departure board, widgets and reminders
+        - Customs check
+        - Weight and allowance
+        - Tag guard
+        - Claim pack
+        - '"If found" tags'
+        - Backup, trip files and QR codes
+        - App lock
+        - Appearance
+        - Not sure
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or error text
+      description: Anything the app printed, with private details removed. It is formatted as code for you.
+      render: text

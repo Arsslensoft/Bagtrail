@@ -1,0 +1,46 @@
+# Who reviews what. GitHub requests a review from the owners of every file a pull request changes,
+# and the main branch's ruleset requires their approval. The last matching pattern wins.
+#
+# There is one maintainer for now, so the sensitive paths below name the same owner as the rest: they
+# are listed so that a second reviewer (a person or a team) is added to them, and only to them, first.
+
+# Everything.
+*                                                       @iarsslen
+
+# What people already have on their phones or were sent: the records, backups, exports, the app lock's
+# encryption and tag guard's evidence. A change here can lose it or make it read as tampered with.
+/mobile/lib/core/                                       @iarsslen
+/mobile/lib/models/                                     @iarsslen
+/mobile/lib/data/                                       @iarsslen
+/mobile/lib/features/app_lock/                          @iarsslen
+/mobile/lib/features/backup/                            @iarsslen
+/mobile/lib/features/tag_guard/                         @iarsslen
+/mobile/test/fixtures/                                  @iarsslen
+/mobile/test/core/offline_test.dart                     @iarsslen
+
+# What the customs check tells people.
+/mobile/assets/customs/                                 @iarsslen
+
+# Native code, the manifests, permissions and entitlements.
+/mobile/android/                                        @iarsslen
+/mobile/ios/                                            @iarsslen
+
+# Dependencies.
+/mobile/pubspec.yaml                                    @iarsslen
+/mobile/pubspec.lock                                    @iarsslen
+
+# Releases, CI, repository settings, and the policies.
+/mobile/tool/release/                                   @iarsslen
+/fastlane/                                              @iarsslen
+/.github/                                               @iarsslen
+/tool/                                                  @iarsslen
+/.coderabbit.yaml                                       @iarsslen
+/.gitleaks.toml                                         @iarsslen
+/REUSE.toml                                             @iarsslen
+/LICENSE                                                @iarsslen
+/LICENSES/                                              @iarsslen
+/CLAUDE.md                                              @iarsslen
+/CONTRIBUTING.md                                        @iarsslen
+/GOVERNANCE.md                                          @iarsslen
+/CODE_OF_CONDUCT.md                                     @iarsslen
+/PRIVACY.md                                             @iarsslen

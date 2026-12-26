@@ -1,0 +1,56 @@
+name: Feature request
+description: An idea for something Bagtrail could do, or do better.
+title: "feat: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the idea. Bagtrail has no server and never goes online, and that won't change: a feature
+        has to work with what is on the phone. For a large one, see
+        [CONTRIBUTING.md](https://github.com/Arsslensoft/Bagtrail/blob/main/CONTRIBUTING.md).
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you post
+      options:
+        - label: I searched the existing issues and the README, and this isn't there already.
+          required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do, and what stops you?
+      description: The problem first, not the solution.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like Bagtrail to do?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What have you tried instead?
+      description: Other apps, a workaround, other designs.
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      multiple: true
+      options:
+        - Android
+        - iOS
+
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - label: I would like to write it (I'll wait for a maintainer's answer on the design first).
