@@ -47,9 +47,13 @@ android {
 
     buildTypes {
         release {
-            // The upload key when key.properties is there. Without it the debug keys, so
-            // `flutter run --release` still works on a phone, but Play refuses the build.
-            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            // The upload key when key.properties is there. Without it a release build comes out
+            // unsigned, for the owner to sign (tool/release/sign.sh), and never signed with the
+            // debug key by mistake: everyone has that one, and a phone takes any update signed
+            // with it as ours. To run a release build on a phone of your own, ask for the debug key:
+            // ORG_GRADLE_PROJECT_signReleaseWithDebugKey=true flutter run --release
+            signingConfig = signingConfigs.findByName("release")
+                ?: if (providers.gradleProperty("signReleaseWithDebugKey").orNull == "true") signingConfigs.getByName("debug") else null
         }
     }
 }
