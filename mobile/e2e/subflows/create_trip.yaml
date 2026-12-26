@@ -1,0 +1,22 @@
+# From the trips page: makes "Lisbon in spring", Montreal to Lisbon, with
+# one bag, "Blue carry-on", and ends on the trip's page.
+appId: com.arsslensoft.bagtrail
+---
+- tapOn: "(?s)(Create trip|New trip)"
+# The name field has the focus when the sheet opens.
+- inputText: Lisbon in spring
+# The name's "next" brings the route into view.
+- pressKey: Enter
+- tapOn: '(?s)From(\n.*)?'
+- inputText: yul
+- assertVisible: Montreal
+- tapOn: '(?s)To(\n.*)?'
+- inputText: lis
+- assertVisible: Lisbon
+- runFlow: hide_keyboard.yaml
+- tapOn: Create
+- tapOn: "Lisbon in spring, YUL to LIS, 0 bags"
+- tapOn: Add bag
+- inputText: Blue carry-on
+- tapOn: Create
+- assertVisible: "Blue carry-on, 0 items, 0 products, No tag yet"

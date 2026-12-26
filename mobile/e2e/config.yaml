@@ -1,0 +1,4 @@
+# Maestro runs every flow in flows/, each from a clean install of the
+# app's data. See tool/e2e.sh.
+flows:
+  - flows/*

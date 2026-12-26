@@ -1,0 +1,213 @@
+{
+  "id": "tr",
+  "name": "Türkiye",
+  "countries": [
+    "TR"
+  ],
+  "freeMovementFrom": [],
+  "currency": "EUR",
+  "agencies": {
+    "*": {
+      "name": "Ministry of Trade, Directorate General of Customs (T.C. Ticaret Bakanlığı)",
+      "url": "https://ticaret.gov.tr/"
+    }
+  },
+  "sources": [
+    {
+      "id": "tr-passenger-exemptions",
+      "title": "Yolcu Muafiyetleri (Sıkça Sorulan Sorular, 3 March 2026)",
+      "url": "https://ticaret.gov.tr/gumruk-islemleri/sikca-sorulan-sorular/bireysel/yolcu-muafiyetleri",
+      "language": "tr"
+    },
+    {
+      "id": "tr-customs-faq",
+      "title": "Gümrük Muhafaza Sıkça Sorulan Sorular",
+      "url": "https://ticaret.gov.tr/gumruk-muhafaza/sikca-sorulan-sorular",
+      "language": "tr"
+    },
+    {
+      "id": "tr-currency-communique",
+      "title": "Türk Parası Kıymetini Koruma Hakkında 32 Sayılı Karara İlişkin Tebliğ (No: 2008-32/34), consolidated text (Ministry of Treasury and Finance)",
+      "url": "https://ms.hmb.gov.tr/uploads/2025/07/Turk-Parasi-Kiymetini-Koruma-Hakkinda-32-Sayili-Karara-Iliskin-Teblig-d2e065a8155e81ed.pdf",
+      "language": "tr"
+    },
+    {
+      "id": "tr-duty-free-shops",
+      "title": "Gümrüksüz Satış Mağazaları (Sıkça Sorulan Sorular)",
+      "url": "https://ticaret.gov.tr/gumruk-islemleri/sikca-sorulan-sorular/bireysel/gumruksuz-satis-magazalari",
+      "language": "tr"
+    }
+  ],
+  "variants": [
+    {
+      "when": {
+        "traveller": "any"
+      },
+      "goods": {
+        "amount": 430,
+        "currency": "EUR",
+        "source": "tr-passenger-exemptions",
+        "quote": "Muafiyet, her bir yolcu için toplam gerçek kıymeti 430 Avro'yu geçmeyen eşya için uygulanır."
+      },
+      "alcohol": {
+        "minAge": 18,
+        "groups": [
+          {
+            "label": "Alcohol over 22%",
+            "alternatives": [
+              {
+                "label": "alcohol and alcoholic drinks over 22%",
+                "abvMin": 22,
+                "abvMinExclusive": true,
+                "litres": 1
+              }
+            ],
+            "source": "tr-passenger-exemptions",
+            "quote": "Alkol derecesi % 22’yi geçen alkol ve alkollü içkiler 1 lt."
+          },
+          {
+            "label": "Alcohol up to 22%",
+            "alternatives": [
+              {
+                "label": "alcohol and alcoholic drinks not over 22%",
+                "abvMax": 22,
+                "litres": 2
+              }
+            ],
+            "source": "tr-passenger-exemptions",
+            "quote": "Alkol derecesi % 22'yi geçmeyen alkol ve alkollü içkiler 2 lt."
+          }
+        ]
+      },
+      "tobacco": {
+        "minAge": 18,
+        "groups": [
+          {
+            "label": "Cigarettes",
+            "alternatives": [
+              {
+                "types": [
+                  "cigarettes"
+                ],
+                "count": 600
+              }
+            ],
+            "source": "tr-passenger-exemptions",
+            "quote": "Sigaralar 600 adet"
+          },
+          {
+            "label": "Cigarillos (cigars of up to 3 g each)",
+            "alternatives": [
+              {
+                "types": [
+                  "cigarillos"
+                ],
+                "count": 100
+              }
+            ],
+            "source": "tr-passenger-exemptions",
+            "quote": "Sigarillolar (her biri 3 gr.dan ağır olmayan purolar) 100 adet"
+          },
+          {
+            "label": "Cigars",
+            "alternatives": [
+              {
+                "types": [
+                  "cigars"
+                ],
+                "count": 50
+              }
+            ],
+            "source": "tr-passenger-exemptions",
+            "quote": "Puro 50 adet"
+          },
+          {
+            "label": "Cut tobacco (with 200 cigarette papers)",
+            "alternatives": [
+              {
+                "types": [
+                  "smoking_tobacco"
+                ],
+                "grams": 250
+              }
+            ],
+            "source": "tr-passenger-exemptions",
+            "quote": "Kıyılmış tütün (200 yaprak sigara kağıdı ile) 250 gr."
+          }
+        ]
+      }
+    }
+  ],
+  "restrictions": [
+    {
+      "topic": "cash",
+      "text": "When leaving Türkiye, travellers must declare more than 185,000 Turkish lira (limit raised from 25,000 TL on 28 March 2025) or more than 10,000 euros' worth of foreign currency on the customs cash declaration form; undeclared or wrongly declared amounts are seized and reported.",
+      "source": "tr-currency-communique"
+    },
+    {
+      "topic": "cash",
+      "text": "On arrival, customs officers may ask how much cash a traveller carries and where it comes from; a missing, false or misleading answer brings a fine of 10% of the undeclared amount and seizure of all the cash.",
+      "source": "tr-customs-faq",
+      "title": "You may be asked about your cash",
+      "severity": "medium",
+      "when": {
+        "traits": [
+          "cash"
+        ]
+      }
+    },
+    {
+      "topic": "medicine",
+      "text": "Medicines for personal treatment are allowed in a reasonable quantity for the length of the stay, on showing customs a health report, doctor's report or prescription.",
+      "source": "tr-passenger-exemptions",
+      "title": "Carry a prescription for your medicines",
+      "severity": "medium",
+      "when": {
+        "traits": [
+          "medicine"
+        ]
+      }
+    },
+    {
+      "topic": "biosecurity",
+      "text": "Meat and dairy products may not be brought in with passengers. Pets are limited to 2 cats, dogs or birds in total, or 10 aquarium fish, with a veterinary health report, origin and vaccination documents and a veterinary check.",
+      "source": "tr-customs-faq",
+      "title": "Meat and dairy are not allowed in",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "meat",
+          "dairy"
+        ]
+      }
+    },
+    {
+      "topic": "electronics",
+      "text": "One mobile phone per three calendar years may be brought in duty-free, whatever its value, for use with lines registered to the traveller’s Turkish ID number; its IMEI must be registered within 120 days.",
+      "source": "tr-customs-faq",
+      "title": "One phone every three years is duty-free",
+      "severity": "low",
+      "when": {
+        "traits": [
+          "phone"
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "The official FAQ says the tobacco and alcohol allowances can be used separately for each product ('her bir ürün için ayrı ayrı kullanılabilir'), so each product is its own group here.",
+    "Pipe tobacco has its own separate 250 g allowance ('Pipo tütünü 250 gr.'); the schema has one type for smoking tobacco, so only 250 g is modelled.",
+    "Children under 15 get 150 euros instead of 430 euros. Non-commercial goods worth up to 1,500 euros pay a single flat tax on the part above the allowance: 30% if they come directly from an EU country, 60% from other countries, plus 20% for goods on Special Consumption Tax list IV (FAQ of 3 March 2026; the 2023 FAQ still shows the older 18%/20% rates).",
+    "Cosmetics allowance (not modelled by the schema): up to 600 ml of cologne, perfume, lavender water, essence or lotion, plus 5 skin-care or make-up items.",
+    "Food allowance: 1 kg each of tea, instant coffee, coffee, chocolate and sugar confectionery.",
+    "Arrival duty-free shops in Türkiye sell within the same Ek-9 list limits (Gümrüksüz Satış Mağazaları FAQ); the current official pages list no extra quantity for arrival duty-free purchases on top of the 600 cigarettes.",
+    "Mobile phones cannot be brought in as gifts within the 430-euro allowance, with duties paid, or by post; only as the traveller’s own personal item (Yolcu Muafiyetleri FAQ)."
+  ],
+  "gaps": [
+    "Older versions of the Ek-9 list (circular 2011/39, as reproduced by third parties) split cigarettes into '400 adet + 200 adet', with part tied to Turkish arrival duty-free shops. The current ministry FAQ (3 March 2026) lists a flat 600, which is used here; it could not be confirmed whether customs still requires part of the 600 to be bought at arrival duty-free.",
+    "The Gümrük Muhafaza FAQ (dated 22 March 2023) still says 25,000 TL for the cash declaration; the Treasury's consolidated communiqué shows 185,000 TL since 28 March 2025, which is used.",
+    "No allowance for heated-tobacco sticks or e-liquid is stated on the official pages, so they are not modelled.",
+    "The mobile-phone and pet rules come from the 2023 Gümrük Muhafaza FAQ; no 2025 or 2026 confirmation was found."
+  ],
+  "verifiedAt": "2026-10-13"
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The departure board widget: the app's "Departure Board" colours (tokens.dart) with the default violet accent, and its text. -->
+<resources>
+    <color name="board_bg">#FFF2F3F6</color>
+    <color name="board_tile_top">#FFFFFFFF</color>
+    <color name="board_tile_bottom">#FFF3F4F6</color>
+    <color name="board_tile_line">#1F11151E</color>
+    <color name="board_text">#FF11141A</color>
+    <color name="board_text2">#FF4B5360</color>
+    <color name="board_text3">#FF5C6470</color>
+    <color name="board_accent">#FF6747E0</color>
+
+    <string name="board_name">Departure board</string>
+    <string name="board_description">Your next flight, counting down to departure.</string>
+    <string name="board_eyebrow">DEPARTURE BOARD</string>
+    <string name="board_empty">No flight ahead</string>
+    <string name="board_empty_hint">Add a departure time to a trip</string>
+    <string name="board_next">Next departure</string>
+    <string name="board_next_private">Your next flight</string>
+    <string name="board_departs">Departs in</string>
+    <string name="board_delayed">Delayed · departs in</string>
+    <string name="board_airport">Time for the airport</string>
+    <string name="board_delayed_airport">Delayed · at the airport</string>
+    <string name="board_in_flight">In flight · lands in</string>
+    <string name="board_landed">Landed</string>
+</resources>

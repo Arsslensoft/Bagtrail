@@ -1,0 +1,77 @@
+appId: com.arsslensoft.bagtrail
+name: A bag is checked against the airline's rules and has a claim pack
+---
+- runFlow: ../subflows/start_clean.yaml
+- runFlow: ../subflows/create_trip.yaml
+
+# Items go in by name, as the simulator has no camera.
+- tapOn: "Blue carry-on, 0 items, 0 products, No tag yet"
+- tapOn: "(?s)Snap to add.*"
+- runFlow:
+    file: ../subflows/add_item.yaml
+    env:
+      NAME: Power bank
+- runFlow:
+    file: ../subflows/add_item.yaml
+    env:
+      NAME: Rain jacket
+- tapOn: Done
+- assertVisible: 2 items
+
+# A power bank may fly in the cabin but not in the hold.
+- tapOn: Checked
+- tapOn: "(?s)Weight and rules: .*"
+- assertVisible: 18.3 kg left of 23 kg
+- scrollUntilVisible:
+    element: Heaviest items
+- assertVisible: "(?s)Not allowed in checked bags: Power bank.*"
+- scrollUntilVisible:
+    element: Cabin
+    direction: UP
+- tapOn: Cabin
+- scrollUntilVisible:
+    element: Heaviest items
+- assertNotVisible: "(?s)Not allowed in checked bags: Power bank.*"
+- tapOn: Done
+
+# The claim pack: the airline's report and what an item cost.
+- tapOn: "Claim pack, 0 of 2 items valued"
+- tapOn: Delayed
+- tapOn: '(?s)Airline file reference(\n.*)?'
+- inputText: LISTP12345
+- runFlow: ../subflows/hide_keyboard.yaml
+- scrollUntilVisible:
+    element: "Power bank, no value yet"
+- tapOn: "Power bank, no value yet"
+- tapOn: '(?s)Value of one(\n.*)?'
+- inputText: "45"
+- tapOn: Done
+- assertVisible: 'Power bank, \$45\.00'
+- assertVisible: 'Total \$45\.00'
+
+# It is made into a PDF for the airline, handed to the share sheet.
+- tapOn: "(?s)Create claim PDF.*"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible: Print
+      - tapOn: Close
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back
+
+# How the bag flies and the claim are still there when the app starts again.
+- stopApp
+- launchApp
+- tapOn: "Lisbon in spring, YUL to LIS, 1 bag"
+- scrollUntilVisible:
+    element: Blue carry-on
+- tapOn: Blue carry-on
+- assertVisible: 2 items
+- assertVisible: "Weight and rules: about 3.2 kg of 8 kg"
+- tapOn: "Claim pack, Delayed"
+- scrollUntilVisible:
+    element: 'Power bank, \$45\.00'

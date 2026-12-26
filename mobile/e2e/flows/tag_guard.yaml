@@ -1,0 +1,41 @@
+appId: com.arsslensoft.bagtrail
+name: Tag guard records a bag at home and at the desk, asking for the location and to send reminders
+---
+- runFlow: ../subflows/start_clean.yaml
+- runFlow: ../subflows/create_trip.yaml
+- scrollUntilVisible:
+    element: "Tag guard, .*"
+- tapOn: "Tag guard, .*"
+- scrollUntilVisible:
+    element: "(?s)Start at home.*"
+- tapOn: "(?s)Start at home.*"
+
+- assertVisible: "Step 1 of 7: Bags"
+- tapOn: Blue carry-on
+- tapOn: "(?s)Next.*"
+# The photos need a camera, which a simulator lacks; they can be skipped.
+- assertVisible: "Step 2 of 7: Photos"
+- tapOn: "(?s)Next: details.*"
+- assertVisible: "Step 3 of 7: Details"
+- tapOn: "(?s)Next: seal at home.*"
+# The seal at home can be left out.
+- assertVisible: "Step 4 of 7: Seal at home"
+- tapOn: Skip
+
+# At the desk, where the record notes the airport (tool/e2e.sh puts the
+# simulator at YUL), and the tag number names the airline.
+- tapOn: "Allow While Using App|While using the app"
+- assertVisible: "Step 5 of 7: Desk"
+- assertVisible: "At YUL: the record will show where it was made."
+- tapOn: "(?s)Tag number for Blue carry-on.*"
+- inputText: "0014123456"
+- assertVisible: Air Canada \(AC\) · Interline
+- tapOn: "(?s)Close.*"
+- assertVisible: "1 bag picked · 0 photos · 1 of 1 stub. Not sealed yet."
+
+# The phone asks before reminders can be sent.
+- tapOn: "Reminders, At the desk before departure, and when you land"
+- tapOn: "Allow"
+- assertVisible:
+    text: "Reminders, At the desk before departure, and when you land"
+    checked: true

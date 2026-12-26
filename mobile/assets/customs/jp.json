@@ -1,0 +1,220 @@
+{
+  "id": "jp",
+  "name": "Japan",
+  "countries": [
+    "JP"
+  ],
+  "freeMovementFrom": [],
+  "currency": "JPY",
+  "agencies": {
+    "*": {
+      "name": "Japan Customs (Ministry of Finance)",
+      "url": "https://www.customs.go.jp/english/index.htm"
+    }
+  },
+  "sources": [
+    {
+      "id": "jp-allowances",
+      "title": "Customs procedures for passengers: duty-free allowance",
+      "url": "https://www.customs.go.jp/english/summary/passenger.htm",
+      "language": "en"
+    },
+    {
+      "id": "jp-allowances-ja",
+      "title": "海外旅行者の免税範囲 (duty-free allowance for overseas travellers)",
+      "url": "https://www.customs.go.jp/kaigairyoko/menzei.htm",
+      "language": "ja"
+    },
+    {
+      "id": "jp-tobacco-2021",
+      "title": "Announcement: Exemptions of Tobacco to be Changed (from 1 October 2021)",
+      "url": "https://www.customs.go.jp/english/summary/cigarette_leaflet_e.pdf",
+      "language": "en"
+    },
+    {
+      "id": "jp-mhlw-medicines",
+      "title": "Information for those who are bringing medicines for personal use into Japan (MHLW)",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html",
+      "language": "en"
+    },
+    {
+      "id": "jp-ncd-controlled",
+      "title": "Application guidance: carrying controlled substances into Japan (Narcotics Control Department, MHLW)",
+      "url": "https://www.ncd.mhlw.go.jp/en/application2.html",
+      "language": "en"
+    }
+  ],
+  "variants": [
+    {
+      "when": {
+        "traveller": "any"
+      },
+      "goods": {
+        "amount": 200000,
+        "currency": "JPY",
+        "source": "jp-allowances",
+        "quote": "The total overseas market value of all articles other than the above items must be under 200,000yen."
+      },
+      "alcohol": {
+        "minAge": 20,
+        "groups": [
+          {
+            "label": "Alcoholic beverages: 3 bottles of about 760 ml each (3 x 0.76 L = 2.28 L)",
+            "alternatives": [
+              {
+                "label": "any alcoholic beverage, 3 bottles of about 760 ml",
+                "types": [
+                  "beer",
+                  "wine",
+                  "sparkling_wine",
+                  "fortified_wine",
+                  "spirits",
+                  "cider",
+                  "other_alcohol"
+                ],
+                "litres": 2.28
+              }
+            ],
+            "source": "jp-allowances",
+            "quote": "Alcoholic Beverages 3 bottles A bottle contains approximately 760cc"
+          }
+        ]
+      },
+      "tobacco": {
+        "minAge": 20,
+        "groups": [
+          {
+            "label": "Tobacco: one kind only, or 250 g in total when mixing kinds",
+            "alternatives": [
+              {
+                "label": "cigarettes",
+                "types": [
+                  "cigarettes"
+                ],
+                "count": 200
+              },
+              {
+                "label": "heated tobacco, 10 packs (200 sticks for IQOS or glo)",
+                "types": [
+                  "heated_tobacco"
+                ],
+                "count": 200
+              },
+              {
+                "label": "cigars",
+                "types": [
+                  "cigars"
+                ],
+                "count": 50
+              },
+              {
+                "label": "other kinds of tobacco (pipe tobacco etc.)",
+                "types": [
+                  "smoking_tobacco"
+                ],
+                "grams": 250
+              }
+            ],
+            "source": "jp-tobacco-2021",
+            "quote": "Cigarettes 200 Heated tobacco products 10 individual packagings, etc. Cigars 50 Other kinds of tobacco (Pipe tobacco etc.) 250g. If there is more than one of kind of tobacco products, the total allowance is 250g."
+          }
+        ]
+      }
+    }
+  ],
+  "restrictions": [
+    {
+      "topic": "medicine",
+      "text": "Without an Import Confirmation (Yunyu Kakunin-sho) you may bring up to 1 month's supply of prescription medicines, up to 2 months' supply of other (over-the-counter) medicines, and up to 24 items of each external-use medicine. For more, apply for the Import Confirmation and receive it before you leave home.",
+      "source": "jp-mhlw-medicines",
+      "title": "Keep medicines within the personal limits",
+      "severity": "medium",
+      "when": {
+        "traits": [
+          "medicine"
+        ]
+      }
+    },
+    {
+      "topic": "medicine",
+      "text": "Medicines containing narcotics (for example morphine, fentanyl, oxycodone, codeine or tapentadol) or stimulants' raw materials (for example lisdexamfetamine such as Vyvanse, or pseudoephedrine) need permission from the Narcotics Control Department before you travel.",
+      "source": "jp-ncd-controlled",
+      "title": "Get permission before you travel",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "med_narcotic",
+          "med_pseudoephedrine"
+        ]
+      }
+    },
+    {
+      "topic": "prohibited",
+      "text": "Medicines containing amphetamine or methamphetamine (including Adderall and dexamphetamine), heroin, opium powder or methaqualone cannot be brought into Japan, even with a prescription.",
+      "source": "jp-ncd-controlled",
+      "title": "This medicine cannot be brought into Japan",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "med_amphetamine"
+        ]
+      }
+    },
+    {
+      "topic": "medicine",
+      "text": "Psychotropics such as zolpidem, alprazolam, diazepam or methylphenidate need no permission up to the amounts in the official table; above those amounts, or in injection form, carry a doctor's certificate, and contact MHLW for more than 1 month's supply.",
+      "source": "jp-ncd-controlled",
+      "title": "Stay within the official amounts",
+      "severity": "medium",
+      "when": {
+        "traits": [
+          "med_psychotropic"
+        ]
+      }
+    },
+    {
+      "topic": "cash",
+      "text": "Declare to Customs if you carry cash or other means of payment worth more than JPY 1 million.",
+      "source": "jp-allowances",
+      "title": "Declare cash above JPY 1 million",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "cash"
+        ]
+      }
+    },
+    {
+      "topic": "other",
+      "text": "An item worth more than JPY 200,000 on its own (or a set) gets no allowance and is taxed on its full value. If the dutiable goods are worth more than JPY 300,000, commercial import procedures apply.",
+      "source": "jp-allowances",
+      "title": "A single item above JPY 200,000 is taxed in full",
+      "severity": "medium",
+      "when": {
+        "over": [
+          "goods"
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "Travellers under 20 get no alcohol or tobacco allowance.",
+    "Alcohol is stated as 3 bottles of about 760 ml; it is modelled here as 2.28 L in total.",
+    "Tobacco: the per-kind limits (200 cigarettes, 10 packs of heated tobacco, 50 cigars, 250 g of other tobacco) apply only when you bring a single kind. If you mix kinds, the total allowance is 250 g. This file models the mix as shares of one allowance, which only approximates how Customs converts mixed products.",
+    "Heated tobacco examples on the Customs page: IQOS 200 pieces, glo 200 pieces, Ploom TECH 50 capsules. One pack counts as the equivalent of 20 cigarettes.",
+    "Perfume: 2 ounces (about 56 ml; eau de cologne and eau de toilette are not included). The schema has no perfume field.",
+    "Goods: any item group whose total overseas market value is JPY 10,000 or less is generally duty free and is left out of the JPY 200,000 total.",
+    "If goods exceed JPY 200,000, Customs exempts the items that fit within JPY 200,000, choosing in your favour, and taxes the rest.",
+    "Children under 6 get the goods allowance only for items clearly for the child's own use, such as toys.",
+    "Tobacco limits changed on 1 October 2021 (from 400 cigarettes, 20 heated packs, 100 cigars and 500 g). No later change was found."
+  ],
+  "gaps": [
+    "Cigarillos are not named on the Customs pages, so it is unclear whether they count as cigars (50) or as other tobacco (250 g); they are left out of the tobacco group.",
+    "Japan Customs does not publish the conversion it uses when you mix tobacco kinds against the 250 g total, so the share model is approximate.",
+    "The pages do not name Vicks inhalers. The Narcotics Control Department lists pseudoephedrine as a stimulants' raw material that needs prior permission (not an outright ban), and bans amphetamine and methamphetamine (including levamfetamine). Whether a given inhaler or Sudafed product falls under these depends on its ingredient and was not verified.",
+    "The NCD page lists codeine as a narcotic but does not mention the low-strength exemption for some over-the-counter codeine products, so no codeine strength limit is given.",
+    "Food and plant quarantine (MAFF) was not covered: the MAFF Animal Quarantine traveller page returned HTTP 403.",
+    "The perfume allowance (2 oz) is in notes only because the schema has no perfume category."
+  ],
+  "verifiedAt": "2026-10-13"
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The departure board widget's colours in the dark scheme. -->
+<resources>
+    <color name="board_bg">#FF08090C</color>
+    <color name="board_tile_top">#FF1D2027</color>
+    <color name="board_tile_bottom">#FF1A1D24</color>
+    <color name="board_tile_line">#59FFFFFF</color>
+    <color name="board_text">#FFF2F4F7</color>
+    <color name="board_text2">#FFA3A9B5</color>
+    <color name="board_text3">#FF8A919D</color>
+    <color name="board_accent">#FFB9A6FF</color>
+</resources>

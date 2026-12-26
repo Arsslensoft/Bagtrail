@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+  <g transform="translate(70 46) rotate(12) scale(0.6)">
+    <path d="M2 -2L-6 -15C-6.8 -16.4 -5.6 -17 -4.4 -16.4L10 -3Z" fill="#E9EBF1"/>
+    <path d="M-28 -1.4C-28 -4.6 -25 -6 -21 -6L18 -6C25 -6 30 -3.6 31 0C30 3.4 25 5 18 5L-21 5C-25 5 -28 3 -28 -1.4Z" fill="#FDFDFE"/>
+    <path d="M-27.6 0.6C-26.4 3.6 -24 5 -21 5L18 5C25 5 30 3.4 31 0Z" fill="#E9EBF1"/>
+    <path d="M-20 -5.6L-25.6 -19C-26 -20.4 -24.6 -21 -23.6 -20.2L-13 -5.6Z" fill="#8B6CFF"/>
+    <path d="M-27 -0.8L-34 -2.4C-35.4 -2.6 -35.4 -0.6 -34 -0.2L-26 1.6Z" fill="#8B6CFF" opacity="0.9"/>
+    <circle cx="-14" cy="-1.6" r="1.4" fill="#C9CDD8"/>
+    <circle cx="-9" cy="-1.6" r="1.4" fill="#C9CDD8"/>
+    <circle cx="-4" cy="-1.6" r="1.4" fill="#C9CDD8"/>
+    <circle cx="1" cy="-1.6" r="1.4" fill="#C9CDD8"/>
+    <circle cx="6" cy="-1.6" r="1.4" fill="#C9CDD8"/>
+    <circle cx="11" cy="-1.6" r="1.4" fill="#C9CDD8"/>
+    <path d="M21 -4.4C24 -4.4 26.6 -3 27.8 -1.2L21 -1.2Z" fill="#C9CDD8"/>
+    <path d="M-2 1.6L-12 17.6C-12.8 19 -11.4 19.8 -10.2 19L10 2Z" fill="#8B6CFF"/>
+  </g>
+  <path d="M111.3 66A6.3 6.3 0 0 1 110.3 53.7A7.8 7.8 0 0 1 121.8 51.1A6.3 6.3 0 0 1 128.7 66Z" fill="#FDFDFE" opacity="0.8"/>
+  <path d="M286 71.6Q286.7 75.3 290.4 76Q286.7 76.7 286 80.4Q285.3 76.7 281.6 76Q285.3 75.3 286 71.6Z" fill="#8B6CFF"/>
+  <path d="M40 106.6Q40.5 109.5 43.4 110Q40.5 110.5 40 113.4Q39.5 110.5 36.6 110Q39.5 109.5 40 106.6Z" fill="#8B6CFF" opacity="0.7"/>
+</svg>

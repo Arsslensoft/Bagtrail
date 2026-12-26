@@ -1,0 +1,440 @@
+{
+  "id": "us",
+  "name": "United States",
+  "countries": [
+    "US",
+    "PR"
+  ],
+  "freeMovementFrom": [
+    "US",
+    "PR"
+  ],
+  "currency": "USD",
+  "agencies": {
+    "*": {
+      "name": "U.S. Customs and Border Protection (CBP)",
+      "url": "https://www.cbp.gov/travel"
+    }
+  },
+  "sources": [
+    {
+      "id": "cbp-exemptions",
+      "title": "CBP: Types of Exemptions ($200, $800, $1,600), last modified 6 Mar 2024",
+      "url": "https://www.cbp.gov/travel/international-visitors/kbyg/types-exemptions",
+      "language": "en"
+    },
+    {
+      "id": "cbp-duty",
+      "title": "CBP: Customs Duty Information (alcohol, tobacco, Cuba), last modified 30 Dec 2025",
+      "url": "https://www.cbp.gov/travel/international-visitors/kbyg/customs-duty-info",
+      "language": "en"
+    },
+    {
+      "id": "hts-9804",
+      "title": "USITC Harmonized Tariff Schedule, subheadings 9804.00.25, 9804.00.30, 9804.00.65, 9804.00.72 (current text)",
+      "url": "https://hts.usitc.gov/reststop/search?keyword=9804.00",
+      "language": "en"
+    },
+    {
+      "id": "ecfr-148-33",
+      "title": "19 CFR 148.33 Articles acquired abroad (returning residents), eCFR up to date as of 9 Oct 2026",
+      "url": "https://www.ecfr.gov/current/title-19/section-148.33",
+      "language": "en"
+    },
+    {
+      "id": "ecfr-148-43",
+      "title": "19 CFR 148.43 Tobacco products and alcoholic beverages (nonresidents), eCFR",
+      "url": "https://www.ecfr.gov/current/title-19/section-148.43",
+      "language": "en"
+    },
+    {
+      "id": "cbp-abroad",
+      "title": "CBP: Know Before You Go: Traveling Abroad, last modified 25 Aug 2025",
+      "url": "https://www.cbp.gov/travel/us-citizens/know-before-you-go/know-you-go-traveling-abroad",
+      "language": "en"
+    },
+    {
+      "id": "cbp-prohibited",
+      "title": "CBP: Prohibited and Restricted Items (medication section), last modified 14 Mar 2025",
+      "url": "https://www.cbp.gov/travel/us-citizens/know-before-you-go/prohibited-and-restricted-items",
+      "language": "en"
+    },
+    {
+      "id": "fda-personal-importation",
+      "title": "FDA: Personal Importation, content current as of 18 Aug 2025",
+      "url": "https://www.fda.gov/industry/import-basics/personal-importation",
+      "language": "en"
+    },
+    {
+      "id": "aphis-travel",
+      "title": "USDA APHIS: Traveling With Food or Agricultural Products, last modified 31 Mar 2026",
+      "url": "https://www.aphis.usda.gov/travel",
+      "language": "en"
+    },
+    {
+      "id": "cbp-money",
+      "title": "CBP: Money and Other Monetary Instruments, last modified 24 Nov 2025",
+      "url": "https://www.cbp.gov/travel/international-visitors/money-monetary-instruments",
+      "language": "en"
+    },
+    {
+      "id": "ofac-faq-720",
+      "title": "OFAC FAQ 720: Cuban-origin cigars and alcohol bought in a third country (released 23 Sep 2020)",
+      "url": "https://ofac.treasury.gov/faqs/720",
+      "language": "en"
+    },
+    {
+      "id": "ecfr-515-569",
+      "title": "31 CFR 515.569 Foreign passengers' baggage (Cuban Assets Control Regulations), eCFR up to date as of 9 Oct 2026",
+      "url": "https://www.ecfr.gov/current/title-31/section-515.569",
+      "language": "en"
+    },
+    {
+      "id": "ecfr-101-1",
+      "title": "19 CFR 101.1 Definitions (customs territory of the United States)",
+      "url": "https://www.ecfr.gov/current/title-19/section-101.1",
+      "language": "en"
+    },
+    {
+      "id": "us-embassy-se",
+      "title": "U.S. Embassy in Sweden: Information on U.S. Customs (modified 19 Dec 2022)",
+      "url": "https://se.usembassy.gov/information-on-u-s-customs/",
+      "language": "en"
+    },
+    {
+      "id": "fr-2025-16802",
+      "title": "Federal Register 2025-16802: implementation of Executive Order 14324 suspending duty-free de minimis treatment",
+      "url": "https://www.federalregister.gov/documents/2025/09/02/2025-16802/notice-of-implementation-of-the-presidents-executive-order-14324-suspending-duty-free-de-minimis",
+      "language": "en"
+    }
+  ],
+  "variants": [
+    {
+      "when": {
+        "traveller": "resident",
+        "minHoursAway": 48
+      },
+      "goods": {
+        "amount": 800,
+        "currency": "USD",
+        "source": "cbp-exemptions",
+        "quote": "If you are arriving from anywhere other than a U.S. insular possession (U.S. Virgin Islands, American Samoa, or Guam) you may bring back $800 worth of items duty free, as long as you bring them with you."
+      },
+      "alcohol": {
+        "minAge": 21,
+        "groups": [
+          {
+            "label": "Alcoholic beverages of any kind",
+            "alternatives": [
+              {
+                "label": "any alcoholic beverage",
+                "types": [
+                  "beer",
+                  "wine",
+                  "sparkling_wine",
+                  "fortified_wine",
+                  "spirits",
+                  "cider",
+                  "other_alcohol"
+                ],
+                "litres": 1
+              }
+            ],
+            "source": "hts-9804",
+            "quote": "including (but only in the case of an individual who has attained the age of 21) not more than 1 liter of alcoholic beverages"
+          }
+        ]
+      },
+      "tobacco": {
+        "minAge": 21,
+        "groups": [
+          {
+            "label": "Cigarettes",
+            "alternatives": [
+              {
+                "types": [
+                  "cigarettes"
+                ],
+                "count": 200
+              }
+            ],
+            "source": "cbp-duty",
+            "quote": "not more than 200 cigarettes and 100 cigars if arriving from other than a beneficiary country and insular possession"
+          },
+          {
+            "label": "Cigars (cigarillos counted as cigars)",
+            "alternatives": [
+              {
+                "types": [
+                  "cigars",
+                  "cigarillos"
+                ],
+                "count": 100
+              }
+            ],
+            "source": "cbp-duty",
+            "quote": "not more than 200 cigarettes and 100 cigars if arriving from other than a beneficiary country and insular possession"
+          }
+        ]
+      }
+    },
+    {
+      "when": {
+        "traveller": "resident"
+      },
+      "goods": {
+        "amount": 200,
+        "currency": "USD",
+        "source": "cbp-exemptions",
+        "quote": "You may still bring back $200 worth of items free of duty and tax."
+      },
+      "alcohol": {
+        "minAge": 21,
+        "groups": [
+          {
+            "label": "Alcoholic beverages (or alcoholic perfume) under the $200 exemption",
+            "alternatives": [
+              {
+                "label": "any alcoholic beverage",
+                "types": [
+                  "beer",
+                  "wine",
+                  "sparkling_wine",
+                  "fortified_wine",
+                  "spirits",
+                  "cider",
+                  "other_alcohol"
+                ],
+                "litres": 0.15
+              }
+            ],
+            "source": "cbp-exemptions",
+            "quote": "You may include with the $200 exemption your choice of the following: 50 cigarettes and 10 cigars and 150 milliliters (5 fl. oz.) of alcoholic beverages or 150 milliliters (5 fl. oz.) of perfume containing alcohol."
+          }
+        ]
+      },
+      "tobacco": {
+        "minAge": 21,
+        "groups": [
+          {
+            "label": "Cigarettes under the $200 exemption",
+            "alternatives": [
+              {
+                "types": [
+                  "cigarettes"
+                ],
+                "count": 50
+              }
+            ],
+            "source": "cbp-exemptions",
+            "quote": "You may include with the $200 exemption your choice of the following: 50 cigarettes and 10 cigars and 150 milliliters (5 fl. oz.) of alcoholic beverages"
+          },
+          {
+            "label": "Cigars under the $200 exemption (cigarillos counted as cigars)",
+            "alternatives": [
+              {
+                "types": [
+                  "cigars",
+                  "cigarillos"
+                ],
+                "count": 10
+              }
+            ],
+            "source": "cbp-exemptions",
+            "quote": "You may include with the $200 exemption your choice of the following: 50 cigarettes and 10 cigars and 150 milliliters (5 fl. oz.) of alcoholic beverages"
+          }
+        ]
+      }
+    },
+    {
+      "when": {
+        "traveller": "visitor"
+      },
+      "alcohol": {
+        "minAge": 21,
+        "groups": [
+          {
+            "label": "Alcoholic beverages of any kind",
+            "alternatives": [
+              {
+                "label": "any alcoholic beverage",
+                "types": [
+                  "beer",
+                  "wine",
+                  "sparkling_wine",
+                  "fortified_wine",
+                  "spirits",
+                  "cider",
+                  "other_alcohol"
+                ],
+                "litres": 1
+              }
+            ],
+            "source": "hts-9804",
+            "quote": "and not over 1 liter of alcoholic beverages, when brought in by an adult nonresident for his own consumption"
+          }
+        ]
+      },
+      "tobacco": {
+        "minAge": 21,
+        "groups": [
+          {
+            "label": "Tobacco for own use: cigars or cigarettes or smoking tobacco, or a proportionate mix",
+            "alternatives": [
+              {
+                "label": "cigars (cigarillos counted as cigars)",
+                "types": [
+                  "cigars",
+                  "cigarillos"
+                ],
+                "count": 50
+              },
+              {
+                "label": "cigarettes",
+                "types": [
+                  "cigarettes"
+                ],
+                "count": 200
+              },
+              {
+                "label": "smoking tobacco",
+                "types": [
+                  "smoking_tobacco"
+                ],
+                "grams": 2000
+              }
+            ],
+            "source": "hts-9804",
+            "quote": "Not over 50 cigars, or 200 cigarettes, or 2 kilograms of smoking tobacco or a proportionate amount of each"
+          }
+        ]
+      }
+    }
+  ],
+  "restrictions": [
+    {
+      "topic": "medicine",
+      "text": "Bring only your own medicine, in its original container, with a prescription or doctor's note (in English for visitors). CBP says it is in most cases illegal for US citizens to bring back drugs bought abroad, and controlled substances must also meet DEA rules.",
+      "source": "cbp-prohibited",
+      "title": "Carry your prescription and the original packaging",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "medicine"
+        ]
+      }
+    },
+    {
+      "topic": "medicine",
+      "text": "FDA lets foreign nationals bring a 90-day supply of their medicine. For anyone else, an unapproved foreign drug is only tolerated in limited cases, and generally for no more than a three-month supply.",
+      "source": "fda-personal-importation",
+      "title": "Bring 90 days of medicine at most",
+      "severity": "medium",
+      "when": {
+        "traits": [
+          "medicine"
+        ]
+      }
+    },
+    {
+      "topic": "biosecurity",
+      "text": "Declare all meats, fruits, vegetables, plants, seeds, soil, animals and plant or animal products (including soups), in checked and carry-on bags. Undeclared prohibited items are confiscated and the civil penalty can be up to USD 1,000 for a first offence.",
+      "source": "cbp-abroad",
+      "title": "Declare all food, plant and animal products",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "food",
+          "plant"
+        ]
+      }
+    },
+    {
+      "topic": "biosecurity",
+      "text": "USDA says you must declare all agricultural and wildlife products to CBP and tell the officer if you visited a farm; declared items that are refused do not lead to a penalty.",
+      "source": "aphis-travel",
+      "title": "Declared items that are refused bring no penalty",
+      "severity": "low",
+      "when": {
+        "traits": [
+          "food",
+          "plant"
+        ]
+      }
+    },
+    {
+      "topic": "cash",
+      "text": "If you carry more than USD 10,000 (or the foreign equivalent) in cash or monetary instruments, you must report it to CBP on FinCEN Form 105. For a family or group travelling together the amounts are added up.",
+      "source": "cbp-money",
+      "title": "Report cash above USD 10,000",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "cash"
+        ]
+      }
+    },
+    {
+      "topic": "prohibited",
+      "text": "Cuban cigars and other Cuban-origin tobacco and alcohol cannot be brought into the US by US travellers, even if bought in a third country; this has applied since 24 September 2020.",
+      "source": "ofac-faq-720",
+      "title": "Cuban tobacco and alcohol are banned",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "cuban"
+        ],
+        "traveller": "resident"
+      }
+    },
+    {
+      "topic": "prohibited",
+      "text": "Foreign visitors may not bring in Cuban-origin alcohol or tobacco either: the baggage authorization for non-US travellers excludes them.",
+      "source": "ecfr-515-569",
+      "title": "Cuban tobacco and alcohol are banned for visitors too",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "cuban"
+        ],
+        "traveller": "visitor"
+      }
+    },
+    {
+      "topic": "tobacco",
+      "text": "Tobacco above the personal exemption is not simply taxed: CBP says quantities a personal exemption does not allow are subject to detention, seizure, penalties, abandonment and destruction.",
+      "source": "cbp-duty",
+      "title": "Tobacco over the exemption can be seized",
+      "severity": "high",
+      "when": {
+        "over": [
+          "tobacco"
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "The USD 800 resident exemption needs a stay abroad of at least 48 hours, except when returning from Mexico or the U.S. Virgin Islands (cbp-abroad), and the exemption must not have been used in the past 30 days (cbp-abroad; cbp-duty says every 31 days). Residents who fail either test get the USD 200 exemption. Only the 48-hour test is modelled.",
+    "USD 200 exemption: if the goods are worth more than USD 200, or any item is subject to duty or tax, the whole amount is dutiable; family members cannot pool their USD 200 exemptions (cbp-exemptions).",
+    "US insular possessions (U.S. Virgin Islands, Guam, American Samoa, and per 19 CFR 148.33 the Northern Mariana Islands) get a HIGHER exemption, not a lower one: USD 1,600 (no more than USD 800 of it bought elsewhere), up to 1,000 cigarettes (no more than 200 bought elsewhere) and up to 5 litres of alcohol (no more than 1 litre bought elsewhere). Not modelled (ecfr-148-33).",
+    "Direct arrivals from Caribbean Basin or Andean beneficiary countries: the exemption is still USD 800, but goods need not accompany the traveller and up to 2 litres of alcohol are allowed if at least 1 litre was produced in a beneficiary country. Not modelled (cbp-exemptions, hts-9804).",
+    "Smoking tobacco has no separate quantity limit in the resident exemption (19 CFR 148.33(d) limits only cigarettes and cigars); it counts towards the value allowance.",
+    "Alcohol above 1 litre is allowed but dutiable (3% flat rate plus Internal Revenue Tax), and state laws may limit how much alcohol can be brought in without a licence; CBP enforces the law of the arrival state (cbp-duty).",
+    "Visitors: the USD 100 gift exemption needs a planned stay of at least 72 hours and no claim in the previous 6 months; up to 100 cigars may be included as gifts in addition to the 50 cigars for own use; alcohol and cigarettes cannot be gifts (hts-9804, ecfr-148-43). Visitors' own clothing and personal effects are separate and not modelled.",
+    "Gifts worth more than USD 5 that contain alcohol, tobacco or alcoholic perfume cannot be included as gifts in the duty-free exemption (cbp-abroad).",
+    "Puerto Rico is inside the customs territory of the United States (19 CFR 101.1), so flights between Puerto Rico and the states are not customs arrivals; agricultural checks on those flights were not researched.",
+    "Children: alcohol and tobacco allowances require age 21. Family members who live in the same household and return together can make a joint declaration and combine their purchases (cbp-duty), but CBP says they cannot pool USD 200 exemptions (cbp-exemptions).",
+    "Mailed or shipped goods are out of scope: duty-free de minimis treatment for shipments was suspended under Executive Order 14324 (2025). The Federal Register notice says the traveller exemptions are not affected (fr-2025-16802).",
+    "The visitor variant has no value limit: the USD 100 visitor exemption covers only gifts for others (hts-9804, ecfr-148-43), and the app does not know which items are gifts. A visitor bringing gifts worth more than USD 100 in total owes duty on the excess."
+  ],
+  "gaps": [
+    "Visitor minimum age: HTSUS 9804.00.25 and 19 CFR 148.43 say only 'adult nonresident' and give no age. 21 is used because the U.S. Embassy in Sweden (State Department, 2022) says 'Residents and non-residents over 21 years of age may bring no more than one liter of alcoholic beverages', and because CBP's Customs Duty Information page says 'The tobacco exemption is available to each adult 21 years of age or over' (in a section about returning residents). No CBP page states 21 for visitors outright.",
+    "The USD 200 tier gives no age. 21 is applied by analogy with the USD 800 tier and is not stated for this tier on any page found.",
+    "The USD 200 tier wording 'your choice of the following: 50 cigarettes and 10 cigars and 150 milliliters ... of alcoholic beverages or 150 milliliters ... of perfume containing alcohol' is modelled as 50 cigarettes AND 10 cigars AND 150 ml of alcohol. The statute text (19 U.S.C. 1321) could not be loaded to confirm.",
+    "Cigarillos are not named by CBP. They are counted as cigars because the HTSUS puts them under the same heading, 2402.10 'Cigars, cheroots and cigarillos, containing tobacco'.",
+    "Heated tobacco sticks and e-liquids: no US personal-exemption limit was found for them, so they are not modelled.",
+    "CBP has no current web page listing visitor allowances. The visitor numbers come from the current HTSUS text (9804.00.25, 9804.00.30) and 19 CFR 148.43/148.44. CBP Form 6059B (PDF) could not be read.",
+    "No change to the USD 800, 200 or 100 amounts in 2025 or 2026 was found. The CBP 'Types of Exemptions' page was last modified in March 2024, so its figures were checked against the current HTSUS (USITC) and eCFR, which still show USD 800."
+  ],
+  "verifiedAt": "2026-10-13"
+}

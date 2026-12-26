@@ -1,0 +1,4 @@
+OurAirports dedicates its data to the public domain, with no permission or credit needed, and offers it
+without any guarantee: https://ourairports.com/data/
+
+mobile/assets/airports.txt is made from that data by mobile/tool/airports.py.

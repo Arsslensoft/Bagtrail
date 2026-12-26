@@ -1,0 +1,192 @@
+{
+  "id": "dz",
+  "name": "Algeria",
+  "countries": [
+    "DZ"
+  ],
+  "freeMovementFrom": [],
+  "currency": "DZD",
+  "agencies": {
+    "*": {
+      "name": "Direction Générale des Douanes (DGD)",
+      "url": "https://www.douane.gov.dz/"
+    }
+  },
+  "sources": [
+    {
+      "id": "dz-brochure-2024",
+      "title": "Tout ce que vous devez savoir pour votre voyage en Algérie (DGD brochure, 2024)",
+      "url": "https://www.douane.gov.dz/IMG/pdf/depliant_se_2024_infos_fr.pdf",
+      "language": "fr"
+    },
+    {
+      "id": "dz-currency",
+      "title": "La Déclaration de la monnaie",
+      "url": "https://www.douane.gov.dz/spip.php?article53",
+      "language": "fr"
+    },
+    {
+      "id": "dz-currency-order-2026",
+      "title": "Arrêté du 12 mai 2026 modifiant l'arrêté du 20 juillet 2024 fixant les modalités de déclaration de la monnaie par les voyageurs (JO n° 51 du 19 juillet 2026)",
+      "url": "https://www.douane.gov.dz/IMG/pdf/jo51_declaration_devises_fr.pdf",
+      "language": "fr"
+    },
+    {
+      "id": "dz-prohibited",
+      "title": "Les marchandises interdites ou suspendues à l'importation et à l'exportation",
+      "url": "https://www.douane.gov.dz/spip.php?article104",
+      "language": "fr"
+    }
+  ],
+  "variants": [
+    {
+      "when": {
+        "traveller": "any"
+      },
+      "goods": {
+        "amount": 150000,
+        "currency": "DZD",
+        "source": "dz-brochure-2024",
+        "quote": "en franchise des droits et taxes, à condition que la valeur n’excède pas 150.000,00 DA"
+      },
+      "alcohol": {
+        "groups": [
+          {
+            "label": "Wine or spirits",
+            "alternatives": [
+              {
+                "label": "wine",
+                "types": [
+                  "wine",
+                  "sparkling_wine"
+                ],
+                "litres": 2
+              },
+              {
+                "label": "spirits",
+                "types": [
+                  "spirits"
+                ],
+                "litres": 1
+              }
+            ],
+            "source": "dz-brochure-2024",
+            "quote": "Alcools : deux (02) litres de vin ou un (01) litre de spiritueux",
+            "exclusive": true
+          }
+        ]
+      },
+      "tobacco": {
+        "groups": [
+          {
+            "label": "Tobacco",
+            "alternatives": [
+              {
+                "types": [
+                  "cigarettes"
+                ],
+                "count": 200
+              },
+              {
+                "types": [
+                  "cigars"
+                ],
+                "count": 50
+              }
+            ],
+            "source": "dz-brochure-2024",
+            "quote": "Tabacs : 200 cigarettes ou 50 cigares ou un (01) assortiment de ces produits à concurrence de 250 grs"
+          }
+        ]
+      }
+    }
+  ],
+  "restrictions": [
+    {
+      "topic": "cash",
+      "text": "Every traveller, Algerian (resident or not) or foreign, must declare in writing or electronically any amount above 1,000 euros or its equivalent, on entry and on exit. Since the 12 May 2026 order the declaration also covers precious metals and precious stones, and is made mainly online before reaching customs.",
+      "source": "dz-currency",
+      "title": "Declare cash and precious metals above EUR 1,000",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "cash",
+          "precious_metal",
+          "jewellery"
+        ]
+      }
+    },
+    {
+      "topic": "cash",
+      "text": "Travellers may take out at most the equivalent of 7,500 euros in cash per calendar year, with a bank debit notice for withdrawals above the limits; non-residents must show a bank receipt for exchanging part of any amount over 1,000 euros declared on entry. Residents may carry at most 10,000 Algerian dinars in and out.",
+      "source": "dz-currency"
+    },
+    {
+      "topic": "electronics",
+      "text": "Drones, binoculars, GPS devices and weapons cannot be imported freely; their import is subject to specific regulation. Mobile phones in commercial quantities are not allowed, while phones and computers for personal or family use are exempt from the flat-rate tax.",
+      "source": "dz-brochure-2024",
+      "title": "Drones, binoculars and GPS devices are regulated",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "drone",
+          "optics_gps",
+          "weapon"
+        ]
+      }
+    },
+    {
+      "topic": "other",
+      "text": "Personal goods worth more than the 150,000-dinar allowance can, for an occasional and non-commercial import, be cleared at a flat-rate tax of 30% of their value.",
+      "source": "dz-brochure-2024",
+      "title": "A flat 30% tax applies above the allowance",
+      "severity": "medium",
+      "when": {
+        "over": [
+          "goods"
+        ]
+      }
+    },
+    {
+      "topic": "prohibited",
+      "text": "Travellers may not import or export used motorcycles and bicycles, used household appliances or used furniture, nor securities such as shares and bonds; export of more than 150 g of gold is forbidden, and protected animal species need a CITES document.",
+      "source": "dz-prohibited"
+    },
+    {
+      "topic": "prohibited",
+      "text": "Banned imports include counterfeit goods, toy guns, fireworks and other explosives, drugs and narcotics, arms and ammunition, second-hand clothes (friperie), and books or films contrary to public morals.",
+      "source": "dz-prohibited",
+      "title": "Banned goods",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "toy_gun",
+          "fireworks",
+          "cannabis",
+          "weapon",
+          "used_clothes"
+        ]
+      }
+    },
+    {
+      "topic": "biosecurity",
+      "text": "Pets must arrive with a vet's health certificate under 8 days old and a vaccination record showing a valid rabies vaccination given more than one month and less than one year earlier.",
+      "source": "dz-brochure-2024"
+    }
+  ],
+  "notes": [
+    "Perfume allowance (not modelled by the schema): 50 g of perfume and a quarter litre of eau de toilette (2024 brochure).",
+    "The tobacco allowance also allows 'an assortment of these products up to 250 g' instead of 200 cigarettes or 50 cigars; the schema cannot add a weight limit to cigarettes that already have a count, so only the counts are modelled.",
+    "The 12 May 2026 currency order (based on the 2026 finance law) changed the declaration procedure and added precious metals and stones; the article53 page, which cites it, still gives the 1,000-euro threshold.",
+    "Alcohol is read as a choice between 2 litres of wine and 1 litre of spirits, because the brochure says \"ou\" and, unlike for tobacco, allows no assortment."
+  ],
+  "gaps": [
+    "douane.gov.dz fails TLS verification in WebFetch; pages were opened with curl -k on the official domain.",
+    "The traveller web pages ('Vous arrivez en Algérie' article1, 'Effets et Objets Personnels' article502, 'Tout ce que vous devez savoir pour votre voyage en Algérie' article553) return a firewall block (HTTP 500), so only the June 2024 PDF brochure could be read. Search snippets suggest the article1 page still showed a 50,000-dinar allowance and 100 cigarillos; that could not be checked, and 150,000 DA from the 2024 brochure is used.",
+    "The 2024 brochure gives no allowance for cigarillos, smoking tobacco, beer, fortified wine or other alcoholic drinks, so those are not modelled.",
+    "No minimum age for the tobacco or alcohol allowance was found, so minAge is left out.",
+    "No rule for travellers carrying personal medicines was found on douane.gov.dz.",
+    "No 2025 or 2026 edition of the traveller brochure was found on douane.gov.dz."
+  ],
+  "verifiedAt": "2026-10-13"
+}

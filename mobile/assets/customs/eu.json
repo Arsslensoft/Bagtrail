@@ -1,0 +1,464 @@
+{
+  "id": "eu",
+  "name": "European Union",
+  "countries": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE"
+  ],
+  "freeMovementFrom": [
+    "AT",
+    "BE",
+    "BG",
+    "HR",
+    "CY",
+    "CZ",
+    "DK",
+    "EE",
+    "FI",
+    "FR",
+    "DE",
+    "GR",
+    "HU",
+    "IE",
+    "IT",
+    "LV",
+    "LT",
+    "LU",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SK",
+    "SI",
+    "ES",
+    "SE"
+  ],
+  "currency": "EUR",
+  "agencies": {
+    "*": {
+      "name": "Customs authority of the destination member state",
+      "url": "https://taxation-customs.ec.europa.eu/customs/national-customs-administrations-0_en"
+    },
+    "AT": {
+      "name": "Austrian Customs, Federal Ministry of Finance (Bundesministerium für Finanzen)",
+      "url": "https://www.bmf.gv.at/en/topics/customs.html"
+    },
+    "BE": {
+      "name": "General Administration of Customs and Excise, FPS Finance (Algemene Administratie van de Douane en Accijnzen / Administration générale des douanes et accises)",
+      "url": "https://financien.belgium.be/nl/douane_accijnzen"
+    },
+    "BG": {
+      "name": "National Customs Agency (Агенция „Митници“)",
+      "url": "https://customs.bg/"
+    },
+    "HR": {
+      "name": "Customs Administration, Ministry of Finance (Carinska uprava)",
+      "url": "https://carina.gov.hr/en"
+    },
+    "CY": {
+      "name": "Customs and Excise Department, Ministry of Finance",
+      "url": "https://www.mof.gov.cy/mof/customs/customs.nsf/"
+    },
+    "CZ": {
+      "name": "Customs Administration of the Czech Republic (Celní správa České republiky)",
+      "url": "https://celnisprava.gov.cz/"
+    },
+    "DK": {
+      "name": "Danish Customs Agency (Toldstyrelsen)",
+      "url": "https://toldst.dk/en-us"
+    },
+    "EE": {
+      "name": "Estonian Tax and Customs Board (Maksu- ja Tolliamet, EMTA)",
+      "url": "https://www.emta.ee/"
+    },
+    "FI": {
+      "name": "Finnish Customs (Tulli)",
+      "url": "https://tulli.fi/etusivu"
+    },
+    "FR": {
+      "name": "Direction générale des douanes et droits indirects (DGDDI)",
+      "url": "https://www.douane.gouv.fr/"
+    },
+    "DE": {
+      "name": "German Customs (Zoll), Generalzolldirektion",
+      "url": "https://www.zoll.de/"
+    },
+    "GR": {
+      "name": "Independent Authority for Public Revenue (AADE), Customs",
+      "url": "https://www.aade.gr/customs"
+    },
+    "HU": {
+      "name": "National Tax and Customs Administration (Nemzeti Adó- és Vámhivatal, NAV)",
+      "url": "https://nav.gov.hu/"
+    },
+    "IE": {
+      "name": "Revenue (Office of the Revenue Commissioners), Irish Tax and Customs",
+      "url": "https://www.revenue.ie/"
+    },
+    "IT": {
+      "name": "Customs and Monopolies Agency (Agenzia delle Accise, Dogane e Monopoli, ADM)",
+      "url": "https://www.adm.gov.it/"
+    },
+    "LV": {
+      "name": "State Revenue Service (Valsts ieņēmumu dienests, VID)",
+      "url": "https://www.vid.gov.lv/"
+    },
+    "LT": {
+      "name": "Customs of the Republic of Lithuania (Lietuvos Respublikos muitinė)",
+      "url": "https://www.lrmuitine.lt/"
+    },
+    "LU": {
+      "name": "Customs and Excise Agency (Administration des douanes et accises)",
+      "url": "https://douanes.public.lu/"
+    },
+    "MT": {
+      "name": "Malta Tax and Customs Administration (MTCA)",
+      "url": "https://mtca.gov.mt/"
+    },
+    "NL": {
+      "name": "Dutch Customs (Douane)",
+      "url": "https://www.douane.nl/"
+    },
+    "PL": {
+      "name": "National Revenue Administration (Krajowa Administracja Skarbowa, KAS)",
+      "url": "https://www.gov.pl/web/kas"
+    },
+    "PT": {
+      "name": "Tax and Customs Authority (Autoridade Tributária e Aduaneira, AT)",
+      "url": "https://info.portaldasfinancas.gov.pt/"
+    },
+    "RO": {
+      "name": "Romanian Customs Authority (Autoritatea Vamală Română)",
+      "url": "https://www.customs.ro/ro/"
+    },
+    "SK": {
+      "name": "Financial Administration of the Slovak Republic (Finančná správa)",
+      "url": "https://www.financnasprava.sk/"
+    },
+    "SI": {
+      "name": "Financial Administration of the Republic of Slovenia (Finančna uprava, FURS)",
+      "url": "https://www.fu.gov.si/"
+    },
+    "ES": {
+      "name": "Spanish Tax Agency (Agencia Estatal de Administración Tributaria), Customs and Excise",
+      "url": "https://sede.agenciatributaria.gob.es/"
+    },
+    "SE": {
+      "name": "Swedish Customs (Tullverket)",
+      "url": "https://www.tullverket.se/"
+    }
+  },
+  "sources": [
+    {
+      "id": "eu-allowances",
+      "title": "Your Europe: Rules for carrying alcohol and tobacco in the EU and leaving and entering the EU (last checked 21/09/2026)",
+      "url": "https://europa.eu/youreurope/citizens/travel/carry/alcohol-tobacco-cash/index_en.htm",
+      "language": "en"
+    },
+    {
+      "id": "eu-food",
+      "title": "Your Europe: Taking animal products, food or plants with you (last checked 23/12/2025)",
+      "url": "https://europa.eu/youreurope/citizens/travel/carry/meat-dairy-animal/index_en.htm",
+      "language": "en"
+    },
+    {
+      "id": "eu-cash",
+      "title": "European Commission (DG TAXUD): EU Cash Controls",
+      "url": "https://taxation-customs.ec.europa.eu/customs/prohibitions-restrictions/eu-cash-controls_en",
+      "language": "en"
+    },
+    {
+      "id": "eu-directive-art7",
+      "title": "Council Directive 2007/74/EC, Article 7 (monetary thresholds), copy on legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/eudr/2007/74/article/7",
+      "language": "en"
+    },
+    {
+      "id": "eu-directive-art8",
+      "title": "Council Directive 2007/74/EC, Article 8 (tobacco), copy on legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/eudr/2007/74/article/8",
+      "language": "en"
+    },
+    {
+      "id": "eu-directive-art9",
+      "title": "Council Directive 2007/74/EC, Article 9 (alcohol), copy on legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/eudr/2007/74/article/9",
+      "language": "en"
+    },
+    {
+      "id": "eu-territories",
+      "title": "European Commission (DG TAXUD): VAT territorial scope",
+      "url": "https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/how-does-vat-work/territorial-scope_en",
+      "language": "en"
+    },
+    {
+      "id": "eu-customs-list",
+      "title": "European Commission (DG TAXUD): National customs administrations",
+      "url": "https://taxation-customs.ec.europa.eu/customs/national-customs-administrations-0_en",
+      "language": "en"
+    },
+    {
+      "id": "eu-news-2025",
+      "title": "European Commission news: Consumer goods you can carry in your suitcase (22 July 2025)",
+      "url": "https://commission.europa.eu/news-and-media/news/consumer-goods-you-can-carry-your-suitcase-2025-07-22_en",
+      "language": "en"
+    },
+    {
+      "id": "eu-tobacco-revision",
+      "title": "European Commission (DG TAXUD): Revision of the Tobacco Taxation Directive (proposal)",
+      "url": "https://taxation-customs.ec.europa.eu/taxation/excise-duties/excise-duties-tobacco/revision-tobacco-taxation-directive-proposal_en",
+      "language": "en"
+    }
+  ],
+  "variants": [
+    {
+      "when": {
+        "traveller": "any"
+      },
+      "goods": {
+        "amount": 430,
+        "currency": "EUR",
+        "source": "eu-allowances",
+        "quote": "You may carry other goods up to a value of €300 per traveller or €430 for travellers by air and sea."
+      },
+      "alcohol": {
+        "minAge": 17,
+        "groups": [
+          {
+            "label": "Spirits over 22%, or other alcohol up to 22% (not still wine or beer)",
+            "alternatives": [
+              {
+                "label": "spirits over 22% vol, or undenatured ethyl alcohol of 80% vol or over",
+                "abvMin": 22,
+                "abvMinExclusive": true,
+                "litres": 1
+              },
+              {
+                "label": "fortified or sparkling wine and other alcoholic drinks up to 22% vol",
+                "abvMax": 22,
+                "types": [
+                  "sparkling_wine",
+                  "fortified_wine",
+                  "cider",
+                  "other_alcohol",
+                  "spirits"
+                ],
+                "litres": 2
+              }
+            ],
+            "source": "eu-allowances",
+            "quote": "1 litre of spirits over 22 % vol. (such as vodka or gin) or 1 litre of undenatured alcohol (ethyl alcohol) of 80% vol. (or over) or 2 litres of fortified (for example sherry or port) or sparkling wine"
+          },
+          {
+            "label": "Still wine",
+            "alternatives": [
+              {
+                "types": [
+                  "wine"
+                ],
+                "litres": 4
+              }
+            ],
+            "source": "eu-allowances",
+            "quote": "4 litres of still wine and"
+          },
+          {
+            "label": "Beer",
+            "alternatives": [
+              {
+                "types": [
+                  "beer"
+                ],
+                "litres": 16
+              }
+            ],
+            "source": "eu-allowances",
+            "quote": "16 litres of beer"
+          }
+        ]
+      },
+      "tobacco": {
+        "minAge": 17,
+        "groups": [
+          {
+            "label": "Tobacco (higher limit, applies to air travellers)",
+            "alternatives": [
+              {
+                "types": [
+                  "cigarettes"
+                ],
+                "count": 200
+              },
+              {
+                "label": "cigarillos (cigars of max 3 g each)",
+                "types": [
+                  "cigarillos"
+                ],
+                "count": 100
+              },
+              {
+                "types": [
+                  "cigars"
+                ],
+                "count": 50
+              },
+              {
+                "types": [
+                  "smoking_tobacco"
+                ],
+                "grams": 250
+              }
+            ],
+            "source": "eu-allowances",
+            "quote": "Higher limit ... 200 cigarettes or 100 cigarillos or 50 cigars or 250 g tobacco ... You may combine any of these tobacco products, but you must not exceed the total limit"
+          }
+        ]
+      }
+    }
+  ],
+  "restrictions": [
+    {
+      "topic": "biosecurity",
+      "text": "Travellers arriving from outside the EU may not bring any meat or dairy products. Exceptions: powdered infant milk, infant food and special medical foods up to 2 kg (shelf-stable, branded, unopened unless in use), fishery products up to 20 kg or 1 fish (whichever weighs most), and up to 2 kg of other products with no meat or milk such as honey. Undeclared meat or dairy is confiscated and destroyed and can bring a fine or prosecution.",
+      "source": "eu-food",
+      "title": "Meat and dairy cannot be brought into the EU",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "meat",
+          "dairy",
+          "fish",
+          "caviar",
+          "honey"
+        ]
+      }
+    },
+    {
+      "topic": "biosecurity",
+      "text": "Plants and plant products, including cut flowers, brought from outside the EU need a phytosanitary (plant health) certificate. Arrivals from the Faroe Islands or Greenland may bring up to 10 kg combined of meat, dairy and other non-plant, non-fish goods.",
+      "source": "eu-food",
+      "title": "Plants need a plant health certificate",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "plant",
+          "fruit_veg"
+        ]
+      }
+    },
+    {
+      "topic": "cash",
+      "text": "Anyone entering or leaving the EU with EUR 10,000 or more in cash must declare it on the EU cash declaration form. Cash includes banknotes and coins, bearer instruments such as cheques, travellers' cheques and money orders, gold coins of at least 90% gold and gold bars of at least 99.5% gold; in a group the limit applies to each person.",
+      "source": "eu-cash",
+      "title": "Declare cash of EUR 10,000 or more",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "cash",
+          "precious_metal"
+        ]
+      }
+    },
+    {
+      "topic": "tobacco",
+      "text": "Some member states use a lower tobacco limit of 40 cigarettes, 20 cigarillos, 10 cigars or 50 g tobacco. Your Europe says Bulgaria, Croatia, Greece, Hungary, Latvia, Lithuania, Poland and Slovakia apply it only to land and sea travellers, and Estonia and Romania to all travellers, so a traveller flying into Estonia or Romania should check that country's customs page.",
+      "source": "eu-allowances",
+      "title": "Some countries have a lower tobacco limit",
+      "severity": "low",
+      "when": {
+        "traits": [
+          "cigarettes",
+          "cigarillos",
+          "cigars",
+          "smoking_tobacco",
+          "heated_tobacco"
+        ]
+      }
+    },
+    {
+      "topic": "medicine",
+      "text": "Medicines needed for the traveller's own personal needs are not counted towards the EUR 430 value allowance. How much medicine you may carry, and the paperwork for controlled substances, are set by each member state, so check the destination's customs or health authority.",
+      "source": "eu-directive-art7",
+      "title": "Check the medicine rules of the country you land in",
+      "severity": "medium",
+      "when": {
+        "traits": [
+          "medicine"
+        ],
+        "insideToo": true
+      }
+    },
+    {
+      "topic": "other",
+      "text": "The value of a single item may not be split up to fit the allowance, so one item worth more than EUR 430 cannot be shared between travellers.",
+      "source": "eu-directive-art7",
+      "title": "One item cannot be split between travellers",
+      "severity": "medium",
+      "when": {
+        "over": [
+          "goods"
+        ]
+      }
+    },
+    {
+      "topic": "other",
+      "text": "Products from endangered animals or plants may need a CITES permit; for example you may only carry 125 g of sturgeon caviar without a permit.",
+      "source": "eu-food",
+      "title": "Goods from endangered species may need a permit",
+      "severity": "medium",
+      "when": {
+        "traits": [
+          "caviar",
+          "protected_species"
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "The EUR 430 value allowance is for air and sea travellers; land travellers get EUR 300. Some member states lower the value allowance to EUR 150 for travellers under 15 (Directive 2007/74/EC Article 7(2) does not let it go below EUR 150).",
+    "The value allowance covers 'other goods including perfume'; alcohol and tobacco inside their own allowances are not added to it (Directive 2007/74/EC Article 7(1) exempts goods 'other than those referred to in Section 3').",
+    "Travellers under 17 get no alcohol or tobacco allowance. Estonia's own customs page sets 18 as the minimum age for its tobacco allowance (see gaps).",
+    "Several member states set lower tobacco limits (40 cigarettes, 20 cigarillos, 10 cigars or 50 g) for land and sea arrivals; Directive 2007/74/EC Article 8(2) lets a state apply the lower limit to all travellers or only to travellers other than air travellers.",
+    "The 2-litre alternative is modelled on Directive 2007/74/EC Article 9(1)(b), 'a total of 2 litres of alcohol and alcoholic beverages of an alcoholic strength not exceeding 22 % vol' (other than still wine and beer), so cider and liqueurs up to 22% count there together with sparkling and fortified wine.",
+    "EU special fiscal territories are outside the EU VAT area even though they belong to a member state: the Canary Islands, Ceuta and Melilla (ES), the Åland Islands (FI, ISO AX), Mount Athos (GR), Livigno, Campione d'Italia and the Italian waters of Lake Lugano (IT), Heligoland and Büsingen (DE), and Guadeloupe, French Guiana, Martinique, Réunion, Mayotte and Saint-Martin (FR; they have their own ISO codes GP, GF, MQ, RE, YT and MF, so they are not in `freeMovementFrom`). Your Europe says arrivals from the Canary Islands 'or other territories where EU rules on VAT and excise do not apply' get the same allowances as arrivals from outside the EU, but `freeMovementFrom` works by country code and cannot tell, for example, a Canary Islands departure from mainland Spain.",
+    "Inside the EU (freeMovementFrom) there are no allowances, but goods must be for your own use and each state may publish guide levels for questioning, which cannot be below 800 cigarettes, 1 kg tobacco, 10 litres spirits, 20 litres fortified wine, 90 litres wine and 110 litres beer (source eu-news-2025).",
+    "Travelling between EU countries via Switzerland: Swiss rules apply, and alcohol or tobacco above the Swiss thresholds must be declared on entering Switzerland and again on re-entering the EU.",
+    "Recent changes checked: the Commission's July 2025 proposal to revise the Tobacco Taxation Directive (COM(2025) 580/581) was still a proposal sent to the Council and does not change traveller allowances; the allowances on Your Europe (last checked 21/09/2026) match Directive 2007/74/EC.",
+    "Agencies: names and URLs are taken from the Commission's list of national customs administrations; for AT, PL, PT and SK a customs-specific or working home page was used instead of the listed one (see gaps)."
+  ],
+  "gaps": [
+    "Estonia and Romania conflict: Your Europe says they apply the lower tobacco limit (40 cigarettes) to all travellers. Estonia's EMTA page (last updated 17.06.2026, which blocks automated access and could only be read through a text proxy) says 'an air passenger up to 200 cigarettes' and up to 250 g smoking tobacco, with a minimum age of 18. A customs.ro search snippet also gives 200 cigarettes for air arrivals. Neither national page could be opened directly, so the EU higher limit is kept for all air arrivals and the conflict is flagged in a tobacco restriction. The schema cannot express per-member-state tobacco limits.",
+    "Heated tobacco sticks and e-cigarette liquids: the Your Europe page gives no traveller allowance for them and member states classify them differently, so no limit is set. The server will see no EU limit for heated_tobacco or e_liquid.",
+    "Medicines: no EU-wide official page on how much medicine a traveller may carry into the EU was found. The Schengen certificate for narcotic and psychotropic medicines (Schengen Convention Article 75) could not be checked because EUR-Lex returned no content to the fetch tool.",
+    "Directive 2007/74/EC was read from the legislation.gov.uk copy (as at 31 December 2020) because EUR-Lex would not load. All limits in the variant are quoted from the Your Europe page.",
+    "Which member states use the EUR 150 under-15 value threshold is not listed on the Commission pages, so it is not modelled.",
+    "Agency URLs not confirmed from this machine: customs.bg and mof.gov.cy failed the TLS handshake; emta.ee, tulli.fi, aade.gr, lrmuitine.lt, mtca.gov.mt and customs.ro answered with a Cloudflare bot check (HTTP 403). These are the URLs on the Commission's list. tullverket.se was confirmed by WebFetch; all other agency URLs returned HTTP 200. The Commission's listed URLs for Portugal (sitfiscal.portaldasfinancas.gov.pt/geral/, 404) and Slovakia (servis.financnasprava.sk/odstavka/, an outage page) were replaced with home pages that load."
+  ],
+  "verifiedAt": "2026-10-13"
+}

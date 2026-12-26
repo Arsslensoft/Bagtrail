@@ -1,0 +1,233 @@
+{
+  "id": "ae",
+  "name": "United Arab Emirates",
+  "countries": [
+    "AE"
+  ],
+  "freeMovementFrom": [],
+  "currency": "AED",
+  "agencies": {
+    "*": {
+      "name": "Federal Authority for Identity, Citizenship, Customs & Port Security (ICP), with the local customs of each emirate (e.g. Dubai Customs)",
+      "url": "https://icp.gov.ae/en/"
+    }
+  },
+  "sources": [
+    {
+      "id": "ae-customs-clearance",
+      "title": "Customs clearance (UAE government portal u.ae)",
+      "url": "https://u.ae/en/information-and-services/visiting-and-exploring-the-uae/Tourist-services-and-information/Customs-clearance",
+      "language": "en"
+    },
+    {
+      "id": "ae-dubai-guide-2025",
+      "title": "Passenger Customs Guide, Version No. 6 - 2025 (Dubai Customs)",
+      "url": "https://www.dubaicustoms.gov.ae/en/OpenData/Publications/PassengerCustomsGuide.pdf",
+      "language": "en"
+    },
+    {
+      "id": "ae-medicines",
+      "title": "Drugs and controlled medicines (UAE government portal u.ae)",
+      "url": "https://u.ae/en/information-and-services/health-and-fitness/Health-and-wellbeing/drugs-and-controlled-medicines",
+      "language": "en"
+    }
+  ],
+  "variants": [
+    {
+      "when": {
+        "traveller": "any"
+      },
+      "goods": {
+        "amount": 3000,
+        "currency": "AED",
+        "source": "ae-customs-clearance",
+        "quote": "value of gifts, perfumes and personal luggage does not exceed AED 3,000"
+      },
+      "alcohol": {
+        "minAge": 18,
+        "groups": [
+          {
+            "label": "Alcoholic drinks or beer",
+            "alternatives": [
+              {
+                "label": "alcoholic beverages (any, beer included)",
+                "types": [
+                  "beer",
+                  "cider",
+                  "wine",
+                  "sparkling_wine",
+                  "fortified_wine",
+                  "spirits",
+                  "other_alcohol"
+                ],
+                "litres": 4
+              },
+              {
+                "label": "2 cartons of beer (24 cans of up to 355 ml each, 17.04 litres)",
+                "types": [
+                  "beer"
+                ],
+                "litres": 17.04
+              }
+            ],
+            "source": "ae-customs-clearance",
+            "quote": "Alcoholic beverages not exceeding 4 litres or 2 cartons of beer, each consisting of 24 cans not exceeding 355 ml for each can.",
+            "exclusive": true
+          }
+        ]
+      },
+      "tobacco": {
+        "minAge": 18,
+        "groups": [
+          {
+            "label": "Tobacco",
+            "alternatives": [
+              {
+                "types": [
+                  "cigarettes"
+                ],
+                "count": 200
+              },
+              {
+                "types": [
+                  "cigars"
+                ],
+                "count": 50
+              },
+              {
+                "label": "tobacco, tumbak or hookah molasses",
+                "types": [
+                  "smoking_tobacco"
+                ],
+                "grams": 500
+              }
+            ],
+            "source": "ae-customs-clearance",
+            "quote": "A total number of 200 cigarettes, or 50 cigars or 500 grams of tobacco (minced or pressed for pipes) or minced/pressed tobacco for smoking, tumbâk (pure tobacco) or hookah molasses"
+          }
+        ]
+      }
+    }
+  ],
+  "restrictions": [
+    {
+      "topic": "cash",
+      "text": "Travellers entering or leaving the UAE with more than AED 60,000 in cash, or the equivalent in other currencies, financial instruments, precious metals or valuable stones, must declare it to ICP (online or with the Afseh app). Amounts carried by children under 18 are added to their parent's or companion's limit.",
+      "source": "ae-customs-clearance",
+      "title": "Declare cash above AED 60,000",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "cash",
+          "precious_metal",
+          "jewellery"
+        ]
+      }
+    },
+    {
+      "topic": "medicine",
+      "text": "Narcotic, psychotropic and other class A or B controlled medicines are not freely available and cannot be freely imported; some medicines need a permit from the Ministry of Health and Prevention. Other prescribed medicines for personal use may be brought in normal quantity.",
+      "source": "ae-medicines",
+      "title": "Check whether your medicine needs a permit",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "medicine"
+        ]
+      }
+    },
+    {
+      "topic": "alcohol",
+      "text": "Cigarettes, tobacco products and alcoholic drinks are not allowed in, and get no exemption, for passengers under 18. In Dubai, alcohol above the allowance is confiscated rather than taxed.",
+      "source": "ae-dubai-guide-2025",
+      "title": "Alcohol and tobacco above the allowance can be confiscated",
+      "severity": "medium",
+      "when": {
+        "over": [
+          "alcohol",
+          "tobacco"
+        ]
+      }
+    },
+    {
+      "topic": "tobacco",
+      "text": "E-cigarettes and electronic hookahs are listed among restricted goods that need prior approval from the authority concerned.",
+      "source": "ae-customs-clearance",
+      "title": "E-cigarettes need prior approval",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "vape"
+        ]
+      }
+    },
+    {
+      "topic": "prohibited",
+      "text": "Banned items include recreational drugs and narcotics, pirated content, counterfeit currency, items used in black magic or sorcery, publications and artwork that contradict Islamic teachings, and gambling tools.",
+      "source": "ae-customs-clearance",
+      "title": "Drugs and gambling tools are banned",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "cannabis",
+          "drug_gear",
+          "gambling"
+        ]
+      }
+    },
+    {
+      "topic": "prohibited",
+      "text": "Dubai Customs also bars passengers from bringing in nasvar or betel leaves (paan) of any kind, counterfeit goods and counterfeit money.",
+      "source": "ae-dubai-guide-2025",
+      "title": "Betel leaves and nasvar are banned",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "betel"
+        ]
+      }
+    },
+    {
+      "topic": "electronics",
+      "text": "Drones, wireless devices, electronic devices of all kinds, and filming equipment for news, films or official events are listed among goods that need a permit from the relevant authority.",
+      "source": "ae-dubai-guide-2025",
+      "title": "Drones and wireless devices need a permit",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "drone",
+          "radio"
+        ]
+      }
+    },
+    {
+      "topic": "biosecurity",
+      "text": "Domestic animals, plants and seedlings, food products, medicines and medical equipment need permits from the relevant authorities; agricultural seedlings containing soil may not be brought in, and food or consumer goods in commercial quantities are not allowed in an individual traveller’s name.",
+      "source": "ae-dubai-guide-2025",
+      "title": "Food, plants and medicines may need a permit",
+      "severity": "medium",
+      "when": {
+        "traits": [
+          "food",
+          "plant",
+          "palm"
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "The Dubai Customs mobile page 'Permitted Customs-Exempted Items' (dubaicustoms.gov.ae/en/mobile/Pages/PermittedItems.aspx) still says 400 cigarettes, but the 2024 and 2025 editions of the Dubai Passenger Customs Guide and the u.ae portal (updated 30 Sep 2026) say 200 cigarettes; 200 is used.",
+    "The 2024 Dubai Passenger Customs Guide exempted personal e-cigarettes, heated-tobacco devices and nicotine refills; that item is gone from the 2025 edition.",
+    "Commercial samples worth up to AED 5,000 are exempt from duty under GCC rules (2025 Dubai guide).",
+    "The beer limit of 17.04 litres is 2 cartons x 24 cans x 355 ml, the largest can size the rule allows.",
+    "Alcohol is one choice: up to 4 litres of alcoholic beverages, or 2 cartons of beer (24 cans of up to 355 ml each). The check uses whichever option covers everything you carry."
+  ],
+  "gaps": [
+    "No official page found states that the alcohol allowance is only for non-Muslim travellers; the condition is left out.",
+    "mohap.gov.ae could not be reached (TLS handshake fails from this network), so the MOHAP rule on carrying controlled medicines (reported as up to 3 months' supply with prescription and optional e-permit) could not be checked and is not stated.",
+    "A ban on bringing alcohol into Sharjah is widely reported but was not found on sharjahcustoms.gov.ae.",
+    "No allowance for cigarillos or heated tobacco is stated, so they are not modelled.",
+    "icp.gov.ae does not publish the passenger allowances as a readable page; the Abu Dhabi passengers guide linked from u.ae returns 404. The federal portal u.ae and the Dubai Customs guide are used instead."
+  ],
+  "verifiedAt": "2026-10-13"
+}

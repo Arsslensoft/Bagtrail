@@ -1,0 +1,637 @@
+# The dev set: what travellers write, with the traits a customs officer would see
+# in it. Written by hand, apart from the training data, for choosing thresholds
+# and looking at misses. It shares no name with test.tsv. Never train on it.
+Aleve	medicine
+the pill, 3 months' worth	medicine
+nan's arthritis meds	medicine
+iron supplements	medicine
+steroid cream for eczema	medicine
+probiotics	medicine
+antibotics from the dentist	medicine
+stuff for diarrhoea	medicine
+reflux meds	medicine
+cystitis sachets	medicine
+Daflon 500	medicine
+pilule du lendemain	medicine
+cachets contre le mal de tête	medicine
+ACC akut 600	medicine
+Nolotil	medicine
+Moment Act	medicine
+keelpastilles	medicine
+دواء الصرع	medicine
+مضاد حيوي	medicine
+Rutinoscorbin	medicine
+頭痛薬	medicine
+активированный уголь	medicine
+trousse à pharmacie	?medicine
+Dexedrine	med_amphetamine
+dexamfetamine 5mg	med_amphetamine
+Zenzedi	med_amphetamine
+Tentin 5 mg	med_amphetamine
+dexanfetamina	med_amphetamine
+Percocet	med_narcotic
+Suboxone film	med_narcotic
+Solpadeine Max	med_narcotic
+Skenan LP 30	med_narcotic
+ixprim	med_narcotic
+Palexia retard	med_narcotic
+Elvanse 30	med_narcotic,?med_amphetamine
+Mucinex D	med_pseudoephedrine
+Clarinase	med_pseudoephedrine
+Rhinureflex	med_pseudoephedrine
+Reactine Duo	med_pseudoephedrine
+Acatar Acti-Tabs	med_pseudoephedrine
+alprazolan 0.25	med_psychotropic
+Equasym XL 10mg	med_psychotropic
+temazepam	med_psychotropic
+Klonopin	med_psychotropic
+Imovane	med_psychotropic
+lysanxia	med_psychotropic
+Rubifén	med_psychotropic
+echinacea drps for colds	med_herbal
+triphala	med_herbal
+devil's claw tablets	med_herbal
+gélules de passiflore	med_herbal
+Ginkgo-Tropfen	med_herbal
+六味地黄丸	med_herbal
+infusión de boldo para el hígado	med_herbal,?food,?plant
+زعتر للكحة	med_herbal,?food,?plant
+pre-rolls from the dispensary	cannabis
+hashish	cannabis
+تكروري	cannabis
+esrar	cannabis
+delta-8 cart	cannabis,vape,?battery
+edibles from Colorado	cannabis,?food
+hemp flower	cannabis,?plant
+Kinder Bueno	food
+oreos	food
+shortbred tin	food
+marshmellows	food
+nougat de Montélimar	food
+pain d'épices	food
+moutarde de Dijon	food
+Marzipan aus Lübeck	food
+alfajores	food
+cantucci	food
+stroopwafels	food
+كعك ورقة	food
+ملسوقة	food
+simit	food
+ポッキー	food
+παξιμάδια	food
+matcha tin	food,?plant
+dukkah	food,?plant
+yerba mate	food,?plant
+ملوخية	food,?plant
+Whiskas sachets	food,?meat
+instant ramen beef flavour	food,?meat
+hot chocolate sachets	food,?dairy
+krówki	food,?dairy
+trail mix	food,?fruit_veg
+mayonaise	food,?egg
+bolo de mel da Madeira	food,?honey
+Sprite	?food
+tonic water	?food
+limonade	?food
+квас	?food,?other_alcohol
+biltong from my South African mate	meat
+tin of spam	meat
+steaks in a cool box	meat
+black puding	meat
+rillettes du Mans	meat
+Leberwurst im Glas	meat
+speck dell'Alto Adige	meat
+presunto	meat
+frikandellen	meat
+عصبان	meat
+pastırma	meat
+kiełbasa wiejska	meat
+half a brie	dairy
+haloumi	dairy
+condenced milk	dairy
+Comté 18 mois	dairy
+fromage à raclette	dairy
+dulce de leche	dairy
+pecorino sardo	dairy
+لبنة	dairy
+kaşar	dairy
+twaróg	dairy
+kippers	fish
+tinned mackeral	fish
+huîtres	fish
+Rollmops	fish
+pulpo	fish
+かつお節	fish
+gerookte paling	fish
+sturgeon roe	caviar
+Petrossian 50 g	caviar
+havyar	caviar
+scotch eggs	egg,meat
+pickled eggs	egg
+powdered egg	egg
+omelette froide	egg
+haşlanmış yumurta	egg
+frittata di zucchine	egg,?fruit_veg
+heather honey	honey
+chunk of honeycomb	honey
+miel de sidr du Yémen	honey
+miele di castagno	honey
+μέλι	honey
+royal jelly	honey,?medicine
+strawberies	fruit_veg
+pinapple	fruit_veg
+fresh chillies	fruit_veg
+garlic bulbs	fruit_veg
+clementines corses	fruit_veg
+truffe noire	fruit_veg
+Sauerkraut	fruit_veg
+ciliegie	fruit_veg
+هندي سلطان الغلة	fruit_veg
+śliwki suszone	fruit_veg
+荔枝	fruit_veg
+bonsai	plant
+compost sample	plant
+packet of wildflower seeds	plant
+monstera cutting in a wet paper towel	plant
+bouquet de pivoines	plant
+graines de piment	plant
+Lavendelstrauß	plant
+bulbi di zafferano	plant
+wooden train set for Leo	wood
+carved walking stick	wood
+cadre en chêne	wood
+Weihnachtspyramide	wood
+tagliere in legno	wood
+rattan lampshade	wood,?palm
+ahşap tavla	wood,?gambling
+coconut palm sapling	palm
+cesta de hojas de palma	palm,?wood
+مظلة سعف	palm,?wood
+mehndi kit	henna,?plant
+red henna for my hair	henna,?plant
+хна	henna,?plant
+betel leaf and lime	betel,?plant,?food
+पान का पत्ता	betel,?plant,?food
+gutka packets	betel,smokeless_tobacco
+Airwaves	chewing_gum,?food
+Extra peppermint gum	chewing_gum,?food
+bubblegum	chewing_gum,?food
+Freedent	chewing_gum,?food
+Falım	chewing_gum,?food
+dads golf clubs	outdoor_gear
+muddy trail runners	outdoor_gear
+hammock and tarp	outdoor_gear
+tente Quechua	outdoor_gear
+VTT	outdoor_gear
+Angelrute	outdoor_gear
+scarponi da trekking	outdoor_gear
+Budwieser	beer
+BrewDog	beer
+La Chouffe	beer
+Krombacher	beer
+Birra Moretti	beer
+Żywiec	beer
+Bulmers	cider
+Savanna Dry	cider
+Thatchers Gold	cider
+poiré fermier de Normandie	cider
+sidra natural asturiana	cider
+Shiraz	wine
+NZ savignon blanc	wine
+Côtes du Rhône	wine
+Vieux Mornag	wine
+Ribera del Duero	wine
+Nero d'Avola	wine
+tinto do Douro	wine
+Киндзмараули	wine
+Veuve Clicquot	sparkling_wine
+Bollinger	sparkling_wine
+blanquette de Limoux	sparkling_wine
+spumante Ferrari	sparkling_wine
+espumante da Bairrada	sparkling_wine
+Cinzano Bianco	fortified_wine
+Taylor's tawny	fortified_wine
+banyuls	fortified_wine
+palo cortado	fortified_wine
+moscatel de Setúbal	fortified_wine
+Jack Danials	spirits
+Stolichnaya	spirits
+Kraken rum	spirits
+bottle of sloe gin	spirits
+pastis 51	spirits
+Cointreau	spirits
+cédratine	spirits
+mezcal	spirits
+aguardente	spirits
+عرق زحلاوي	spirits
+كونياك	spirits
+Havana Club 7	spirits,?cuban
+hard seltzer	other_alcohol
+WKD Blue	other_alcohol
+premixed Aperol Spritz	other_alcohol
+miód pitny	other_alcohol
+punch coco 16°	other_alcohol,?spirits
+لاقمي	?other_alcohol,?food
+Winston Blue	cigarettes
+Benson & Hegdes	cigarettes
+10 fags	cigarettes
+Royale menthol	cigarettes
+Ducados	cigarettes
+باكو ميريت	cigarettes
+szlugi	cigarettes
+сигареты	cigarettes
+Villiger minis	cigarillos
+boîte de Ninas	cigarillos
+Backwoods	cigarillos,?cigars
+H. Upmann Magnum 46	cigars,cuban
+Hoyo de Monterrey Epicure No. 2	cigars,cuban
+Bolivar Belicosos Finos	cigars,cuban
+Quintero Brevas	cigars,cuban
+سيجار كوبي	cigars,cuban
+Padrón 1964	cigars
+Davidoff robusto	cigars
+doosje sigaren	cigars
+Old Holborn	smoking_tobacco
+Fleur du Pays	smoking_tobacco
+Pfeifentabak	smoking_tobacco
+Van Nelle zwaar	smoking_tobacco
+Fiit sticks	heated_tobacco
+加熱式タバコ	heated_tobacco
+Ploom X	heated_tobacco,?battery
+Vuse pods	vape
+clearomiseur	vape
+Lost Mary	vape,?battery
+vapoteuse	vape,?battery
+pod descartável	vape,?battery
+вейп	vape,?battery
+chicha	shisha
+waterpijp	shisha
+أرجيلة	shisha
+Fumari white gummi bear	shisha,smoking_tobacco
+Starbuzz blue mist	shisha,smoking_tobacco
+Grizzly wintergreen	smokeless_tobacco
+toombak	smokeless_tobacco
+khaini	smokeless_tobacco
+tabac à chiquer	smokeless_tobacco
+Kautabak	smokeless_tobacco
+Killa cold mint	nicotine_pouch
+White Fox double mint	nicotine_pouch
+on! berry 4mg	nicotine_pouch
+Duracell 9V	battery
+18650 cells	battery
+portible charger 10000	battery
+e-bike battery	battery
+piles rechargeables	battery
+Akkupack Makita	battery
+patinete eléctrico	battery
+充电宝	battery
+Beats Studio Buds	?battery
+hair clippers	?battery
+Fuji X100V	?battery
+Steam Deck	?battery
+tablette Lenovo	?battery
+montre connectée	?battery
+E-Reader Tolino	?battery
+كاميرا	?battery
+baby monitor	?battery,?radio
+spare Fairphone	phone,?battery
+work moblie	phone,?battery
+portable du boulot	phone,?battery
+cellulare della nonna	phone,?battery
+telemóvel antigo	phone,?battery
+cep telefonu	phone,?battery
+Ryze Tello	drone,?battery
+Holy Stone HS720	drone,?battery
+Autel Evo Nano	drone,?battery
+quadricoptère	drone,?battery
+ドローン	drone,?battery
+Motorola two-way radios	radio,?battery
+Kenwood transceiver	radio,?battery
+poste radio à piles	radio,?battery
+portofoon	radio,?battery
+telsiz	radio,?battery
+Thuraya	radio,?phone,?battery
+Celestron	optics_gps
+spotting scope	optics_gps
+Swarovski Optik 8x32	optics_gps
+longue-vue	optics_gps
+prismáticos	optics_gps
+lornetka	optics_gps
+Magellan eXplorist	optics_gps,?battery
+Uniden R7	radar_laser,?battery
+brouilleur de radar	radar_laser,?battery
+rilevatore di autovelox	radar_laser,?battery
+signet ring	jewellery,?precious_metal
+tennis bracelet, white gold	jewellery,?precious_metal
+gourmette en argent	jewellery,?precious_metal
+bague de fiançailles	jewellery,?precious_metal
+خلخال فضة	jewellery,?precious_metal
+gerdanlık	jewellery,?precious_metal
+चूड़ियाँ	jewellery,?precious_metal
+Omega Seamaster	jewellery
+opal pendent	jewellery
+Perlenohrringe	jewellery
+platinum bar from the bank	precious_metal
+Maple Leaf 1/4 oz	precious_metal
+marengo d'oro	precious_metal
+cumhuriyet altını	precious_metal
+sztabka złota	precious_metal
+8k in sterling notes	cash
+stack of dirhams	cash
+billets de 500 euros	cash
+contant geld	cash
+دينارات في ظرف	cash
+现金	cash
+old Buddha statue from a temple	antique
+fragments de mosaïque romaine	antique
+tapis ancien de Kairouan	antique
+anfora etrusca	antique
+zabytkowa ikona	antique
+Victorian pocket watch	antique,?jewellery
+grandad's shot gun	weapon
+revolver	weapon
+bow and arrows	weapon
+poing américain	weapon
+Schlagstock	weapon
+balas	weapon
+throwing stars	weapon,?blade
+kukri	blade
+KA-BAR	blade
+cran d'arrêt	blade
+couteau Laguiole	blade
+pugnale	blade
+çakı	blade
+chef's knife	?blade
+box cutter	?blade
+bear spray	self_defence
+tear gas canister	self_defence
+gaz poivre	self_defence
+gaz pieprzowy	self_defence
+Elektroschocker	self_defence,?battery
+firecrackers	fireworks
+rockets for NYE x6	fireworks
+mortiers d'artifice	fireworks
+Wunderkerzen	fireworks
+havai fişek	fireworks
+party poppers	?fireworks
+super soaker	toy_gun
+toy revolver with holster	toy_gun
+X-Shot blaster	toy_gun
+fusil en plastique	toy_gun
+BB gun	toy_gun,?weapon
+chillum	drug_gear
+dab rig	drug_gear
+rolling tray	drug_gear
+Blättchen	drug_gear
+bibułki	drug_gear
+scrach cards	gambling
+roulette wheel	gambling
+tickets de loto	gambling
+aligator belt	protected_species
+lizard skin watch strap	protected_species
+queen conch shell	protected_species
+seal fur hat	protected_species
+dried seahorses	protected_species
+branche de corail	protected_species
+hand-me-downs for the baby	used_clothes
+charity shop coat	used_clothes
+habits portés pour Emmaüs	used_clothes
+tweedehands kleding	used_clothes
+zapatos usados	used_clothes
+crystal decanter	-
+cocktail shaker	-
+pint glass	-
+tea strainer	-
+coffee filter papers	-
+cake stand	-
+sushi socks	-
+cherry print skirt	-
+mint green polo shirt	-
+almond hand soap	-
+vanilla room diffuser	-
+aloe vera gel	-
+rose water toner	-
+tea tree face wash	-
+lavender pillow spray	-
+medicine ball	-
+nurse costume	-
+reusable face mask	-
+hand sanitiser	-
+denture tablets	-
+travel iron	-
+zebra print rug	-
+flamingo inflatable	-
+unicorn backpack	-
+dinosaur toy	-
+cat ear headband	-
+mock croc belt	-
+foam sword	-
+arrow keyring	-
+tobacco scented aftersahve	-
+metallic silver shorts	-
+caramel coloured cardigan	-
+play money	-
+travel wallet	-
+Radio Times	-
+sim card	-
+screen protector	-
+laser cut invitations	-
+leather satchel	-
+joggers	-
+bikini	-
+flipflops	-
+chelsea boots	-
+espadrilles	-
+bucket hat	-
+sunglases	-
+mouthwash	-
+dental floss	-
+shower gel	-
+moisteriser	-
+eyeliner	-
+driving lisence	-
+visa paperwork	-
+french dictionery	-
+Barbie	-
+Playmobil farm	-
+bath toys	-
+can opener	-
+tablecloth	-
+thermos, empty	-
+baby wipes	-
+baby sling	-
+skiping rope	-
+snorkel	-
+ski helmet	-
+TSA lock	-
+luggage tag	-
+pillowcase	-
+clothes pegs	-
+gym shorts	-
+dressing gown	-
+pencil sharpener	-
+shoe horn	-
+knitting needles	-
+nail clippers	-
+hair spary	-
+vaseline	-
+bucket and spade	-
+magnifying glass	-
+swim cap	-
+Dr. Martens	-
+Roku remote	-
+blackberry coloured nail varnish	-
+plastic photo frame	-
+Puma tracksuit	-
+Jaguar keyring	-
+The Grapes of Wrath	-
+peppermint foot scrub	-
+goldfish bowl	-
+tie clip box, empty	-
+Oasis vinyl	-
+mens boxer briefs	-
+spare hearing aid case	-
+nursing cover	-
+plum coloured beanie	-
+camel print notebook	-
+toddler reins	-
+choir folder	-
+hen party sashes	-
+wine cooler sleeve	-
+old school reports	-
+loafers	-
+koala plush	-
+carafe	-
+flûte à bec en plastique	-
+seau à glace	-
+boule à thé	-
+essoreuse à salade	-
+saladier	-
+cuillères à soupe	-
+rouge à joues pêche	-
+écharpe moutarde	-
+chaussons mouton	-
+sac façon croco	-
+bague de serrage	-
+collier pour chien	-
+gilet en laine	-
+doudoune	-
+casquete NY	-
+shampoing sec	-
+coton-tiges	-
+brosse à cheveux	-
+mousse à raser	-
+permis de conduire	-
+bande dessinée	-
+mots croisés	-
+tétine	-
+matelas à langer	-
+masque et tuba	-
+bonet de bain	-
+cadena de valise	-
+étiquettes de bagage	-
+taie d'oreiller	-
+couverture polaire	-
+rallonge électrique	-
+faux cils	-
+tenue de judo	-
+papier cadeau	-
+jupe vert olive	-
+gomme et crayon	-
+guirlande lumineuse	-
+attestation d'assurance	-
+bouillotte	-
+pince à épiler	-
+porte-monnaie vide	-
+tasse canard	-
+clé USB	-
+masque de sommeil	-
+Dirndl	-
+Schlafanzug	-
+Brillenetui	-
+Kaffeebecher	-
+Pfefferminz-Fußcreme	-
+Trinkflasche	-
+Schulranzen	-
+Malbuch	-
+Buttermesser	-
+Bierdeckel	-
+Lesebrille	-
+bufanda	-
+chanclas	-
+secador de pelo	-
+aceitera vacía	-
+pendrive	-
+dominó	-
+jabón de aceite de oliva	-
+paraguas plegable	-
+peine	-
+pinzas	-
+huevera de plástico, vacía	-
+copia del DNI	-
+cappellino	-
+reggiseno	-
+tovaglia	-
+porta pillole	-
+dopobarba	-
+pinne	-
+quaderno	-
+sciarpa bordeaux	-
+giubbotto	-
+tazzina da caffè	-
+chapéu de sol	-
+meias	-
+pente	-
+boneca	-
+sapatos de salto	-
+estojo	-
+saca-rolhas	-
+almofada	-
+nachthemd	-
+wandelwagen	-
+koffiemok	-
+sjaal	-
+haarelastiekjes	-
+notitieboek	-
+badjas	-
+broodtrommel, leeg	-
+حزام	-
+حقيبة يد	-
+مشط	-
+صابون زيت الزيتون	-
+مظلة مطر	-
+معطف	-
+قلم	-
+كاس قهوة فارغ	-
+لعبة أطفال	-
+وسادة	-
+كبوس	-
+chaussette lel riadha	-
+tabliya mte3 lkoujina	-
+gömlek	-
+yastık	-
+kahve fincanı	-
+tarak	-
+bavul kilidi	-
+eşofman	-
+bardak altlığı	-
+ayakkabı	-
+okulary	-
+szalik	-
+długopisy	-
+kosmetyczka	-
+szampon	-
+kubek	-
+plecak	-
+klapki	-
+傘	-
+弁当箱	-
+毛巾	-
+帽子	-
+тапочки	-
+расчёска	-
+блокнот	-
+ομπρέλα	-
+πετσέτα	-
+तौलिया	-
+किताब	-

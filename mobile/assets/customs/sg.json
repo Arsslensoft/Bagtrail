@@ -1,0 +1,455 @@
+{
+  "id": "sg",
+  "name": "Singapore",
+  "countries": [
+    "SG"
+  ],
+  "freeMovementFrom": [],
+  "currency": "SGD",
+  "agencies": {
+    "*": {
+      "name": "Singapore Customs",
+      "url": "https://www.customs.gov.sg/"
+    }
+  },
+  "sources": [
+    {
+      "id": "sg-concessions",
+      "title": "Duty-Free Concession and GST Import Relief",
+      "url": "https://www.customs.gov.sg/at-customs/arriving-in-singapore/duty-free-concession-gst-relief/",
+      "language": "en"
+    },
+    {
+      "id": "sg-prohibited",
+      "title": "Controlled and Prohibited Goods for Imports",
+      "url": "https://www.customs.gov.sg/doing-business/import-operations/import-procedures/controlled-and-prohibited-goods-for-imports/",
+      "language": "en"
+    },
+    {
+      "id": "sg-penalties",
+      "title": "Travel Rules and Penalties",
+      "url": "https://www.customs.gov.sg/at-customs/travel-rules-and-penalties/",
+      "language": "en"
+    },
+    {
+      "id": "hsa-tobacco",
+      "title": "Overview of tobacco control (Health Sciences Authority)",
+      "url": "https://www.hsa.gov.sg/tobacco-regulation/overview/",
+      "language": "en"
+    },
+    {
+      "id": "hsa-medicines",
+      "title": "Travelling with medications to Singapore (Health Sciences Authority)",
+      "url": "https://www.hsa.gov.sg/travelling-with-medication-and-medical-devices/personal-medications/",
+      "language": "en"
+    },
+    {
+      "id": "ica-cash",
+      "title": "Taking Cash In and Out of Singapore (Immigration & Checkpoints Authority)",
+      "url": "https://www.ica.gov.sg/enter-transit-depart/at-our-checkpoints/for-travellers/CBNI",
+      "language": "en"
+    }
+  ],
+  "variants": [
+    {
+      "when": {
+        "traveller": "any",
+        "minHoursAway": 48,
+        "notFrom": [
+          "MY"
+        ]
+      },
+      "goods": {
+        "amount": 500,
+        "currency": "SGD",
+        "source": "sg-concessions",
+        "quote": "48 hours or more Up to S$500"
+      },
+      "alcohol": {
+        "minAge": 18,
+        "groups": [
+          {
+            "label": "Spirits: at most 1 litre",
+            "alternatives": [
+              {
+                "label": "spirits",
+                "types": [
+                  "spirits"
+                ],
+                "litres": 1
+              }
+            ],
+            "source": "sg-concessions",
+            "quote": "Choose one option: Option Spirits Wine Beer A 1 Litre 1 Litre - B 1 Litre - 1 Litre C - 1 Litre 1 Litre D - 2 Litre - E - - 2 Litres"
+          },
+          {
+            "label": "Wine and beer",
+            "alternatives": [
+              {
+                "label": "wine",
+                "types": [
+                  "wine",
+                  "sparkling_wine"
+                ],
+                "litres": 2
+              },
+              {
+                "label": "beer",
+                "types": [
+                  "beer"
+                ],
+                "litres": 2
+              }
+            ],
+            "source": "sg-concessions",
+            "quote": "Choose one option: Option Spirits Wine Beer A 1 Litre 1 Litre - B 1 Litre - 1 Litre C - 1 Litre 1 Litre D - 2 Litre - E - - 2 Litres"
+          }
+        ],
+        "total": {
+          "label": "All liquor together: at most 2 litres",
+          "litres": 2,
+          "source": "sg-concessions",
+          "quote": "Choose one option: Option Spirits Wine Beer A 1 Litre 1 Litre - B 1 Litre - 1 Litre C - 1 Litre 1 Litre D - 2 Litre - E - - 2 Litres"
+        }
+      },
+      "tobacco": {
+        "groups": [
+          {
+            "label": "No duty-free tobacco",
+            "alternatives": [
+              {
+                "label": "cigarettes",
+                "types": [
+                  "cigarettes"
+                ],
+                "count": 0
+              },
+              {
+                "label": "cigarillos",
+                "types": [
+                  "cigarillos"
+                ],
+                "count": 0
+              },
+              {
+                "label": "cigars",
+                "types": [
+                  "cigars"
+                ],
+                "count": 0
+              },
+              {
+                "label": "heated tobacco",
+                "types": [
+                  "heated_tobacco"
+                ],
+                "count": 0
+              },
+              {
+                "label": "smoking tobacco",
+                "types": [
+                  "smoking_tobacco"
+                ],
+                "grams": 0
+              }
+            ],
+            "source": "sg-concessions",
+            "quote": "There is no duty-free concession or GST import relief for cigarettes and tobacco products."
+          }
+        ]
+      }
+    },
+    {
+      "when": {
+        "traveller": "any",
+        "minHoursAway": 48
+      },
+      "goods": {
+        "amount": 500,
+        "currency": "SGD",
+        "source": "sg-concessions",
+        "quote": "48 hours or more Up to S$500"
+      },
+      "alcohol": {
+        "minAge": 18,
+        "groups": [
+          {
+            "label": "No duty-free liquor when arriving from Malaysia",
+            "alternatives": [
+              {
+                "label": "any liquor",
+                "types": [
+                  "beer",
+                  "wine",
+                  "sparkling_wine",
+                  "fortified_wine",
+                  "spirits",
+                  "other_alcohol"
+                ],
+                "litres": 0
+              }
+            ],
+            "source": "sg-concessions",
+            "quote": "You may bring in duty-free liquor only if you meet all these conditions: You are 18 years old or above. You spent at least 48 hours outside Singapore before arrival."
+          }
+        ]
+      },
+      "tobacco": {
+        "groups": [
+          {
+            "label": "No duty-free tobacco",
+            "alternatives": [
+              {
+                "label": "cigarettes",
+                "types": [
+                  "cigarettes"
+                ],
+                "count": 0
+              },
+              {
+                "label": "cigarillos",
+                "types": [
+                  "cigarillos"
+                ],
+                "count": 0
+              },
+              {
+                "label": "cigars",
+                "types": [
+                  "cigars"
+                ],
+                "count": 0
+              },
+              {
+                "label": "heated tobacco",
+                "types": [
+                  "heated_tobacco"
+                ],
+                "count": 0
+              },
+              {
+                "label": "smoking tobacco",
+                "types": [
+                  "smoking_tobacco"
+                ],
+                "grams": 0
+              }
+            ],
+            "source": "sg-concessions",
+            "quote": "There is no duty-free concession or GST import relief for cigarettes and tobacco products."
+          }
+        ]
+      }
+    },
+    {
+      "when": {
+        "traveller": "any"
+      },
+      "goods": {
+        "amount": 100,
+        "currency": "SGD",
+        "source": "sg-concessions",
+        "quote": "Less than 48 hours Up to S$100"
+      },
+      "alcohol": {
+        "minAge": 18,
+        "groups": [
+          {
+            "label": "No duty-free liquor when away less than 48 hours",
+            "alternatives": [
+              {
+                "label": "any liquor",
+                "types": [
+                  "beer",
+                  "wine",
+                  "sparkling_wine",
+                  "fortified_wine",
+                  "spirits",
+                  "other_alcohol"
+                ],
+                "litres": 0
+              }
+            ],
+            "source": "sg-concessions",
+            "quote": "You may bring in duty-free liquor only if you meet all these conditions: You are 18 years old or above. You spent at least 48 hours outside Singapore before arrival."
+          }
+        ]
+      },
+      "tobacco": {
+        "groups": [
+          {
+            "label": "No duty-free tobacco",
+            "alternatives": [
+              {
+                "label": "cigarettes",
+                "types": [
+                  "cigarettes"
+                ],
+                "count": 0
+              },
+              {
+                "label": "cigarillos",
+                "types": [
+                  "cigarillos"
+                ],
+                "count": 0
+              },
+              {
+                "label": "cigars",
+                "types": [
+                  "cigars"
+                ],
+                "count": 0
+              },
+              {
+                "label": "heated tobacco",
+                "types": [
+                  "heated_tobacco"
+                ],
+                "count": 0
+              },
+              {
+                "label": "smoking tobacco",
+                "types": [
+                  "smoking_tobacco"
+                ],
+                "grams": 0
+              }
+            ],
+            "source": "sg-concessions",
+            "quote": "There is no duty-free concession or GST import relief for cigarettes and tobacco products."
+          }
+        ]
+      }
+    }
+  ],
+  "restrictions": [
+    {
+      "topic": "prohibited",
+      "text": "E-cigarettes and vaporisers, their parts and any nicotine e-liquid are prohibited: you may not bring them in, buy, use or possess them, not even to help stop smoking.",
+      "source": "hsa-tobacco",
+      "title": "Vapes are banned",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "vape"
+        ]
+      }
+    },
+    {
+      "topic": "tobacco",
+      "text": "Travellers may bring at most 400 g of tobacco in total, for personal use only and only in Singapore standardised packaging (drab brown, graphic health warning, no branding); non-compliant packs are disposed of at the checkpoint.",
+      "source": "hsa-tobacco",
+      "title": "Only plain Singapore packs of tobacco are allowed",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "cigarettes",
+          "cigarillos",
+          "cigars",
+          "smoking_tobacco"
+        ]
+      }
+    },
+    {
+      "topic": "tobacco",
+      "text": "Failing to declare cigarettes is usually settled with a composition fine of S$200 per packet (or per 20 sticks) for a first offence, rising to S$500 and S$800 for repeat offences.",
+      "source": "sg-penalties",
+      "title": "Declare every cigarette",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "cigarettes"
+        ]
+      }
+    },
+    {
+      "topic": "prohibited",
+      "text": "Chewing gum (except HSA-approved dental or medicinal gum), chewing tobacco, shisha, snuff and smokeless cigarettes cannot be brought into Singapore.",
+      "source": "sg-prohibited",
+      "title": "Chewing gum, shisha and chewing tobacco are banned",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "chewing_gum",
+          "shisha",
+          "smokeless_tobacco"
+        ]
+      }
+    },
+    {
+      "topic": "medicine",
+      "text": "You may bring up to 3 months' supply of medicine prescribed to you or an immediate family member, with a copy of the prescription or doctor's letter and in original labelled packaging. More than 3 months' supply is not allowed.",
+      "source": "hsa-medicines",
+      "title": "Carry your prescription, for 3 months at most",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "medicine"
+        ]
+      }
+    },
+    {
+      "topic": "medicine",
+      "text": "Medicines containing controlled substances (Appendix A of the HSA Document Guide) need HSA approval before arrival; apply at least 2 weeks ahead. Medicines in chewing gum form are prohibited.",
+      "source": "hsa-medicines",
+      "title": "Controlled medicines need approval before you land",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "med_amphetamine",
+          "med_narcotic",
+          "med_psychotropic",
+          "med_pseudoephedrine"
+        ]
+      }
+    },
+    {
+      "topic": "alcohol",
+      "text": "There is no duty-free liquor if you arrive from Malaysia (including if you cleared immigration in Malaysia) or were away less than 48 hours. Bringing more than 10 litres of liquor needs a Customs permit.",
+      "source": "sg-concessions",
+      "title": "Some arrivals get no duty-free liquor",
+      "severity": "low",
+      "when": {
+        "traits": [
+          "beer",
+          "cider",
+          "wine",
+          "sparkling_wine",
+          "fortified_wine",
+          "spirits",
+          "other_alcohol"
+        ]
+      }
+    },
+    {
+      "topic": "cash",
+      "text": "If you carry cash and bearer negotiable instruments worth more than SGD 20,000 in total, submit Form NP 727 online within 72 hours before arrival. Failing to report can mean a fine of up to SGD 50,000, up to 3 years in prison, or both.",
+      "source": "ica-cash",
+      "title": "Report cash above SGD 20,000",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "cash"
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "Liquor options per traveller (choose one): A 1 L spirits + 1 L wine; B 1 L spirits + 1 L beer; C 1 L wine + 1 L beer; D 2 L wine; E 2 L beer. So the total is at most 2 L, with at most 1 L of spirits. The schema counts each item in only one group, so this file checks spirits <= 1 L and wine + beer <= 2 L separately and cannot enforce the combined 2 L cap; the server should also check that all liquor together is at most 2 L. Modelled as at most 1 L of spirits and at most 2 L of liquor in total, which allows the five options and the splits between them.",
+    "Arriving from Malaysia, or having cleared immigration in Malaysia, removes the liquor concession entirely. Arrivals with Malaysia as the departure country are modelled; a stop in Malaysia on the way is not.",
+    "Customs counts sake, Yomeishu, rice wine and cooking wine as wine, and soju, umeshu, samsu and D.O.M as spirits.",
+    "The liquor concession covers liquor bought overseas and at Singapore duty-free shops, for personal consumption only.",
+    "Bona fide crew get a smaller liquor allowance (for example 0.25 L spirits + 1 L wine) and no GST import relief.",
+    "GST import relief does not apply to holders of a work permit, employment pass, student pass, dependant's pass or long-term pass, to crew, or to liquor and tobacco.",
+    "Used personal belongings you owned before the trip get separate GST relief with no value cap.",
+    "All cigarettes and tobacco are dutiable from the first stick, including packs bought in Singapore with the SDPC duty-paid mark, so any tobacco must be declared."
+  ],
+  "gaps": [
+    "The combined 2 L liquor cap (spirits + wine + beer) cannot be expressed in the schema; see notes. With this file, 1 L spirits + 2 L wine would pass although it exceeds the concession.",
+    "Fortified wine, cider and liqueurs are not named on the Customs page, so fortified_wine and other_alcohol are left out of the 48-hour liquor groups (they are included in the 'no concession' group for trips under 48 hours, where any amount is dutiable).",
+    "Heated tobacco is not named in the HSA prohibited list on the cited pages; it is included at 0 (no concession) only because all tobacco is dutiable.",
+    "No change to the S$500 / S$100 GST relief or the liquor options was found for 2025 or 2026 (Customs page last updated 25 March 2026)."
+  ],
+  "verifiedAt": "2026-10-13"
+}

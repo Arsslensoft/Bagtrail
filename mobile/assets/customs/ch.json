@@ -1,0 +1,338 @@
+{
+  "id": "ch",
+  "name": "Switzerland and Liechtenstein",
+  "countries": [
+    "CH",
+    "LI"
+  ],
+  "freeMovementFrom": [
+    "CH",
+    "LI"
+  ],
+  "currency": "CHF",
+  "agencies": {
+    "*": {
+      "name": "Federal Office for Customs and Border Security (FOCBS / BAZG)",
+      "url": "https://www.bazg.admin.ch/en"
+    }
+  },
+  "sources": [
+    {
+      "id": "ch-allowances",
+      "title": "FOCBS: Duty-free allowances: foodstuffs, alcohol and tobacco",
+      "url": "https://www.bazg.admin.ch/en/duty-free-allowances-foodstuffs-alcohol-and-tobacco",
+      "language": "en"
+    },
+    {
+      "id": "ch-spirits-de",
+      "title": "BAZG: Einfuhr von Spirituosen (Freimengen im Reiseverkehr)",
+      "url": "https://www.bazg.admin.ch/de/spirituosen-import-schweiz",
+      "language": "de"
+    },
+    {
+      "id": "ch-brochure",
+      "title": "FOCBS brochure: Customs info, essential information at a glance (No 606.000.18.50ENG, 01/2025)",
+      "url": "https://www.bazg.admin.ch/dam/en/sd-web/34IX1Iood2cN/brochure-smooth-passage-through-customs-web-en.pdf",
+      "language": "en"
+    },
+    {
+      "id": "ch-vat",
+      "title": "FOCBS: Value added tax (VAT): CHF 150 tax-free limit",
+      "url": "https://www.bazg.admin.ch/en/value-added-tax-vat-chf-150-tax-free-limit",
+      "language": "en"
+    },
+    {
+      "id": "ch-import-de",
+      "title": "BAZG: Einfuhr in die Schweiz",
+      "url": "https://www.bazg.admin.ch/de/reisen-einkaufen-private-einfuhr-in-die-schweiz",
+      "language": "de"
+    },
+    {
+      "id": "ch-general",
+      "title": "FOCBS: General information on duty-free allowances and value limits",
+      "url": "https://www.bazg.admin.ch/en/general-information-on-duty-free-allowances-and-value-limits",
+      "language": "en"
+    },
+    {
+      "id": "ch-medicine",
+      "title": "FOCBS: Medicines (medicinal products) and doping",
+      "url": "https://www.bazg.admin.ch/en/import-of-medicines-and-doping-substances",
+      "language": "en"
+    },
+    {
+      "id": "ch-cash",
+      "title": "FOCBS: Notes and coins, foreign currencies, bearer negotiable instruments",
+      "url": "https://www.bazg.admin.ch/en/cash-foreign-currency-securities",
+      "language": "en"
+    },
+    {
+      "id": "ch-bans",
+      "title": "FOCBS: Bans, restrictions and authorisations",
+      "url": "https://www.bazg.admin.ch/en/bans-restrictions-and-authorisations",
+      "language": "en"
+    },
+    {
+      "id": "ch-li",
+      "title": "FOCBS: Exhibition '100 years of the Switzerland Liechtenstein customs treaty'",
+      "url": "https://www.bazg.admin.ch/en/customs-museum-exhibition-100-years-of-the-switzerland-liechtenstein-customs-treaty",
+      "language": "en"
+    }
+  ],
+  "variants": [
+    {
+      "when": {
+        "traveller": "any"
+      },
+      "goods": {
+        "amount": 150,
+        "currency": "CHF",
+        "source": "ch-vat",
+        "quote": "When you return from abroad or enter Switzerland, goods up to a total value of CHF 150 may be imported VAT-free (tax-free limit), provided they are intended for your personal use or as gifts.",
+        "includesAlcoholTobacco": true
+      },
+      "alcohol": {
+        "minAge": 17,
+        "groups": [
+          {
+            "label": "Alcoholic beverages up to 18% vol",
+            "alternatives": [
+              {
+                "label": "any alcoholic beverage over 0.5% and up to 18% vol (beer, wine, sparkling wine, etc.)",
+                "abvMin": 0.5,
+                "abvMinExclusive": true,
+                "abvMax": 18,
+                "litres": 5
+              }
+            ],
+            "source": "ch-spirits-de",
+            "quote": "5 Liter bis 18 % vol."
+          },
+          {
+            "label": "Alcoholic beverages over 18% vol",
+            "alternatives": [
+              {
+                "label": "any alcoholic beverage over 18% vol",
+                "abvMin": 18,
+                "abvMinExclusive": true,
+                "litres": 1
+              }
+            ],
+            "source": "ch-spirits-de",
+            "quote": "1 Liter über 18 % vol."
+          }
+        ]
+      },
+      "tobacco": {
+        "minAge": 17,
+        "groups": [
+          {
+            "label": "Tobacco and nicotine products (one shared allowance, proportional mix allowed)",
+            "alternatives": [
+              {
+                "label": "cigarettes, cigars (incl. cigarillos), heated tobacco products, nicotine cartridges for e-cigarettes",
+                "types": [
+                  "cigarettes",
+                  "cigarillos",
+                  "cigars",
+                  "heated_tobacco"
+                ],
+                "count": 250
+              },
+              {
+                "label": "other tobacco products",
+                "types": [
+                  "smoking_tobacco"
+                ],
+                "grams": 250
+              },
+              {
+                "label": "liquids containing nicotine for e-cigarettes",
+                "types": [
+                  "e_liquid"
+                ],
+                "millilitres": 250
+              }
+            ],
+            "source": "ch-brochure",
+            "quote": "250 cigarettes / cigars / heated tobacco products / cartridges containing nicotine for e-cigarettes or 250 g other tobacco products or 250 ml liquids containing nicotine for e-cigarettes or 25 disposable e-cigarettes* ... *minimum age 17 years"
+          }
+        ]
+      }
+    }
+  ],
+  "restrictions": [
+    {
+      "topic": "biosecurity",
+      "text": "Animal products such as meat and dairy may only be brought in from EU member states, Iceland, Northern Ireland and Norway; from any other country they are prohibited, and so are most fruits and vegetables from non-EU countries.",
+      "source": "ch-allowances",
+      "title": "Meat, dairy and most produce are banned from outside Europe",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "meat",
+          "dairy",
+          "fruit_veg"
+        ],
+        "notFrom": [
+          "AT",
+          "BE",
+          "BG",
+          "CY",
+          "CZ",
+          "DE",
+          "DK",
+          "EE",
+          "ES",
+          "FI",
+          "FR",
+          "GR",
+          "HR",
+          "HU",
+          "IE",
+          "IS",
+          "IT",
+          "LT",
+          "LU",
+          "LV",
+          "MT",
+          "NL",
+          "NO",
+          "PL",
+          "PT",
+          "RO",
+          "SE",
+          "SI",
+          "SK"
+        ]
+      }
+    },
+    {
+      "topic": "other",
+      "text": "Duty-free food quantities per person per day: 1 kg of meat and meat products (excluding game), 1 kg/litre of butter and cream, and 5 kg/litre of oils, fats and margarine. Customs duty is charged on the excess, for meat CHF 17 per kg up to 10 kg and CHF 23 per kg above.",
+      "source": "ch-allowances",
+      "title": "Meat, butter and oil have daily limits",
+      "severity": "low",
+      "when": {
+        "traits": [
+          "meat",
+          "dairy"
+        ],
+        "from": [
+          "AT",
+          "BE",
+          "BG",
+          "CY",
+          "CZ",
+          "DE",
+          "DK",
+          "EE",
+          "ES",
+          "FI",
+          "FR",
+          "GR",
+          "HR",
+          "HU",
+          "IE",
+          "IS",
+          "IT",
+          "LT",
+          "LU",
+          "LV",
+          "MT",
+          "NL",
+          "NO",
+          "PL",
+          "PT",
+          "RO",
+          "SE",
+          "SI",
+          "SK"
+        ]
+      }
+    },
+    {
+      "topic": "other",
+      "text": "The CHF 150 VAT-free limit counts everything you carry, including alcohol, tobacco and food that are within their duty-free quantities. It can be claimed once per person per day (children included), and a single item worth more than CHF 150 is always subject to VAT, however many people travel together.",
+      "source": "ch-vat",
+      "title": "VAT applies above CHF 150",
+      "severity": "medium",
+      "when": {
+        "over": [
+          "goods"
+        ]
+      }
+    },
+    {
+      "topic": "tobacco",
+      "text": "Disposable e-cigarettes share the tobacco allowance: 25 disposable e-cigarettes is the full allowance, mixed proportionally with the other tobacco and nicotine products.",
+      "source": "ch-brochure",
+      "title": "Disposable e-cigarettes count as tobacco",
+      "severity": "low",
+      "when": {
+        "traits": [
+          "vape"
+        ]
+      }
+    },
+    {
+      "topic": "medicine",
+      "text": "Medicines containing narcotic or psychotropic substances may be carried without a permit if the quantity is no more than needed for 30 days and is for your own personal use. Customs check that medicines stay within the individual monthly limit, and doping substances are not allowed in any quantity.",
+      "source": "ch-medicine",
+      "title": "Carry 30 days of controlled medicine at most",
+      "severity": "medium",
+      "when": {
+        "traits": [
+          "medicine"
+        ]
+      }
+    },
+    {
+      "topic": "cash",
+      "text": "There is no obligation to declare cash entering Switzerland, but you must answer truthfully if asked; anyone carrying CHF 10,000 or more is asked for identity, source, intended use and beneficial owner. False or refused information is a customs offence and cash suspected of money laundering may be seized.",
+      "source": "ch-cash",
+      "title": "Be ready to explain CHF 10,000 or more in cash",
+      "severity": "medium",
+      "when": {
+        "traits": [
+          "cash"
+        ]
+      }
+    },
+    {
+      "topic": "prohibited",
+      "text": "Radar detectors are prohibited (confiscation and fines), owning a mobile-phone jammer is illegal, laser pointers are banned, and counterfeit branded goods are confiscated and destroyed. Weapons, ammunition and fireworks are restricted.",
+      "source": "ch-bans",
+      "title": "Weapons, fireworks, laser pointers and radar detectors are banned or restricted",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "weapon",
+          "blade",
+          "self_defence",
+          "fireworks",
+          "radar_laser"
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "All allowances are per person per day.",
+    "Changed recently: from 1 January 2025 the VAT value allowance for travellers fell from CHF 300 to CHF 150 (BAZG: 'Ab dem 1. Januar 2025 wird die Wertfreigrenze für die Mehrwertsteuer bei der Einreise in die Schweiz von 300 auf 150 Franken gesenkt.'). Some older FOCBS (EZV) pages still show CHF 300.",
+    "Unlike the EU and UK, the CHF 150 value counts alcohol, tobacco and food, even within their duty-free quantities. Above CHF 150, VAT is charged on the whole value (8.1%, reduced 2.6% for food, books and medicines).",
+    "Alcohol strength split: the English page says 'under 18%' and 'over 18%'; the German page says '5 Liter bis 18 % vol.' and '1 Liter über 18 % vol.', so a drink of exactly 18% counts in the 5-litre group. Beverages of 0.5% vol or less are not alcoholic beverages. Excess alcohol duty is CHF 2 per litre (up to 18%) and CHF 15 per litre (over 18%).",
+    "The minimum age of 17 applies to both the alcohol and the tobacco allowances (brochure: '*minimum age 17 years').",
+    "Tobacco: the FOCBS table ends with 'A proportional selection of these products', so all tobacco and nicotine products share one allowance. Cigarillos are counted as cigars, because the table lists only 'cigars'. Excess duty is CHF 0.25 per cigarette or unit, CHF 0.10 per gram, CHF 0.25 per ml of nicotine liquid and CHF 2.50 per disposable e-cigarette.",
+    "Liechtenstein has been in the Swiss customs territory since the 1923 customs treaty, which 'integrated Liechtenstein into the Swiss economic area' (source ch-li); Liechtenstein has no airport, so air arrivals are at Swiss airports.",
+    "Arrivals from EU countries are not free movement for customs: Switzerland applies these allowances to everyone entering, including from the EU.",
+    "Personal effects such as clothing, cameras, phones and laptops, and ready-to-eat travel provisions for the day, are tax and duty-free and are not counted in the CHF 150 limit."
+  ],
+  "gaps": [
+    "Disposable e-cigarettes (25 units) and nicotine cartridges (counted as units) have no item type in the schema. Cartridges are not modelled; disposables are only in `restrictions`.",
+    "The Swiss e-liquid limit is for 'liquids containing nicotine'. The schema's `e_liquid` type does not distinguish nicotine-free liquid, which the pages do not cover.",
+    "The FOCBS allowance table is rendered by JavaScript and the fetch tool saw only its footnotes; the figures were read from the page's embedded data with curl and confirmed against the 01/2025 brochure PDF and the German spirits page.",
+    "Medicines other than narcotic or psychotropic ones: the FOCBS page only says customs check the 'maximum individual monthly limit' and refers to Swissmedic, whose pages were not opened. No other medicine limit is set.",
+    "The animal-products rule is summarised from FOCBS; the detailed FSVO rules for each product and country were not opened.",
+    "Exactly CHF 150: the general page says 'You pay VAT on goods with a total value of CHF 150 or more', while the VAT page says goods 'up to a total value of CHF 150 may be imported VAT-free' and VAT is due 'If the total value exceeds CHF 150'. The limit is set at 150; whether exactly CHF 150 is taxed is unclear."
+  ],
+  "verifiedAt": "2026-10-13"
+}

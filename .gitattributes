@@ -1,0 +1,11 @@
+# Every text file has Unix line endings, on every system.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Files other versions wrote, which the tests compare byte for byte.
+mobile/test/fixtures/** -text
+
+# Models are data, whatever their bytes look like.
+*.bin binary
+*.tflite binary

@@ -1,0 +1,4 @@
+The data of NASA's POWER Project is free to use. NASA asks to be credited as its source:
+https://power.larc.nasa.gov/
+
+mobile/assets/climate.txt is made from that data by mobile/tool/climate.py. NASA does not endorse Bagtrail.

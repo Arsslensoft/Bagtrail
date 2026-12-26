@@ -1,0 +1,205 @@
+{
+  "id": "ma",
+  "name": "Morocco",
+  "countries": [
+    "MA"
+  ],
+  "freeMovementFrom": [],
+  "currency": "MAD",
+  "agencies": {
+    "*": {
+      "name": "Administration des Douanes et Impôts Indirects (ADII)",
+      "url": "https://www.douane.gov.ma/"
+    }
+  },
+  "sources": [
+    {
+      "id": "ma-visitors-2026",
+      "title": "Etrangers en visite au Maroc (ADII brochure, 2026)",
+      "url": "https://www.douane.gov.ma/dms/loadDocument?documentId=76361",
+      "language": "fr"
+    },
+    {
+      "id": "ma-residents-2026",
+      "title": "Résidents au Maroc: à votre départ / à votre retour (ADII brochure, 2026)",
+      "url": "https://www.douane.gov.ma/dms/loadDocument?documentId=76360",
+      "language": "fr"
+    },
+    {
+      "id": "ma-mre-2025",
+      "title": "Circulaire n° 6659/311 du 28 mai 2025: accueil des Marocains Résidant à l'Etranger, opération MARHABA 2025",
+      "url": "https://www.douane.gov.ma/dms/loadDocument?documentId=96035",
+      "language": "fr"
+    }
+  ],
+  "variants": [
+    {
+      "when": {
+        "traveller": "any"
+      },
+      "goods": {
+        "amount": 2000,
+        "currency": "MAD",
+        "source": "ma-visitors-2026",
+        "quote": "des objets en quantité limitée et sans caractère commercial dans la limite d’une valeur globale de 2.000 dirhams"
+      },
+      "alcohol": {
+        "groups": [
+          {
+            "label": "Wine",
+            "alternatives": [
+              {
+                "types": [
+                  "wine",
+                  "sparkling_wine"
+                ],
+                "litres": 1
+              }
+            ],
+            "source": "ma-visitors-2026",
+            "quote": "une bouteille de vin d’un litre"
+          },
+          {
+            "label": "Spirits or another alcohol",
+            "alternatives": [
+              {
+                "types": [
+                  "spirits",
+                  "fortified_wine",
+                  "beer",
+                  "cider",
+                  "other_alcohol"
+                ],
+                "litres": 1
+              }
+            ],
+            "source": "ma-visitors-2026",
+            "quote": "une bouteille de spiritueux d’un litre ou un autre alcool de même contenance"
+          }
+        ]
+      },
+      "tobacco": {
+        "groups": [
+          {
+            "label": "Manufactured tobacco (by weight)",
+            "alternatives": [
+              {
+                "types": [
+                  "cigarettes",
+                  "cigarillos",
+                  "cigars",
+                  "smoking_tobacco",
+                  "heated_tobacco"
+                ],
+                "grams": 200
+              }
+            ],
+            "source": "ma-visitors-2026",
+            "quote": "200 grammes de tabacs manufacturés"
+          }
+        ]
+      }
+    }
+  ],
+  "restrictions": [
+    {
+      "topic": "cash",
+      "text": "Foreign banknotes and bearer instruments worth 100,000 dirhams or more must be declared to customs on arrival; no declaration is accepted afterwards. Non-residents must declare and justify the same amount when leaving.",
+      "source": "ma-visitors-2026",
+      "title": "Declare cash worth MAD 100,000 or more",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "cash"
+        ]
+      }
+    },
+    {
+      "topic": "cash",
+      "text": "Residents of Morocco may bring in or take out at most 2,000 dirhams in Moroccan banknotes, and must sell imported foreign banknotes or pay them into an account within 30 days of returning.",
+      "source": "ma-residents-2026",
+      "title": "Moroccan banknotes are limited to MAD 2,000",
+      "severity": "low",
+      "when": {
+        "traits": [
+          "cash"
+        ]
+      }
+    },
+    {
+      "topic": "electronics",
+      "text": "Visitors may not bring drones or other motorised remote-controlled flying devices in under temporary admission; importing one for keeps needs an import licence, and an undeclared drone is confiscated with a penalty.",
+      "source": "ma-visitors-2026",
+      "title": "Drones are not allowed in",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "drone"
+        ]
+      }
+    },
+    {
+      "topic": "medicine",
+      "text": "Medicines for personal use are admitted duty-free without Ministry of Health approval, but the traveller must sign an undertaking at customs, carry a medical certificate or prescription, and take unused medicine back out at the end of the stay.",
+      "source": "ma-visitors-2026",
+      "title": "Carry a prescription for your medicines",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "medicine"
+        ]
+      }
+    },
+    {
+      "topic": "prohibited",
+      "text": "War weapons and ammunition, narcotics, and writings, prints, recordings and objects contrary to morality or public order are banned. Hunting weapons need a National Security authorisation.",
+      "source": "ma-visitors-2026",
+      "title": "Weapons and narcotics are banned",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "weapon",
+          "cannabis"
+        ]
+      }
+    },
+    {
+      "topic": "biosecurity",
+      "text": "Pets need health documents issued within 3 days before departure by the exporting country and an ONSSA veterinary check at the border. Plant products need a phytosanitary certificate, and fresh or natural animal products are inspected.",
+      "source": "ma-visitors-2026",
+      "title": "Plants need a certificate, and animal products are inspected",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "plant",
+          "meat",
+          "dairy",
+          "fish",
+          "egg",
+          "honey",
+          "fruit_veg"
+        ]
+      }
+    },
+    {
+      "topic": "other",
+      "text": "Moroccans resident abroad who work there may bring personal effects and non-commercial goods worth up to 25,000 dirhams duty-free once per calendar year on a holiday visit, not concentrated on one article or type of article, on showing proof of residence and work abroad.",
+      "source": "ma-mre-2025"
+    }
+  ],
+  "notes": [
+    "Perfume allowance (not modelled by the schema): one 150 ml bottle of perfume and one 250 ml bottle of eau de toilette, for both visitors and residents (2026 brochures).",
+    "The 2026 residents' brochure (documentId 76360) gives the same tobacco, alcohol, perfume and 2,000-dirham goods allowance for residents returning to Morocco as the visitors' brochure gives for foreign visitors.",
+    "The ADII brochures are served by the douane.gov.ma document service; the same documentId once held a 2010 edition, so the ids may be reused for later editions.",
+    "Operation Marhaba 2026 (press reports of ADII circular 6741/311, June 2026) raised the definitive-return allowance for Moroccans resident abroad from 30,000 to 40,000 dirhams; this concerns moving home, not ordinary trips."
+  ],
+  "gaps": [
+    "The douane.gov.ma web portal rejects WebFetch ('Request Rejected') and times out with curl; only its PDF document service answered, so all three sources were opened with curl and pdftotext.",
+    "The tobacco allowance is stated only as 200 g of manufactured tobacco; no official page converts it into a number of cigarettes or cigars, so the limit is given in grams for every tobacco type.",
+    "No official text says whether sparkling or fortified wine counts as the 1-litre wine bottle or as the 'autre alcool'; sparkling wine is grouped with wine and fortified wine with spirits here.",
+    "No minimum age for the alcohol or tobacco allowance is stated in the 2026 brochures, so minAge is left out.",
+    "The Marhaba 2026 circular and the 'Marocains du Monde 2026' guide could not be found on douane.gov.ma; the 25,000-dirham holiday allowance for Moroccans resident abroad is from the 2025 circular.",
+    "The 2026 visitors' brochure does not state a limit for foreign visitors carrying Moroccan dirhams; the 2,000-dirham limit is stated for residents and for Moroccans resident abroad."
+  ],
+  "verifiedAt": "2026-10-13"
+}

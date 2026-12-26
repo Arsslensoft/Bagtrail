@@ -1,0 +1,311 @@
+# What the photo recogniser can name: the name offered to the traveller, a tab,
+# the Open Images classes that show one, a tab, what to tell the teacher to look
+# for (the name itself when empty). "|" parts classes and descriptions.
+#
+# Clothes
+T-shirt	T-shirt|Active shirt	a t-shirt
+Shirt	Dress shirt|Shirt|Polo shirt	a button-up shirt|a polo shirt
+Blouse	Blouse	a woman's blouse
+Vest top	Sleeveless shirt|Undershirt	a tank top|a sleeveless top
+Hoodie	Hoodie|Sweatshirt	a hoodie|a sweatshirt
+Jumper	Sweater|Cardigan	a knitted jumper|a cardigan
+Jacket	Jacket|Leather jacket|Windbreaker	a jacket
+Coat	Coat|Overcoat|Trench coat|Parka|Fur clothing	a coat|a parka
+Rain jacket	Raincoat|Rain suit	a raincoat|a rain poncho
+Suit	Suit|Blazer|Tuxedo	a suit|a blazer
+Waistcoat	Vest	a waistcoat|a gilet
+Jeans	Jeans|Denim	a pair of jeans
+Trousers	Trousers|Suit trousers|Cargo pants|Khaki pants|Sweatpants	a pair of trousers
+Leggings	Leggings|Yoga pant|Tights	a pair of leggings|a pair of tights
+Shorts	Shorts|Active shorts|Bermuda shorts|Boxer shorts	a pair of shorts
+Skirt	Skirt|Miniskirt|Pencil skirt	a skirt
+Dress	Dress|Day dress|Cocktail dress|Gown	a dress
+Pyjamas	Pajamas|Nightwear|Nightgown	a pair of pyjamas|a nightdress
+Dressing gown	Bathrobe|Robe	a dressing gown|a bathrobe
+Kimono	Kimono	a kimono
+Sari	Sari	a sari
+Underwear	Undergarment|Briefs|Underpants|Lingerie|Panties	underpants|a pair of briefs
+Bra	Brassiere	a bra
+Socks	Sock	a pair of socks
+Swimsuit	One-piece swimsuit|Maillot|Swimwear|Competitive swimwear	a one-piece swimsuit
+Bikini	Bikini|Swimsuit bottom|Swimsuit top	a bikini
+Swim shorts	Trunks|Board short|Swim brief (Garment)	swimming shorts
+Baby clothes	Baby & toddler clothing|Infant bodysuit	baby clothes|a baby bodysuit
+Gloves	Glove|Mittens	a pair of gloves|a pair of mittens
+Scarf	Scarf|Shawl	a scarf|a shawl
+Tie	Tie	a necktie
+Bow tie	Bow tie	a bow tie
+Belt	Belt|Belt buckle	a belt for trousers
+Hat	Hat|Fedora|Cowboy hat|Sombrero|Sun hat|Bucket hat	a hat|a sun hat
+Cap	Baseball cap|Cap	a baseball cap
+Beanie	Beanie|Knit cap|Bonnet (Headgear)	a woolly hat|a beanie
+Swim cap	Swim cap	a swimming cap
+Apron	Apron	an apron
+Costume	Costume|Costume hat|Mask|Masque	a fancy dress costume|a carnival mask
+#
+# Shoes
+Trainers	Sneakers|Running shoe|Athletic shoe|Walking shoe|Skate shoe	a pair of trainers|running shoes
+Shoes	Shoe|Oxford shoe|Dress shoe|Slip-on shoe|Leather	a pair of leather shoes|loafers
+High heels	High heels|Court shoe	a pair of high heels
+Ballet flats	Ballet flat	a pair of ballet flats
+Sandals	Sandal|Espadrille	a pair of sandals
+Flip-flops	Flip-flops	a pair of flip-flops
+Slippers	Slipper	a pair of slippers
+Boots	Boot|Riding boot|Cowboy boot|Snow boot|Work boots|Rain boot	a pair of boots
+Hiking boots	Hiking boot|Hiking shoe	a pair of hiking boots
+#
+# Bags
+Backpack	Backpack|Hiking equipment	a backpack
+Suitcase	Suitcase|Hand luggage|Luggage and bags|Travel	a suitcase
+Handbag	Handbag|Shoulder bag|Satchel|Tote bag|Messenger bag|Birkin bag|Hobo bag|Money bag	a handbag|a shoulder bag
+Duffel bag	Duffel bag	a duffel bag
+Bumbag	Fanny pack	a bumbag
+Wallet	Wallet	a wallet
+Purse	Coin purse	a coin purse
+Laptop bag	Laptop bag|Briefcase	a laptop bag|a laptop sleeve
+Camera bag	Camera accessory|Bag	a camera bag
+Toiletry bag	Cosmetics|Zipper|Bag|Medical bag	a toiletry bag|a make-up bag
+Pencil case	Pencil case	a pencil case
+Shopping bag	Shopping bag|Paper bag|Plastic bag	a shopping bag|a plastic bag
+#
+# Accessories
+Glasses	Glasses|Eyewear	a pair of reading glasses
+Sunglasses	Sunglasses|Aviator sunglass	a pair of sunglasses
+Glasses case	Eyewear|Glasses	a glasses case
+Watch	Watch|Analog watch|Watch accessory|Watch strap	a wristwatch
+Smartwatch	Apple Watch|Heart rate monitor|Pedometer|Watch phone	a smartwatch|a fitness tracker
+Necklace	Necklace|Pendant|Locket|Chain	a necklace
+Ring	Ring|Engagement ring|Wedding ring|Pre-engagement ring	a ring for a finger
+Earrings	Earring	a pair of earrings
+Bracelet	Bracelet|Bangle	a bracelet
+Brooch	Brooch	a brooch
+Jewellery box	Casket	a jewellery box
+Hair clip	Hair accessory|Hair tie	a hair clip|hair ties
+Umbrella	Umbrella	an umbrella
+Padlock	Padlock|Combination lock	a padlock
+Keys	Key|Keychain	keys on a key ring
+Neck pillow	Travel pillow	a neck pillow for travelling
+Eye mask	Blindfold|Sleep mask	a sleep mask
+Walking stick	Walking stick|Trekking pole	a walking stick|trekking poles
+#
+# Electronics
+Phone	Mobile phone|Smartphone|Iphone|Feature phone	a mobile phone
+Phone case	Mobile phone case|Mobile phone accessories	a phone case
+Phone charger	Mobile phone charger|Battery charger|Ac adapter|Power supply	a phone charger with a plug
+Laptop charger	Laptop power adapter	a laptop charger
+USB cable	Usb cable|Data transfer cable|Cable|Electronics accessory|Wire	a USB cable
+Travel adapter	Adapter (Electrical)|Power plugs and sockets|Electronics accessory	a travel plug adapter
+Power bank	Battery charger|Mobile phone accessories|Electronics accessory|Mobile phone charger	a power bank
+Batteries	Battery|Multipurpose battery|Camera battery|Mobile phone battery	batteries
+Headphones	Headphones|Headset	over-ear headphones
+Earbuds	Headphones|Headset|Electronics accessory	earbuds
+Speaker	Portable media player|Loudspeaker|Computer speaker|Subwoofer	a portable speaker
+Laptop	Laptop|Netbook|Personal computer	a laptop computer
+Tablet	Tablet computer|Ipad	a tablet computer
+E-reader	E-book readers	an e-reader
+Keyboard	Computer keyboard	a computer keyboard
+Computer mouse	Computer mouse|Mouse	a computer mouse
+Hard drive	Hard disk drive|Data storage device	an external hard drive
+USB stick	Usb flash drive	a USB stick
+Memory card	Flash memory|Memory card	a memory card
+Camera	Camera|Digital camera|Digital SLR|Point-and-shoot camera|Mirrorless interchangeable-lens camera|Film camera|Instant camera	a camera
+Camera lens	Camera lens|Telephoto lens|Teleconverter	a camera lens
+Action camera	Gopro	an action camera
+Video camera	Video camera|Camcorder	a video camera
+Tripod	Tripod|Camera accessory|Selfie	a tripod|a selfie stick
+Drone	Radio-controlled helicopter|Drone	a drone
+Binoculars	Binoculars|Telescope	a pair of binoculars
+Game console	Handheld game console|Game boy|Nintendo ds|Playstation portable|Portable electronic game	a handheld game console
+Game controller	Game controller|Joystick	a game controller
+Remote control	Remote control	a remote control
+Travel router	Wireless router|Modem	a wireless router
+Torch	Flashlight|Headlamp	a torch|a head torch
+Portable fan	Mechanical fan|Hand fan	a small fan|a hand fan
+Travel alarm clock	Alarm clock|Digital clock|Clock	an alarm clock
+Hair dryer	Hair dryer	a hair dryer
+Hair straightener	Hair iron	hair straighteners|a curling iron
+Travel iron	Clothes iron	a clothes iron
+Electric shaver	Hair clipper|Electric shaver	an electric shaver|hair clippers
+Walkie-talkie	Two-way radio	a walkie-talkie
+Radio	Radio	a portable radio
+Calculator	Calculator	a calculator
+Kettle	Kettle|Electric kettle	a kettle
+#
+# Washing, make-up, health
+Toothbrush	Toothbrush	a toothbrush
+Toothpaste	Toothpaste|Tooth brushing	a tube of toothpaste
+Razor	Razor	a razor
+Shaving foam	Shaving cream|Shave brush	a can of shaving foam
+Shampoo	Shampoo|Hair care	a bottle of shampoo
+Shower gel	Liquid hand soap|Hair care|Lotion	a bottle of shower gel
+Soap	Soap|Bar soap|Soap dispenser	a bar of soap
+Deodorant	Deodorant	a deodorant
+Lotion	Lotion|Skin care|Cream	a bottle of lotion|a jar of face cream
+Sunscreen	Sunscreen	a tube of sunscreen
+Perfume	Perfume	a bottle of perfume
+Lipstick	Lipstick|Lip gloss|Lip care	a lipstick|a lip balm
+Mascara	Mascara|Eye liner	a mascara
+Make-up	Cosmetics|Eye shadow|Face powder|Rouge	an eyeshadow palette|a powder compact
+Makeup brush	Makeup brushes	make-up brushes
+Nail polish	Nail polish	a bottle of nail polish
+Nail clippers	Nail clipper	nail clippers
+Tweezers	Tweezers	a pair of tweezers
+Hairbrush	Hairbrush|Comb|Brush	a hairbrush|a comb
+Hair spray	Hair spray|Hair gel	a can of hair spray
+Towel	Towel|Beach towel|Linens	a towel
+Tissues	Facial tissue|Paper towel|Tissue paper|Facial tissue holder	a pack of tissues
+Toilet paper	Toilet paper	a roll of toilet paper
+Nappies	Diaper	nappies for a baby
+Cotton buds	Cotton swab	cotton buds
+Contact lenses	Contact lens	contact lenses
+Medication	Medicine|Pill|Prescription drug|Pharmaceutical drug|Capsule|Tablet|Vitamin	a box of medicine|a blister pack of pills
+Pill organiser	Pill organizer	a pill organiser
+Plasters	Adhesive bandage|Bandage	sticking plasters|a bandage
+First aid kit	First aid kit	a first aid kit
+Syringe	Syringe|Hypodermic needle	a syringe
+Inhaler	Medicine|Medical equipment	an inhaler
+Thermometer	Thermometer|Medical thermometer	a thermometer
+Face masks	Respirator|Face mask	a face mask
+#
+# Bed, baby, play
+Pillow	Pillow|Throw pillow|Cushion	a pillow
+Blanket	Blanket|Quilt|Duvet	a blanket
+Sleeping bag	Sleeping bag	a sleeping bag
+Tent	Tent	a tent
+Baby bottle	Baby bottle	a baby bottle
+Dummy	Pacifier	a baby's dummy
+Pushchair	Baby carriage	a pushchair
+Teddy bear	Teddy bear|Stuffed toy|Plush	a teddy bear|a soft toy
+Doll	Doll|Barbie	a doll
+Toy car	Model car|Toy vehicle	a toy car
+Toy	Toy|Toy block|Lego|Educational toy|Action figure	a toy|lego bricks
+Playing cards	Playing card|Card game	playing cards
+Board game	Board game|Chess|Chessboard	a board game
+Dice	Dice	dice
+Jigsaw puzzle	Jigsaw puzzle|Puzzle	a jigsaw puzzle
+Ball	Football|Volleyball (Ball)|Beach ball|Rugby ball|Ball (Object)	a football|a ball
+#
+# Paper and tools
+Passport	Passport|British passport|United states passport|Identity document	a passport
+Documents	Document|Paper|Ticket|Envelope|Receipt	printed papers|an envelope
+Bank card	Credit card|Payment card|Debit card	a bank card
+Cash	Cash|Banknote|Money|Currency	banknotes
+Coins	Coin	coins
+Book	Book|Novel	a book
+Magazine	Magazine|Comic book	a magazine|a comic
+Notebook	Notebook|Diary	a paper notebook
+Pen	Pen|Ball pen|Fountain pen|Marker pen|Writing implement	a pen
+Pencils	Pencil|Crayon	pencils
+Map	Map	a paper map
+Scissors	Scissors	a pair of scissors
+Knife	Knife|Kitchen knife|Blade|Hunting knife	a knife
+Multitool	Multi-tool	a multitool|a Swiss army knife
+Screwdriver	Screwdriver|Hand tool	a screwdriver
+Hammer	Hammer	a hammer
+Adhesive tape	Adhesive tape|Duct tape|Box-sealing tape|Masking tape|Electrical tape	a roll of tape
+Sewing kit	Sewing needle|Thread|Button|Safety pin	a sewing kit|thread
+Lighter	Lighter (Device)	a cigarette lighter
+Matches	Match	a box of matches
+Compass	Compass	a compass
+Rope	Rope	a rope
+Corkscrew	Corkscrew|Bottle opener	a corkscrew|a bottle opener
+#
+# Sport and music
+Helmet	Helmet|Bicycle helmet|Ski helmet|Motorcycle helmet	a helmet
+Racket	Tennis racket|Racket|Table tennis racket	a tennis racket
+Tennis balls	Tennis ball	tennis balls
+Golf clubs	Golf club|Golf ball|Golf equipment	golf clubs|golf balls
+Skis	Ski|Ski pole	a pair of skis
+Ski boots	Ski boot|Ski binding	a pair of ski boots
+Ski goggles	Goggles	ski goggles
+Snowboard	Snowboard	a snowboard
+Skateboard	Skateboard|Longboard	a skateboard
+Ice skates	Ice skate|Roller skates|Inline skates	skates
+Surfboard	Surfboard|Bodyboarding	a surfboard
+Snorkel and mask	Diving mask|Snorkeling	a diving mask and snorkel
+Flippers	Swimfin	diving fins
+Swimming goggles	Goggles|Swimming	swimming goggles
+Life jacket	Life jacket	a life jacket
+Yoga mat	Yoga mat|Mat	a rolled yoga mat
+Dumbbells	Dumbbell|Kettlebell	dumbbells
+Fishing rod	Fishing rod|Fishing lure	a fishing rod
+Boxing gloves	Boxing glove	boxing gloves
+Bicycle	Bicycle	a bicycle
+Guitar	Guitar|Acoustic guitar|Electric guitar|Ukulele	a guitar
+Violin	Violin	a violin
+Flute	Flute|Clarinet|Recorder	a flute
+Harmonica	Harmonica	a harmonica
+Drum	Drum|Djembe|Hand drum	a hand drum
+#
+# Food and drink, which customs may ask about
+Water bottle	Water bottle|Bottled water	a water bottle
+Travel mug	Mug|Coffee cup|Vacuum flask	a travel mug|a thermos flask
+Lunch box	Lunchbox|Food storage containers|Bento	a lunch box
+Drink bottle	Soft drink|Plastic bottle|Coca-cola|Juice	a bottle of soft drink
+Drink can	Tin can|Beverage can|Aluminum can|Energy drink	a can of soft drink
+Wine	Wine|Wine bottle|Red wine|White wine|Dessert wine	a bottle of wine
+Sparkling wine	Champagne|Sparkling wine	a bottle of champagne
+Beer	Beer|Beer bottle|Lager	a bottle of beer|a can of beer
+Whisky	Whisky|Distilled beverage|Rum|Cognac|Vodka|Gin|Liqueur|Tequila	a bottle of whisky|a bottle of spirits
+Cigarettes	Cigarette|Tobacco	a packet of cigarettes
+Cigars	Cigar	cigars
+Vape	Electronic cigarette	an electronic cigarette
+Coffee	Instant coffee|Coffee (drink)|Chocolate-covered coffee bean	a packet of coffee
+Tea	Tea|Tea bag|Green tea	a box of tea bags
+Chocolate	Chocolate|Chocolate bar	a bar of chocolate|a box of chocolates
+Sweets	Candy|Confectionery|Lollipop	sweets
+Biscuits	Cookie|Biscuit|Cookies and crackers|Cracker	biscuits
+Crisps	Potato chip|Snack	a bag of crisps
+Bread	Bread|Baguette|Loaf|Bagel|Croissant	bread
+Pasta	Pasta|Spaghetti|Noodle|Instant noodles	a packet of pasta|noodles
+Rice	Rice|Basmati	a bag of rice
+Spices	Spice|Herb|Saffron|Turmeric	a jar of spices
+Olive oil	Olive oil|Vegetable oil|Cooking oil	a bottle of olive oil
+Jam	Fruit preserve|Chocolate spread|Peanut butter	a jar of jam
+Honey	Honey	a jar of honey
+Cheese	Cheese|Goat cheese|Blue cheese|Gouda cheese	cheese
+Ham and sausage	Sausage|Salami|Ham|Jamón serrano|Prosciutto|Bacon	salami|ham
+Meat	Red meat|Meat|Beef|Steak	raw meat
+Fish	Fish|Smoked salmon|Seafood|Fish (Food)|Fish products	a fish to eat|a tin of fish
+Eggs	Egg	eggs
+Nuts	Almond|Walnut|Cashew|Pistachio|Nuts & seeds|Peanut|Nut (Food)|Mixed nuts|Tree nuts	nuts
+Dates	Date palm	dates
+Bananas	Banana	bananas
+Oranges	Mandarin orange|Clementine|Orange (fruit)|Blood orange	oranges
+Lemons	Lemon (plant)|Lime (Fruit)|Key lime|Persian lime	lemons
+Apples	Apple|Mcintosh	apples
+Grapes	Grape	grapes
+Strawberries	Strawberry	strawberries
+Mango	Mango	a mango
+Pineapple	Pineapple	a pineapple
+Peaches	Peach|Apricot|Nectarine (Fruit)	peaches
+Pomegranate	Pomegranate	a pomegranate
+Figs	Common fig	figs
+Tomatoes	Tomato	tomatoes
+Vegetables	Vegetable|Carrot|Bell pepper|Cucumber|Potato	vegetables
+Mushrooms	Mushroom	mushrooms
+Olives	Olive	olives
+Flowers	Cut flowers|Bouquet	a bunch of flowers
+Plant	Houseplant|Flowerpot	a plant in a pot
+Seeds	Seed	a packet of seeds
+Seashells	Shell|Cockle|Conch (Shell)	seashells
+#
+# Gifts and home
+Candle	Candle|Candle holder	a candle
+Mug	Drinkware|Mug|Coffee cup|Tableware	a china mug
+Plate	Plate|Porcelain|Dishware|Bowl	a china plate|a bowl
+Glasses for drinks	Wine glass|Pint glass|Stemware	a drinking glass
+Vase	Vase	a vase
+Figurine	Figurine|Sculpture|Statue	a small statue
+Picture frame	Picture frame	a picture frame
+Rug	Carpet|Prayer rug	a small rug
+Gift	Present|Gift wrapping	a wrapped present
+Fridge magnet	Magnet|Souvenir	a fridge magnet
+Musical instrument	Musical instrument|Trumpet|Accordion|Saxophone	a musical instrument
+Toy gun	Water gun|Airsoft gun	a toy gun
+Gun	Handgun|Firearm|Rifle|Shotgun|Air gun	a gun
+Pet carrier	Pet supply	a pet carrier
+Dog lead	Leash|Dog collar|Dog Leash|Collar (Animal)	a dog lead
+Wheelchair	Wheelchair	a wheelchair
+Crutches	Crutch	crutches
+Coat hanger	Clothes hanger	a coat hanger

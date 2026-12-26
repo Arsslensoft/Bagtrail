@@ -1,0 +1,175 @@
+{
+  "id": "eg",
+  "name": "Egypt",
+  "countries": [
+    "EG"
+  ],
+  "freeMovementFrom": [],
+  "currency": "EGP",
+  "agencies": {
+    "*": {
+      "name": "Egyptian Customs Authority (مصلحة الجمارك المصرية)",
+      "url": "https://www.customs.gov.eg/"
+    }
+  },
+  "sources": [
+    {
+      "id": "eg-passengers",
+      "title": "الركاب: الإعفاءات والمسموحات (Passengers: exemptions and allowances, Customs Law 207 of 2020)",
+      "url": "https://www.customs.gov.eg/Legislations/TravelAndTourism?travelAndTourismId=1",
+      "language": "ar"
+    },
+    {
+      "id": "eg-exemptions-guide",
+      "title": "دليل إجراءات الإعفاءات الجمركية (Customs exemptions procedures guide)",
+      "url": "https://www.customs.gov.eg/PDF_Docs/CustomsGuidingManuals/20.pdf",
+      "language": "ar"
+    }
+  ],
+  "variants": [
+    {
+      "when": {
+        "traveller": "any"
+      },
+      "goods": {
+        "amount": 15000,
+        "currency": "EGP",
+        "source": "eg-passengers",
+        "quote": "الأشياء الجديدة في حدود خمسة عشر الف جنيه، وبشرط الا تكون بقصد الاتجار"
+      },
+      "alcohol": {
+        "groups": [
+          {
+            "label": "Alcoholic drinks",
+            "alternatives": [
+              {
+                "types": [
+                  "spirits",
+                  "wine",
+                  "sparkling_wine",
+                  "fortified_wine",
+                  "beer",
+                  "cider",
+                  "other_alcohol"
+                ],
+                "litres": 1
+              }
+            ],
+            "source": "eg-passengers",
+            "quote": "ولتر مشروبات روحية"
+          }
+        ]
+      },
+      "tobacco": {
+        "groups": [
+          {
+            "label": "Tobacco",
+            "alternatives": [
+              {
+                "types": [
+                  "cigarettes"
+                ],
+                "count": 200
+              },
+              {
+                "types": [
+                  "cigars"
+                ],
+                "count": 25
+              },
+              {
+                "types": [
+                  "smoking_tobacco"
+                ],
+                "grams": 200
+              }
+            ],
+            "source": "eg-passengers",
+            "quote": "عدد واحد خرطوشة سجائر (200 سيجارة) او 25 سيجارا او 200جرام دخان"
+          }
+        ]
+      }
+    }
+  ],
+  "restrictions": [
+    {
+      "topic": "medicine",
+      "text": "Medicines are allowed within personal-use limits when backed by medical reports; larger quantities need approval from the regulatory authorities such as the Egyptian Drug Authority.",
+      "source": "eg-passengers",
+      "title": "Carry medical reports for your medicines",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "medicine"
+        ]
+      }
+    },
+    {
+      "topic": "electronics",
+      "text": "Up to five mobile phones need no telecom-regulator referral, but duty is due if the total value of new items exceeds the EGP 15,000 allowance; more than five need regulatory approval. Radio-controlled aircraft (drones) need Ministry of Defence approval.",
+      "source": "eg-passengers",
+      "title": "Phones may pay duty, and drones need approval",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "drone",
+          "phone"
+        ]
+      }
+    },
+    {
+      "topic": "tobacco",
+      "text": "Electronic cigarettes need approval from the regulatory authorities, such as the General Organization for Export and Import Control.",
+      "source": "eg-passengers",
+      "title": "E-cigarettes need approval",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "vape"
+        ]
+      }
+    },
+    {
+      "topic": "prohibited",
+      "text": "Narcotics, antiquities, weapons, nuclear waste and indecent photos, magazines and recordings are prohibited; dried seahorses and ivory are banned under CITES.",
+      "source": "eg-passengers",
+      "title": "Banned goods",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "cannabis",
+          "antique",
+          "weapon",
+          "protected_species"
+        ]
+      }
+    },
+    {
+      "topic": "other",
+      "text": "Daggers and bladed weapons, magnifying telescopes, military or camouflage clothing, colour printers, veterinary medicines, seeds and pesticides, and natural hair wigs need approval from the relevant authority before release.",
+      "source": "eg-passengers",
+      "title": "Knives, telescopes and seeds need approval",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "blade",
+          "optics_gps",
+          "plant"
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "Visitors and transit passengers may also buy, within 48 hours of arrival at duty-free shops inside the customs zone, up to USD 200 of goods, including at most 3 litres of alcoholic drinks (a small duty is charged: 1% on the first and second litres, 25% on the third, minimum USD 13 per litre) and two cartons of cigarettes; 1 litre may be swapped for one carton of beer.",
+    "Returning residents may instead buy up to USD 300 at arrival duty-free shops within 48 hours, including at most 1 litre of alcoholic drinks and two cartons of cigarettes, tobacco and cologne, but only if they have not used the ordinary tobacco and alcohol allowance.",
+    "The allowance is granted at most 4 times per calendar year to visitors and 2 times per calendar year to returning residents, and only when the passport holder travels in person; family members each get their own allowance, which cannot be pooled into one item.",
+    "The customs exemptions guide (Customs Law art. 20(2)) also lists 1 litre of perfumed alcohol (cologne) for returning residents.",
+    "The site's English version (switch language on customs.gov.eg) translates 'مشروبات روحية' as 'one liter of alcoholic beverages', so all alcoholic drinks are counted in the single litre here."
+  ],
+  "gaps": [
+    "Cash and currency rules could not be verified on an official Egyptian page: customs.gov.eg has no traveller cash page, and the Central Bank of Egypt's PDF of Law 194 of 2020 uses a legacy Arabic font that cannot be extracted as text. Press and a UAE foreign-ministry page cite a USD 10,000 declaration threshold and an EGP 5,000 limit on Egyptian banknotes; these are left out.",
+    "No allowance for cigarillos or heated tobacco is stated, so they are not modelled.",
+    "No minimum age for the tobacco or alcohol allowance is stated, so minAge is left out."
+  ],
+  "verifiedAt": "2026-10-13"
+}

@@ -1,0 +1,9 @@
+# Taps the six digits of PIN on the app's keypad.
+appId: com.arsslensoft.bagtrail
+---
+- tapOn: ${PIN.charAt(0)}
+- tapOn: ${PIN.charAt(1)}
+- tapOn: ${PIN.charAt(2)}
+- tapOn: ${PIN.charAt(3)}
+- tapOn: ${PIN.charAt(4)}
+- tapOn: ${PIN.charAt(5)}

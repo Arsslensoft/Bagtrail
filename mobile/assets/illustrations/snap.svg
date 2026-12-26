@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+  <defs>
+    <clipPath id="c1">
+      <path d="M92.3 99.5Q92.5 90.5 101.5 90.9L106.5 91.1Q115.5 91.5 114.9 100.5L112.7 132.5Q112.5 135.5 109.5 135.3L94.5 134.7Q91.5 134.5 91.6 131.5Z" fill="#000"/>
+    </clipPath>
+    <radialGradient id="r2" cx="0.5" cy="0.5" r="0.6">
+      <stop offset="0" stop-color="#DCD3FF"/>
+      <stop offset="0.72" stop-color="#DCD3FF"/>
+      <stop offset="1" stop-color="#DCD3FF" stop-opacity="0.55"/>
+    </radialGradient>
+  </defs>
+  <g id="backdrop">
+    <path d="M164 22C232 20 284 62 284 120C284 176 238 216 174 218C112 220 48 204 36 146C24 88 98 24 164 22Z" fill="url(#r2)"/>
+  </g>
+  <g id="scene">
+    <ellipse cx="170" cy="207" rx="100" ry="5" fill="#262A35" opacity="0.1"/>
+    <rect x="208" y="166" width="8" height="40" rx="3" fill="#A8754A"/>
+    <rect x="240" y="166" width="8" height="40" rx="3" fill="#A8754A"/>
+    <rect x="212" y="184" width="32" height="4" rx="2" fill="#A8754A"/>
+    <rect x="200" y="158" width="56" height="9" rx="4" fill="#C38E5A"/>
+    <g transform="translate(228 158) scale(0.95)">
+      <path d="M-22 -4L-22 -20Q-22 -24 -18 -24L-8 -24Q-5 -24 -4 -21Q-2 -15 6 -13L16 -10Q24 -8 24 -2L24 -4Z" fill="#FF8A73"/>
+      <path d="M-22 -4L-22 -20Q-22 -24 -18 -24L-14 -24L-14 -4Z" fill="#E56A54"/>
+      <polyline points="-6 -18 -1 -16" fill="none" stroke="#F6F7FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="-4 -14 1 -12.4" fill="none" stroke="#F6F7FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-23 -6L25 -6L25 -1Q25 1 23 1L-21 1Q-23 1 -23 -1Z" fill="#F6F7FA"/>
+      <rect x="-23" y="-2" width="48" height="3" rx="1.5" fill="#DADDE5"/>
+    </g>
+    <polyline points="192 130 192 120 202 120" fill="none" stroke="#8B6CFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="254 120 264 120 264 130" fill="none" stroke="#8B6CFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="264 154 264 164 254 164" fill="none" stroke="#8B6CFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="202 164 192 164 192 154" fill="none" stroke="#8B6CFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- traveller -->
+    <path d="M92.7 137.1L93.4 170.1A5.6 5.6 0 0 0 104.6 170.4L107.1 137.5A7.2 7.2 0 1 0 92.7 137.1ZM93.4 169.9L92.6 202.9A4.4 4.4 0 0 0 101.4 203.4L104.6 170.5A5.6 5.6 0 1 0 93.4 169.9Z" fill="#DDCDB0"/>
+    <g transform="translate(97 203) rotate(0) scale(1 1)">
+      <path d="M-4.8 -2.8Q-4.8 -6.2 -1.2 -6.2L3 -5.6Q11.2 -4.6 11.8 0.2L11.8 1.6Q11.8 3.2 10.2 3.2L-3.2 3.2Q-4.8 3.2 -4.8 1.6Z" fill="#2E3240"/>
+    </g>
+    <path d="M98.8 101.8L119.6 115.6A4.3 4.3 0 0 0 124.6 108.6L105 93.2A5.3 5.3 0 1 0 98.8 101.8ZM124.7 115.3L137.6 104.8A3.6 3.6 0 0 0 133.2 99.1L119.6 108.5A4.3 4.3 0 1 0 124.7 115.3Z" fill="#317F78"/>
+    <circle cx="138" cy="100" r="4.3" fill="#DA9D74"/>
+    <path d="M136 106.5L137.8 104.7A3.7 3.7 0 0 0 133.4 98.8L131.2 100.1A4 4 0 1 0 136 106.5Z" fill="#317F78"/>
+    <path d="M96.8 137.9L100.4 170.6A5.6 5.6 0 0 0 111.6 169.9L111.1 137A7.2 7.2 0 1 0 96.8 137.9ZM100.4 170.7L104.6 203.6A4.4 4.4 0 0 0 113.4 202.8L111.6 169.7A5.6 5.6 0 1 0 100.4 170.7Z" fill="#F2E6CF"/>
+    <g transform="translate(109 203) rotate(0) scale(1 1)">
+      <path d="M-4.8 -2.8Q-4.8 -6.2 -1.2 -6.2L3 -5.6Q11.2 -4.6 11.8 0.2L11.8 1.6Q11.8 3.2 10.2 3.2L-3.2 3.2Q-4.8 3.2 -4.8 1.6Z" fill="#3A3F4D"/>
+    </g>
+    <path d="M91.6 132.5Q91.8 128.5 95.8 128.7L108.8 129.3Q112.8 129.5 112.6 133.5L112.4 138.5Q112.2 142.5 108.2 142.3L95.2 141.7Q91.2 141.5 91.4 137.5Z" fill="#F2E6CF"/>
+    <path d="M108.1 95.2L111.8 82.1A4 4 0 0 0 104.2 79.7L99.7 92.5A4.4 4.4 0 1 0 108.1 95.2Z" fill="#DA9D74"/>
+    <g clip-path="url(#c1)">
+      <path d="M92.3 99.5Q92.5 90.5 101.5 90.9L106.5 91.1Q115.5 91.5 114.9 100.5L112.7 132.5Q112.5 135.5 109.5 135.3L94.5 134.7Q91.5 134.5 91.6 131.5Z" fill="#3E9C93"/>
+      <path d="M88.5 91.3Q88.5 90.3 89.5 90.3L98 90.7Q99 90.8 99 91.8L97.1 133.8Q97 134.8 96 134.7L88.5 134.4Q87.5 134.3 87.5 133.3Z" fill="#317F78"/>
+    </g>
+    <g transform="translate(108 75)">
+      <circle cx="0" cy="0" r="12" fill="#EDB892"/>
+      <path d="M6.1 -6.5A3.4 3.4 0 0 1 3.9 -0.3A3.4 3.4 0 0 1 -1.8 3A3.4 3.4 0 0 1 -8.3 1.8A3.4 3.4 0 0 1 -12.5 -3.2A3.4 3.4 0 0 1 -12.5 -9.8A3.4 3.4 0 0 1 -8.3 -14.8A3.4 3.4 0 0 1 -1.8 -16A3.4 3.4 0 0 1 3.9 -12.7A3.4 3.4 0 0 1 6.1 -6.5Z" fill="#A9552F"/>
+      <path d="M10.4 -5.4C9 -11 4 -14 -1.6 -13.6C-1 -9 -1.6 -5.6 -3.8 -3C-0.4 -6 4.6 -4.6 10.4 -5.4Z" fill="#A9552F"/>
+      <path d="M-12.6 -2C-12.8 3.6 -11.4 7.6 -8.8 10L-6.2 7.4C-6.6 3 -5.8 -0.4 -3.6 -3.2L-10 -8Z" fill="#A9552F"/>
+      <ellipse cx="-4.4" cy="2.8" rx="2.5" ry="3.3" fill="#DA9D74"/>
+    </g>
+    <path d="M101.4 101.7L123.3 119.3A4.3 4.3 0 0 0 128.9 112.9L108.3 93.7A5.3 5.3 0 1 0 101.4 101.7ZM128.7 119.3L141.6 108.8A3.6 3.6 0 0 0 137.2 103.1L123.6 112.5A4.3 4.3 0 1 0 128.7 119.3Z" fill="#3E9C93"/>
+    <circle cx="142" cy="104" r="4.3" fill="#EDB892"/>
+    <path d="M140 110.5L141.8 108.7A3.7 3.7 0 0 0 137.4 102.8L135.2 104.1A4 4 0 1 0 140 110.5Z" fill="#3E9C93"/>
+    <g transform="translate(144 96) rotate(6) scale(1.1)">
+      <rect x="-6.5" y="-11.5" width="13" height="23" rx="3" fill="#262A35"/>
+      <circle cx="-2.4" cy="-7" r="1.9" fill="#C9CDD8"/>
+      <circle cx="-2.4" cy="-7" r="0.9" fill="#8B6CFF"/>
+    </g>
+  </g>
+</svg>

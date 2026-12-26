@@ -1,0 +1,11 @@
+# From an open snap to add sheet: adds the item named
+# NAME to the bag, without a photo. The note that it was added goes too
+# soon to check for, so callers check the bag's count afterwards.
+appId: com.arsslensoft.bagtrail
+---
+# After an item is added the name keeps the focus, scrolled out of view.
+- tapOn:
+    text: '(?s)Name(\n.*)?'
+    optional: true
+- inputText: ${NAME}
+- tapOn: (?s)Add ${NAME}.*

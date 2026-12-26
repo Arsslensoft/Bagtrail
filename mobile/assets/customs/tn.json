@@ -1,0 +1,236 @@
+{
+  "id": "tn",
+  "name": "Tunisia",
+  "countries": [
+    "TN"
+  ],
+  "freeMovementFrom": [],
+  "currency": "TND",
+  "agencies": {
+    "*": {
+      "name": "Direction Générale des Douanes (Douane tunisienne)",
+      "url": "https://www.douane.gov.tn/"
+    }
+  },
+  "sources": [
+    {
+      "id": "tn-tobacco-alcohol",
+      "title": "Tabac et boissons alcoolisées",
+      "url": "https://www.douane.gov.tn/tabac-et-boissons-alcoolisees/",
+      "language": "fr"
+    },
+    {
+      "id": "tn-tobacco-alcohol-ar",
+      "title": "السجائر والمشروبات الكحولية",
+      "url": "https://www.douane.gov.tn/ar/tabac-et-boissons-alcoolisees-2/",
+      "language": "ar"
+    },
+    {
+      "id": "tn-temporary-return",
+      "title": "Retour provisoire (Tunisiens résidents à l'étranger)",
+      "url": "https://www.douane.gov.tn/retour-provisoire/",
+      "language": "fr"
+    },
+    {
+      "id": "tn-currency",
+      "title": "Devises et Change",
+      "url": "https://www.douane.gov.tn/devises-et-change/",
+      "language": "fr"
+    },
+    {
+      "id": "tn-recommendations",
+      "title": "Recommandations importantes avant le retour en Tunisie",
+      "url": "https://www.douane.gov.tn/recommandations-importantes/",
+      "language": "fr"
+    },
+    {
+      "id": "tn-medicines",
+      "title": "Médicaments à usage personnel",
+      "url": "https://www.douane.gov.tn/medicaments/",
+      "language": "fr"
+    },
+    {
+      "id": "tn-declare",
+      "title": "Avez-vous quelque chose à déclarer ?",
+      "url": "https://www.douane.gov.tn/avez-vous-quelque-chose-a-declarer/",
+      "language": "fr"
+    },
+    {
+      "id": "tn-prohibitions",
+      "title": "Prohibitions et restrictions",
+      "url": "https://www.douane.gov.tn/prohibitions-et-restrictions/",
+      "language": "fr"
+    },
+    {
+      "id": "tn-pets",
+      "title": "Animaux de compagnie",
+      "url": "https://www.douane.gov.tn/animaux-de-compagnie/",
+      "language": "fr"
+    }
+  ],
+  "variants": [
+    {
+      "when": {
+        "traveller": "any"
+      },
+      "alcohol": {
+        "groups": [
+          {
+            "label": "Alcoholic drinks",
+            "alternatives": [
+              {
+                "label": "drinks over 25% (25% itself counted here to be safe)",
+                "abvMin": 25,
+                "litres": 1
+              },
+              {
+                "label": "drinks under 25%",
+                "abvMax": 25,
+                "litres": 2
+              }
+            ],
+            "source": "tn-tobacco-alcohol",
+            "quote": "Boissons alcoolisées Pour moins 25° 2 litres Pour plus 25° 1 litre"
+          }
+        ]
+      },
+      "tobacco": {
+        "groups": [
+          {
+            "label": "Tobacco",
+            "alternatives": [
+              {
+                "types": [
+                  "cigarettes"
+                ],
+                "count": 200
+              },
+              {
+                "types": [
+                  "cigarillos"
+                ],
+                "count": 100
+              },
+              {
+                "types": [
+                  "cigars"
+                ],
+                "count": 50
+              },
+              {
+                "label": "tombac (water-pipe tobacco, mu'assel)",
+                "types": [
+                  "smoking_tobacco"
+                ],
+                "grams": 500
+              }
+            ],
+            "source": "tn-tobacco-alcohol",
+            "quote": "Cigarettes 200 pièces Cigarillos 100 pièces Cigares 50 pièces Tombac 500 grammes"
+          }
+        ]
+      }
+    }
+  ],
+  "restrictions": [
+    {
+      "topic": "cash",
+      "text": "Foreign currency worth 20,000 Tunisian dinars or more must be declared to customs on arrival, departure and in transit; the declaration on return to Tunisia costs a 10-dinar tax stamp. Non-residents who may want to take more than 5,000 dinars' worth of imported banknotes back out must declare them on arrival, and cannot re-export more than 30,000 dinars' worth in cash.",
+      "source": "tn-currency",
+      "title": "Declare foreign cash worth TND 20,000 or more",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "cash"
+        ]
+      }
+    },
+    {
+      "topic": "prohibited",
+      "text": "Tunisian dinar notes and coins may not be brought into or taken out of Tunisia.",
+      "source": "tn-currency",
+      "title": "Tunisian dinars cannot cross the border",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "cash"
+        ]
+      }
+    },
+    {
+      "topic": "other",
+      "text": "Tunisian nationals resident abroad (at least 365 days abroad and no more than 183 days in Tunisia in the year before their last entry) may bring personal effects worth up to 5,000 dinars per calendar year (1 January to 31 December) free of duty and taxes on a temporary return, under decree no. 370 of 19 June 2024. Unused allowance does not carry over, and goods must not look commercial.",
+      "source": "tn-temporary-return"
+    },
+    {
+      "topic": "medicine",
+      "text": "Medicines for personal use are allowed in quantities matching the length of the stay in Tunisia, on showing customs a medical certificate from a doctor.",
+      "source": "tn-medicines",
+      "title": "Carry a medical certificate for your medicines",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "medicine"
+        ]
+      }
+    },
+    {
+      "topic": "prohibited",
+      "text": "Banned imports include weapons other than authorised hunting guns, explosives, narcotics and psychotropic substances, counterfeits, second-hand clothes (friperie), palm trees and palm products, henna, and attack dogs such as pit-bulls and Rottweilers.",
+      "source": "tn-prohibitions",
+      "title": "Banned goods",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "weapon",
+          "cannabis",
+          "used_clothes",
+          "palm",
+          "henna",
+          "fireworks"
+        ]
+      }
+    },
+    {
+      "topic": "biosecurity",
+      "text": "Pets need an original veterinary health certificate from the official services of the country of origin and their health booklet, and must be vaccinated against rabies. Plants and animals need authorisation from the Ministry of Agriculture.",
+      "source": "tn-pets",
+      "title": "Plants need an authorisation",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "plant"
+        ]
+      }
+    },
+    {
+      "topic": "electronics",
+      "text": "Customs lists fixed and mobile phones and satellite receivers among goods that need a special authorisation from the telecommunications ministry; goods whose nature or number looks commercial pay duty and taxes.",
+      "source": "tn-declare",
+      "title": "Phones and satellite receivers may need an authorisation",
+      "severity": "medium",
+      "when": {
+        "traits": [
+          "phone",
+          "radio"
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "The Arabic version of the tobacco page names the 500 g item as tobacco (mu'assel), i.e. water-pipe tobacco; the French page calls it 'tombac'.",
+    "The pages say 'moins 25°' (2 litres) and 'plus 25°' (1 litre) without saying where exactly 25% falls; this file counts 25% in the stricter 1-litre bucket.",
+    "Personal effects are admitted without formalities or duty; only goods whose nature or quantity looks commercial are taxed (Avez-vous quelque chose à déclarer ?).",
+    "Before decree no. 370 of 2024 the yearly personal-effects allowance for Tunisians resident abroad was 2,000 dinars; the customs postal-parcels page still mentions 2000 DT for parcels.",
+    "The customs traveller guide PDF on douane.gov.tn (2010) gives an older currency declaration threshold of 25,000 dinars; the current page cites the finance minister's order of 24 July 2019 and 20,000 dinars."
+  ],
+  "gaps": [
+    "douane.gov.tn fails TLS verification in WebFetch (incomplete certificate chain); every page was opened with curl -k from the official domain instead.",
+    "No official page states whether the tobacco quantities (and the two alcohol strengths) are alternatives or may be combined; the page lists one maximum per product with no 'ou'. This file treats them as shares of one allowance, the stricter reading.",
+    "No minimum age for the tobacco or alcohol allowance was found on official pages, so minAge is left out.",
+    "No perfume allowance was found on douane.gov.tn.",
+    "No duty-free goods value limit for foreign visitors or for residents of Tunisia returning from abroad was found; the only value limit is the 5,000-dinar yearly allowance for Tunisians resident abroad, kept in restrictions because the schema cannot match nationality plus residence abroad.",
+    "No official Tunisian page on e-cigarettes, drones or named controlled medicines was found."
+  ],
+  "verifiedAt": "2026-10-13"
+}

@@ -1,0 +1,414 @@
+{
+  "id": "uk",
+  "name": "United Kingdom (Great Britain)",
+  "countries": [
+    "GB"
+  ],
+  "freeMovementFrom": [
+    "GB"
+  ],
+  "currency": "GBP",
+  "agencies": {
+    "*": {
+      "name": "HM Revenue and Customs (HMRC) and Border Force",
+      "url": "https://www.gov.uk/bringing-goods-into-uk-personal-use"
+    }
+  },
+  "sources": [
+    {
+      "id": "uk-overview",
+      "title": "GOV.UK: Bringing goods into the UK for personal use (overview)",
+      "url": "https://www.gov.uk/bringing-goods-into-uk-personal-use",
+      "language": "en"
+    },
+    {
+      "id": "uk-allowances",
+      "title": "GOV.UK: Bringing goods into the UK for personal use: Arriving in Great Britain (updated 1 October 2026)",
+      "url": "https://www.gov.uk/bringing-goods-into-uk-personal-use/arriving-in-Great-Britain",
+      "language": "en"
+    },
+    {
+      "id": "uk-ni",
+      "title": "GOV.UK: Bringing goods into the UK for personal use: Arriving in Northern Ireland",
+      "url": "https://www.gov.uk/bringing-goods-into-uk-personal-use/arriving-in-northern-ireland",
+      "language": "en"
+    },
+    {
+      "id": "uk-banned",
+      "title": "GOV.UK: Bringing goods into the UK for personal use: Banned and restricted goods",
+      "url": "https://www.gov.uk/bringing-goods-into-uk-personal-use/banned-and-restricted-goods",
+      "language": "en"
+    },
+    {
+      "id": "uk-vaping-2026",
+      "title": "GOV.UK news: New Vaping Products Duty comes into effect (1 October 2026)",
+      "url": "https://www.gov.uk/government/news/new-vaping-products-duty-comes-into-effect",
+      "language": "en"
+    },
+    {
+      "id": "uk-medicine",
+      "title": "GOV.UK: Take medicine in or out of the UK",
+      "url": "https://www.gov.uk/take-medicine-in-or-out-uk",
+      "language": "en"
+    },
+    {
+      "id": "uk-food-animal",
+      "title": "GOV.UK: Bringing food into Great Britain: Meat, dairy, fish and animal products",
+      "url": "https://www.gov.uk/bringing-food-into-great-britain/meat-dairy-fish-animal-products",
+      "language": "en"
+    },
+    {
+      "id": "uk-food-plants",
+      "title": "GOV.UK: Bringing food into Great Britain: Fruit, vegetables, nuts and seeds",
+      "url": "https://www.gov.uk/bringing-food-into-great-britain/fruit-vegetables-nuts-seeds",
+      "language": "en"
+    },
+    {
+      "id": "uk-cash",
+      "title": "GOV.UK: Take cash in and out of the UK",
+      "url": "https://www.gov.uk/bringing-cash-into-uk",
+      "language": "en"
+    }
+  ],
+  "variants": [
+    {
+      "when": {
+        "traveller": "any"
+      },
+      "goods": {
+        "amount": 390,
+        "currency": "GBP",
+        "source": "uk-allowances",
+        "quote": "You can bring in other goods worth up to £390 (or up to £270 if you arrive by private plane or boat)."
+      },
+      "alcohol": {
+        "minAge": 17,
+        "groups": [
+          {
+            "label": "Spirits over 22%, or alcoholic products up to 22% (not beer, cider or wine)",
+            "alternatives": [
+              {
+                "label": "spirits and other alcoholic products over 22% ABV",
+                "abvMin": 22,
+                "abvMinExclusive": true,
+                "litres": 4
+              },
+              {
+                "label": "alcoholic products up to 22% ABV, such as port and sherry (not beer, cider or wine)",
+                "abvMax": 22,
+                "types": [
+                  "fortified_wine",
+                  "other_alcohol",
+                  "spirits"
+                ],
+                "litres": 9
+              }
+            ],
+            "source": "uk-allowances",
+            "quote": "spirits and other alcoholic products over 22% ABV (alcohol by volume) - 4 litres ... alcoholic products up to 22% alcohol ABV (not including beer, cider or wine) - 9 litres ... You can split this last allowance."
+          },
+          {
+            "label": "Wine (still or sparkling)",
+            "alternatives": [
+              {
+                "types": [
+                  "wine",
+                  "sparkling_wine"
+                ],
+                "litres": 18
+              }
+            ],
+            "source": "uk-allowances",
+            "quote": "wine (still or sparkling) - 18 litres"
+          },
+          {
+            "label": "Beer and cider",
+            "alternatives": [
+              {
+                "types": [
+                  "beer",
+                  "cider"
+                ],
+                "litres": 42
+              }
+            ],
+            "source": "uk-allowances",
+            "quote": "beer and cider - 42 litres"
+          }
+        ]
+      },
+      "tobacco": {
+        "minAge": 17,
+        "groups": [
+          {
+            "label": "Tobacco",
+            "alternatives": [
+              {
+                "types": [
+                  "cigarettes"
+                ],
+                "count": 200
+              },
+              {
+                "types": [
+                  "cigarillos"
+                ],
+                "count": 100
+              },
+              {
+                "types": [
+                  "cigars"
+                ],
+                "count": 50
+              },
+              {
+                "types": [
+                  "smoking_tobacco"
+                ],
+                "grams": 250
+              },
+              {
+                "label": "sticks of tobacco for electronic heated tobacco devices",
+                "types": [
+                  "heated_tobacco"
+                ],
+                "count": 200
+              }
+            ],
+            "source": "uk-allowances",
+            "quote": "200 cigarettes ... 100 cigarillos ... 50 cigars ... 250g tobacco ... 200 sticks of tobacco for electronic heated tobacco devices ... You can split this allowance"
+          },
+          {
+            "label": "Vaping liquid (from 1 October 2026)",
+            "alternatives": [
+              {
+                "types": [
+                  "e_liquid"
+                ],
+                "millilitres": 50
+              }
+            ],
+            "source": "uk-allowances",
+            "quote": "You can bring in up to 50ml of vaping liquid."
+          }
+        ]
+      }
+    }
+  ],
+  "restrictions": [
+    {
+      "topic": "medicine",
+      "text": "Medicine containing a controlled drug must be carried in hand luggage and can be taken away if you cannot prove it was prescribed for you. Non-UK residents need a letter from the prescriber with their name, travel dates and each medicine with amount, dose and strength, and may bring up to 3 months' supply (more is taken away); Schedule 1 drugs need a Home Office licence, and a Schengen certificate is not accepted for them.",
+      "source": "uk-medicine",
+      "title": "Carry proof of prescription for controlled medicines",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "med_amphetamine",
+          "med_narcotic",
+          "med_psychotropic"
+        ]
+      }
+    },
+    {
+      "topic": "biosecurity",
+      "text": "From countries outside the EU, Switzerland, Norway, Iceland, Liechtenstein, the Faroe Islands and Greenland you cannot bring meat, meat products, milk or milk products. Limits per person: 2 kg of honey, of infant milk or medical food (shelf-stable, branded, unopened), of live mussels or oysters, snails, frogs' legs or insect protein; 20 kg of fish in total. Caviar needs a CITES permit.",
+      "source": "uk-food-animal",
+      "title": "Meat and milk products cannot come from outside Europe",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "meat",
+          "dairy",
+          "honey",
+          "fish",
+          "caviar"
+        ],
+        "notFrom": [
+          "AT",
+          "BE",
+          "BG",
+          "CH",
+          "CY",
+          "CZ",
+          "DE",
+          "DK",
+          "EE",
+          "ES",
+          "FI",
+          "FO",
+          "FR",
+          "GL",
+          "GR",
+          "HR",
+          "HU",
+          "IE",
+          "IS",
+          "IT",
+          "LI",
+          "LT",
+          "LU",
+          "LV",
+          "MT",
+          "NL",
+          "NO",
+          "PL",
+          "PT",
+          "RO",
+          "SE",
+          "SI",
+          "SK"
+        ]
+      }
+    },
+    {
+      "topic": "biosecurity",
+      "text": "Because of animal disease outbreaks in the EU, travellers from the EU, Switzerland, Norway, Iceland, Liechtenstein, the Faroe Islands and Greenland currently cannot bring cheese, milk, butter, yoghurt or other dairy, or pork, beef, lamb, mutton, goat or venison and products made from them such as sausages. Fish, poultry, eggs and honey are allowed for personal use.",
+      "source": "uk-food-animal",
+      "title": "Meat and dairy from the EU are banned for now",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "meat",
+          "dairy"
+        ],
+        "from": [
+          "AT",
+          "BE",
+          "BG",
+          "CH",
+          "CY",
+          "CZ",
+          "DE",
+          "DK",
+          "EE",
+          "ES",
+          "FI",
+          "FO",
+          "FR",
+          "GL",
+          "GR",
+          "HR",
+          "HU",
+          "IE",
+          "IS",
+          "IT",
+          "LI",
+          "LT",
+          "LU",
+          "LV",
+          "MT",
+          "NL",
+          "NO",
+          "PL",
+          "PT",
+          "RO",
+          "SE",
+          "SI",
+          "SK"
+        ]
+      }
+    },
+    {
+      "topic": "biosecurity",
+      "text": "Most fruit and vegetables from outside the EU, Switzerland and Liechtenstein need a phytosanitary certificate. Exempt are pineapple, kiwi, coconut, citrus fruits, kumquat, persimmon, durian, curry leaves, banana and plantain, mango, dates, passion fruit, guava, packaged processed plant products, peeled or processed nuts and certain grains such as rice.",
+      "source": "uk-food-plants",
+      "title": "Most fruit and vegetables need a certificate",
+      "severity": "medium",
+      "when": {
+        "traits": [
+          "fruit_veg"
+        ],
+        "notFrom": [
+          "AT",
+          "BE",
+          "BG",
+          "CH",
+          "CY",
+          "CZ",
+          "DE",
+          "DK",
+          "EE",
+          "ES",
+          "FI",
+          "FR",
+          "GR",
+          "HR",
+          "HU",
+          "IE",
+          "IT",
+          "LI",
+          "LT",
+          "LU",
+          "LV",
+          "MT",
+          "NL",
+          "PL",
+          "PT",
+          "RO",
+          "SE",
+          "SI",
+          "SK"
+        ]
+      }
+    },
+    {
+      "topic": "cash",
+      "text": "Cash of £10,000 or more carried between Great Britain and any country outside the UK must be declared, and a family or group carrying £10,000 or more in total must declare even if each person carries less. Undeclared cash can be seized, with a penalty of up to £5,000 to get it back.",
+      "source": "uk-cash",
+      "title": "Declare cash of £10,000 or more",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "cash"
+        ]
+      }
+    },
+    {
+      "topic": "prohibited",
+      "text": "Banned: controlled drugs, offensive weapons such as flick knives, self-defence sprays such as pepper spray and CS gas, endangered animal and plant species, rough diamonds, and indecent and obscene material. Firearms, explosives and ammunition need a special licence.",
+      "source": "uk-banned",
+      "title": "Banned and restricted goods",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "cannabis",
+          "weapon",
+          "blade",
+          "self_defence",
+          "fireworks",
+          "protected_species"
+        ]
+      }
+    },
+    {
+      "topic": "other",
+      "text": "If you go over an allowance you pay tax and duty on all the goods in that category, not only the excess (for example 19 litres of wine is taxed in full). Allowances cannot be pooled between travellers, and goods over the allowance must be declared online (from 120 hours before arrival) or in the red channel.",
+      "source": "uk-overview",
+      "title": "Over an allowance, tax applies to everything of that type",
+      "severity": "medium",
+      "when": {
+        "over": [
+          "goods",
+          "alcohol",
+          "tobacco"
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "The Great Britain allowances apply to arrivals from every country outside the UK, including EU countries. Goods grown or made in the EU can get a zero rate of customs duty with origin evidence, but import VAT and excise are still due on goods over the allowances.",
+    "The £390 allowance is for 'other goods'; alcohol, tobacco and vaping liquid have their own allowances in Great Britain. Arrivals by private plane or private boat get £270. If the £390 is exceeded, tax and duty are due on the total value, not just the amount above £390.",
+    "Under-17s have no alcohol, tobacco or vaping allowance and must declare these products.",
+    "Northern Ireland (also ISO GB) follows different rules: from the EU there are no limits for goods on which tax was paid, only guide levels for questioning (800 cigarettes, 400 cigarillos, 200 cigars, 1 kg tobacco, 800 heated tobacco sticks, 200 ml vaping liquid, 110 litres beer, 90 litres wine, 10 litres spirits, 20 litres fortified wine). From outside the EU, Northern Ireland uses EU-style allowances: 16 litres beer, 4 litres still wine, and 1 litre over 22% or 2 litres up to 22% (sparkling wine, fortified wine, cider), the same tobacco allowance as Great Britain, and £390 for other goods, which includes vaping products. Cash between Northern Ireland and non-EU countries, or arriving in Northern Ireland from Great Britain, must be declared at €10,000 or more.",
+    "freeMovementFrom lists GB so that domestic UK flights carry no allowance check: goods coming from Northern Ireland to Great Britain need no declaration. Travelling from Great Britain to Northern Ireland, non-UK residents and goods on which UK VAT or excise was not paid may need declaring.",
+    "Changed recently: from 1 October 2026 Vaping Products Duty applies, and travellers arriving in Great Britain get a new allowance of 50 ml of vaping liquid; above that the whole quantity is dutiable. The GOV.UK guide was updated on 1 October 2026 to show it. The other Great Britain allowances (42 litres beer and cider, 18 litres wine, 4 litres spirits or 9 litres up to 22%, 200 cigarettes, £390) are unchanged on that page.",
+    "For Northern Ireland arrivals, goods from the Canary Islands, the north of Cyprus, Gibraltar and the Channel Islands follow the rules for countries outside the EU."
+  ],
+  "gaps": [
+    "The Isle of Man and the Channel Islands are not modelled: the GOV.UK pages opened do not say whether arrivals in Great Britain from them get the allowances.",
+    "The ban on most EU meat and dairy follows the current animal disease situation and may be lifted or changed at short notice; recheck the GOV.UK food page.",
+    "The GOV.UK medicine page gives the 3-month limit in its section on bringing medicine to the UK, which is written around controlled drugs; it does not say whether the limit also applies to ordinary medicines, and it does not name individual substances (it points to the Home Office controlled drugs list, which was not opened)."
+  ],
+  "verifiedAt": "2026-10-13"
+}

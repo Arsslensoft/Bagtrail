@@ -1,0 +1,511 @@
+# What travellers write, with the traits a customs officer would see in it.
+# Written by hand before the model was first trained, and never trained on:
+# train.py takes these texts out of our own lists. "-" is an ordinary thing, and
+# "?battery" one that may be tagged for its battery or not.
+# Every second line, counted without comments, is for choosing thresholds
+# (dev); the others are the test, for the final figures only.
+Doliprane 1000	medicine
+Ventoline	medicine
+Augmentin 625mg	medicine
+Lipitor	medicine
+Ozempic pen	medicine
+Spasfon	medicine
+Zyrtec	medicine
+Glucophage 850	medicine
+Eutirox 75	medicine
+Aerius	medicine
+ciprofloxacin	medicine
+azithromycin 250	medicine
+losartan potassium 50 mg	medicine
+sertralina 50mg	medicine
+Blutdrucktabletten	medicine
+pastillas para el mareo	medicine
+pilule contraceptive	medicine
+gouttes pour les yeux	medicine
+Imodium	medicine
+Voltaren gel	medicine
+Buscopan	medicine
+Nexium 40	medicine
+Euthyrox	medicine
+atorvastatin	medicine
+Malarone	medicine
+Humira injection	medicine
+levothyroxine	medicine
+Hustensaft	medicine
+sirop pour la toux	medicine
+antibiotiques	medicine
+antidepressant	medicine
+حبوب ضغط	medicine
+دواء السكري	medicine
+مسكن للألم	medicine
+aspirina	medicine
+vitamina D	medicine
+omega 3	medicine
+magnésium B6	medicine
+birth control	medicine
+blood pressure meds	medicine
+Lyrica 75mg	medicine
+Tavor 1mg	med_psychotropic
+Seresta	med_psychotropic
+Xanor	med_psychotropic
+Frisium	med_psychotropic
+Dormicum	med_psychotropic
+clobazam	med_psychotropic
+Provigil	med_psychotropic
+Medikinet	med_psychotropic
+somnifères zolpidem	med_psychotropic
+Halcion	med_psychotropic
+triazolam 0.25	med_psychotropic
+Contramal	med_narcotic
+Targin	med_narcotic
+OxyNorm	med_narcotic
+Topalgic LP	med_narcotic
+Tylenol 3 with codeine	med_narcotic
+morfina	med_narcotic
+Dolocodon	med_narcotic
+كودايين	med_narcotic
+Dexamyl	med_amphetamine
+dextroamphetamine sulfate	med_amphetamine
+anfetamina	med_amphetamine
+Humex rhume pseudoéphédrine	med_pseudoephedrine
+pseudoefedrina	med_pseudoephedrine
+ashwagandha capsules	med_herbal
+St John's wort	med_herbal
+Echinacea tincture	med_herbal
+CBD oil	cannabis
+cannabis edibles	cannabis
+Hanfblüten	cannabis
+porra de marihuana	cannabis
+kefta	meat
+boudin noir	meat
+steak haché	meat
+Leberwurst	meat
+Schinken	meat
+pechuga de pavo	meat
+lomo embuchado	meat
+prosciutto crudo	meat
+nduja	meat
+haggis	meat
+dried beef	meat
+rillettes	meat
+لحم مجفف	meat
+دجاج مشوي	meat
+osban	meat
+speck	meat
+Rindfleisch	meat
+mince pies with beef	meat
+comté	dairy
+Käse	dairy
+Gruyère AOP	dairy
+pecorino	dairy
+yaourt nature	dairy
+labneh	dairy
+جبن	dairy
+lait en poudre	dairy
+kaas	dairy
+raclette	dairy
+emmental	dairy
+burrata	dairy
+stilton	dairy
+smoked haddock	fish
+sardines à l'huile	fish
+anchois	fish
+bacalao	fish
+Räucherlachs	fish
+bottarga	fish
+calamari	fish
+crevettes congelées	fish
+تونة	fish
+dried squid	fish
+oysters	fish
+beluga caviar	caviar
+Kaviar	caviar
+œufs frais	egg
+huevos	egg
+boiled eggs	egg
+بيض	egg
+miel de thym	honey
+Honig	honey
+miele	honey
+عسل	honey
+acacia honey jar	honey
+mangues	fruit_veg
+aubergines	fruit_veg
+dattes fraîches	fruit_veg
+manzanas	fruit_veg
+Kartoffeln	fruit_veg
+grenades	fruit_veg
+courgettes	fruit_veg
+lychees	fruit_veg
+durian	fruit_veg
+cherries	fruit_veg
+figues	fruit_veg
+fresh herbs parsley	fruit_veg
+موز	fruit_veg
+تمر	fruit_veg
+pistachios	food
+baklava	food
+makroud	food
+couscous	food
+harissa	food
+Toblerone	food
+gummy bears	food
+Lebkuchen	food
+instant noodles	food
+peanut butter	food
+olive oil	food
+huile d'olive	food
+maple syrup	food
+cookies	food
+crisps	food
+green tea leaves	food
+café moulu	food
+turrón	food
+saffron	food
+za'atar	food
+rice 5kg	food
+granola bars	food
+حلويات	food
+زيتون	food
+bambalouni	food
+basil seeds for planting	plant
+orchid	plant
+rose cuttings	plant
+tulip bulbs	plant
+graines de tomates	plant
+aloe vera plant	plant
+olive tree sapling	plant
+Blumenstrauß	plant
+masque en bois sculpté	wood
+wooden elephant	wood
+didgeridoo	wood
+olive wood bowl	wood
+planche à découper en bois	wood
+bamboo flute	wood
+Holzfigur	wood
+woven palm basket	palm
+henna cones	henna
+حنة	henna
+paan leaves	betel
+Airwaves gum	chewing_gum
+Kaugummi	chewing_gum
+chicle	chewing_gum
+wanderschuhe	outdoor_gear
+crampons	outdoor_gear
+camping tent	outdoor_gear
+canne à pêche	outdoor_gear
+muddy trail shoes for hiking	outdoor_gear
+Peroni Nastro Azzurro	beer
+Beck's	beer
+Estrella Damm	beer
+Weißbier	beer
+Tsingtao	beer
+Asahi Super Dry	beer
+Chimay Bleue	beer
+bouteilles de bière	beer
+بيرة	beer
+Hoegaarden	beer
+cidre brut	cider
+Apfelwein	cider
+Kopparberg	cider
+Sancerre 2020	wine
+Côtes de Provence rosé	wine
+Montepulciano d'Abruzzo	wine
+Rotwein	wine
+Châteauneuf-du-Pape	wine
+Barossa Valley red	wine
+Brunello di Montalcino	wine
+Mateus rosé	wine
+Mouton Cadet	wine
+نبيذ	wine
+Grüner Veltliner	wine
+Mumm Cordon Rouge	sparkling_wine
+Franciacorta	sparkling_wine
+Sekt trocken	sparkling_wine
+Freixenet	sparkling_wine
+crémant d'Alsace	sparkling_wine
+Pol Roger	sparkling_wine
+Pedro Ximénez	fortified_wine
+Graham's LBV	fortified_wine
+Marsala	fortified_wine
+Tio Pepe	fortified_wine
+Grey Goose	spirits
+Lagavulin 16	spirits
+Tanqueray	spirits
+Captain Morgan	spirits
+Jose Cuervo	spirits
+Patrón Silver	spirits
+aguardiente	spirits
+Kahlúa	spirits
+Grand Marnier	spirits
+Maker's Mark	spirits
+Laphroaig 10	spirits
+Obstler	spirits
+eau-de-vie de poire	spirits
+Hibiki Japanese Harmony	spirits
+Belvedere	spirits
+Diplomático Reserva	spirits
+Beefeater	spirits
+Fernet Branca	spirits
+Chartreuse verte	spirits
+ويسكي	spirits
+فودكا	spirits
+Moutai	spirits
+Aperol	spirits
+Dassai 23	other_alcohol
+nihonshu	other_alcohol
+hydromel	other_alcohol
+canned margarita	other_alcohol
+Philip Morris One	cigarettes
+Chesterfield	cigarettes
+Parliament	cigarettes
+paquets de cigarettes	cigarettes
+Zigaretten	cigarettes
+سجائر	cigarettes
+Mars légères 20 mars	cigarettes
+sigarette	cigarettes
+Vogue menthe slims	cigarettes
+Zigarillos	cigarillos
+Davidoff Mini	cigarillos
+puros habanos	cigars,cuban
+Macanudo	cigars
+Arturo Fuente	cigars
+Zigarren	cigars
+Drehtabak	smoking_tobacco
+tabac à pipe	smoking_tobacco
+American Spirit rolling	smoking_tobacco
+tabaco de liar	smoking_tobacco
+IQOS sticks	heated_tobacco
+Fiit	heated_tobacco
+Vaporesso XROS	vape
+SMOK Nord	vape
+liquide pour cigarette électronique	vape
+puff jetable	vape
+Dampfe liquid	vape
+سيجارة إلكترونية	vape
+narghilé	shisha
+شيشة	shisha
+Wasserpfeife	shisha
+Copenhagen dip	smokeless_tobacco
+prise tabac	smokeless_tobacco
+nicotine gum pouches mint	nicotine_pouch
+VELO freeze	nicotine_pouch
+batterie externe	battery
+Anker PowerCore	battery
+Akku	battery
+spare camera batteries	battery
+piles AA	battery
+بطارية	battery
+Galaxy S23	phone
+téléphone portable	phone
+Handy	phone
+Redmi Note 12	phone
+هاتف	phone
+DJI Mini 4 Pro	drone
+Parrot Anafi	drone
+Mavic 3	drone
+drone FPV	drone
+talkie-walkie	radio
+Baofeng UV-5R	radio
+ham radio	radio
+Garmin inReach	optics_gps
+jumelles	optics_gps
+Fernglas	optics_gps
+night vision goggles	optics_gps
+green laser pointer	radar_laser
+avertisseur de radar	radar_laser
+bague en or	jewellery
+diamond ring	jewellery
+collier de perles	jewellery
+Ohrringe	jewellery
+gold bracelet	jewellery
+خاتم ذهب	jewellery
+silver earrings	jewellery
+Krugerrand	precious_metal
+lingot d'or	precious_metal
+Goldbarren	precious_metal
+سبيكة ذهب	precious_metal
+10000 euros cash	cash
+argent liquide	cash
+Bargeld	cash
+traveller's cheques	cash
+old Roman coin	antique
+antique vase	antique
+meuble d'époque	antique
+Glock 19	weapon
+hunting rifle	weapon
+pistolet	weapon
+Munition	weapon
+katana	weapon
+9mm rounds	weapon
+مسدس	weapon
+couteau à cran d'arrêt	blade
+karambit	blade
+Klappmesser	blade
+throwing knives	blade
+bombe lacrymogène	self_defence
+Pfefferspray	self_defence
+spray al pimiento	self_defence
+Roman candles	fireworks
+pétards	fireworks
+Feuerwerk	fireworks
+fuegos artificiales	fireworks
+pistolet à billes	toy_gun
+toy pistol	toy_gun
+Spielzeugpistole	toy_gun
+glass water bong	drug_gear
+pipe à cannabis	drug_gear
+jetons de poker	gambling
+casino dice	gambling
+sac en crocodile	protected_species
+elephant tusk carving	protected_species
+turtle shell comb	protected_species
+Elfenbein	protected_species
+corail rouge	protected_species
+vêtements d'occasion	used_clothes
+Gebrauchte Kleidung	used_clothes
+T-shirt	-
+chemise blanche	-
+jeans	-
+Socken	-
+chaussettes	-
+running shoes	-
+sandales	-
+winter coat	-
+maillot de bain	-
+Unterwäsche	-
+ropa interior	-
+pyjamas	-
+قميص	-
+حذاء	-
+raincoat	-
+belt	-
+scarf	-
+gloves	-
+baseball cap	-
+sweat à capuche	-
+suit and tie	-
+hijab	-
+sunglasses	-
+reading glasses	-
+contact lenses	-
+shampoo	-
+dentifrice	-
+toothbrush	-
+Zahnbürste	-
+sunscreen SPF 50	-
+crème solaire	-
+deodorant	-
+lipstick	-
+mascara	-
+foundation	-
+Chanel No 5	-
+Dior Sauvage	-
+eau de toilette	-
+nail polish	-
+razor	-
+rasoir électrique	?battery
+hairbrush	-
+hair straightener	?battery
+sèche-cheveux	-
+makeup remover wipes	-
+face cream	-
+Nivea creme	-
+body lotion	-
+hand sanitizer	-
+moisturiser with honey	-
+coconut shampoo	-
+towel	-
+serviette de plage	-
+travel pillow	-
+umbrella	-
+parapluie	-
+backpack	-
+toiletry bag	-
+padlock	-
+packing cubes	-
+passport	-
+Reisepass	-
+notebook	-
+pens	-
+paperback novel	-
+Harry Potter book	-
+guidebook Tokyo	-
+crossword magazine	-
+headphones	?battery
+AirPods Pro	?battery
+écouteurs	?battery
+USB-C cable	-
+chargeur	?battery
+plug adapter	-
+Canon EOS camera	?battery
+GoPro Hero 11	?battery
+tripod	-
+Kindle	?battery
+MacBook Air	?battery
+laptop	?battery
+ordinateur portable	?battery
+Nintendo Switch	?battery
+PlayStation controller	?battery
+smart watch	?battery
+SD card	-
+Lego set	-
+teddy bear	-
+poupée	-
+jigsaw puzzle	-
+Uno	-
+nappies	-
+couches bébé	-
+baby stroller	-
+yoga mat	-
+tennis racket	-
+football	-
+swimming goggles	-
+snorkel mask	-
+ski jacket	-
+guitar strings	-
+ukulele	-
+coffee mug	-
+water bottle	-
+gourde	-
+wine glasses	-
+beer mug	-
+bottle opener	-
+egg cup	-
+cheese board set	-
+frying pan	-
+fork and spoon	-
+lunch box	-
+ceramic plate	-
+candle	-
+fridge magnet	-
+postcards	-
+keyring	-
+picture frame	-
+blanket	-
+screwdriver	-
+duct tape	-
+sewing kit	-
+torch	?battery
+laundry detergent	-
+earplugs	-
+sleep mask	-
+plasters	-
+tampons	-
+condoms	-
+thermometer	-
+phone case	-
+walking stick umbrella	-
+apple watch strap	-
+orange dress	-
+mint green shirt	-
+leather wallet	-
+sac à main	-
+silk scarf	-
+wool sweater	-
+carpet	-
+table runner	-
+prayer mat	-
+مفاتيح	-
+كتاب	-
+حقيبة	-

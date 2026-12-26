@@ -1,0 +1,17 @@
+appId: com.arsslensoft.bagtrail
+name: The customs check runs on the phone
+---
+- runFlow: ../subflows/start_clean.yaml
+- runFlow: ../subflows/create_trip.yaml
+- tapOn: "Blue carry-on, 0 items, 0 products, No tag yet"
+- tapOn: "(?s)Snap to add.*"
+- runFlow:
+    file: ../subflows/add_item.yaml
+    env:
+      NAME: Power bank
+- tapOn: Done
+- tapOn: "(?s)Go back.*"
+
+- tapOn: "(?s)Run customs check.*"
+- assertVisible: 'Arriving Lisbon \(LIS\)'
+- assertVisible: 'Lisbon \(LIS, Portugal\)'

@@ -1,0 +1,248 @@
+{
+  "id": "nz",
+  "name": "New Zealand",
+  "countries": [
+    "NZ"
+  ],
+  "freeMovementFrom": [],
+  "currency": "NZD",
+  "agencies": {
+    "*": {
+      "name": "New Zealand Customs Service",
+      "url": "https://www.customs.govt.nz/"
+    }
+  },
+  "sources": [
+    {
+      "id": "nz-duty-free",
+      "title": "Duty-free shopping (concessions and allowances for travellers to New Zealand)",
+      "url": "https://www.customs.govt.nz/travel-to-and-from-new-zealand/duty-free-shopping",
+      "language": "en"
+    },
+    {
+      "id": "nz-prohibited",
+      "title": "Prohibited and restricted items",
+      "url": "https://www.customs.govt.nz/travel-to-and-from-new-zealand/prohibited-and-restricted-items",
+      "language": "en"
+    },
+    {
+      "id": "nz-cash",
+      "title": "Border Cash Report",
+      "url": "https://www.customs.govt.nz/travel-to-and-from-new-zealand/border-cash-report",
+      "language": "en"
+    },
+    {
+      "id": "mpi-fail-to-declare",
+      "title": "What happens if you fail to declare (Ministry for Primary Industries)",
+      "url": "https://www.mpi.govt.nz/bring-send-to-nz/bringing-and-posting-items-to-nz/what-happens-if-you-fail-to-declare",
+      "language": "en"
+    }
+  ],
+  "variants": [
+    {
+      "when": {
+        "traveller": "any"
+      },
+      "goods": {
+        "amount": 700,
+        "currency": "NZD",
+        "source": "nz-duty-free",
+        "quote": "You'll have to pay GST and duty if you bought more than NZ$700 in total of:"
+      },
+      "alcohol": {
+        "minAge": 17,
+        "groups": [
+          {
+            "label": "Wine or beer, 4.5 litres in total",
+            "alternatives": [
+              {
+                "label": "wine or beer",
+                "types": [
+                  "wine",
+                  "sparkling_wine",
+                  "beer"
+                ],
+                "litres": 4.5
+              }
+            ],
+            "source": "nz-duty-free",
+            "quote": "4.5 litres of wine or beer"
+          },
+          {
+            "label": "Spirits or liqueur: 3 bottles of up to 1.125 L each (3 x 1.125 L = 3.375 L)",
+            "alternatives": [
+              {
+                "label": "spirits or liqueur, 3 bottles of at most 1.125 L each",
+                "types": [
+                  "spirits",
+                  "other_alcohol"
+                ],
+                "litres": 3.375
+              }
+            ],
+            "source": "nz-duty-free",
+            "quote": "3 bottles (or other containers) of spirits or liqueur; each bottle or container of spirits or liqueur can hold a maximum of 1.125 litres."
+          }
+        ]
+      },
+      "tobacco": {
+        "minAge": 17,
+        "groups": [
+          {
+            "label": "Tobacco: 50 cigarettes, or 50 g of cigars or tobacco products, or 50 g of a mixture",
+            "alternatives": [
+              {
+                "label": "cigarettes",
+                "types": [
+                  "cigarettes"
+                ],
+                "count": 50
+              },
+              {
+                "label": "cigars or tobacco products, by weight",
+                "types": [
+                  "cigars",
+                  "cigarillos",
+                  "smoking_tobacco"
+                ],
+                "grams": 50
+              }
+            ],
+            "source": "nz-duty-free",
+            "quote": "50 cigarettes, or 50 grams of cigars or tobacco products, or 50 grams of a mixture of all three."
+          }
+        ]
+      }
+    }
+  ],
+  "restrictions": [
+    {
+      "topic": "biosecurity",
+      "text": "Declare all food (fresh, dried or packaged), plants and seeds, wooden items, animal products, traditional or herbal medicines, and used shoes or sports and outdoor gear, in hand luggage and checked bags, or put them in the amnesty bins.",
+      "source": "nz-prohibited",
+      "title": "Declare all food, plants, wood and outdoor gear",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "food",
+          "plant",
+          "wood",
+          "med_herbal",
+          "outdoor_gear",
+          "betel"
+        ]
+      }
+    },
+    {
+      "topic": "biosecurity",
+      "text": "Failing to declare biosecurity risk goods is a strict liability offence with an NZD 400 instant fine, even if accidental; deliberate smuggling can mean a fine of up to NZD 100,000 and up to 5 years in prison.",
+      "source": "mpi-fail-to-declare",
+      "title": "Not declaring means an instant NZD 400 fine",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "food",
+          "plant",
+          "wood",
+          "outdoor_gear"
+        ]
+      }
+    },
+    {
+      "topic": "medicine",
+      "text": "Prescription medicines must be in original packaging with a copy of the prescription or a doctor's letter, and no more than 3 months' supply (6 months for oral contraceptives). Declare them if you carry more than 3 months' supply or they are not prescribed to you or a family member.",
+      "source": "nz-prohibited",
+      "title": "Carry your prescription, for 3 months at most",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "medicine"
+        ]
+      }
+    },
+    {
+      "topic": "medicine",
+      "text": "Controlled drugs must be declared, kept in original packaging, limited to 1 month's supply and carried with a prescription or a doctor's letter naming the drug and strength. All pseudoephedrine medicines are controlled drugs and must also be kept in hand luggage.",
+      "source": "nz-prohibited",
+      "title": "Declare controlled medicines",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "med_amphetamine",
+          "med_narcotic",
+          "med_psychotropic",
+          "med_pseudoephedrine"
+        ]
+      }
+    },
+    {
+      "topic": "cash",
+      "text": "Complete a Border Cash Report if you carry NZD 10,000 or more in cash or the foreign equivalent (including travellers' cheques and bearer instruments). Failing to declare can lead to a fine, prison or seizure of the cash.",
+      "source": "nz-cash",
+      "title": "Report cash of NZD 10,000 or more",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "cash"
+        ]
+      }
+    },
+    {
+      "topic": "alcohol",
+      "text": "Spirits or liqueur in any container that holds more than 1.125 litres does not qualify for the concession and full duty is charged on it.",
+      "source": "nz-duty-free",
+      "title": "Large bottles of spirits pay full duty",
+      "severity": "low",
+      "when": {
+        "traits": [
+          "spirits"
+        ]
+      }
+    },
+    {
+      "topic": "tobacco",
+      "text": "Tobacco above the allowance must be declared and taxed, or left in the airport disposal bins. Undeclared excess tobacco is seized and destroyed and you may be fined or prosecuted.",
+      "source": "nz-duty-free",
+      "title": "Declare tobacco over the allowance or bin it",
+      "severity": "high",
+      "when": {
+        "over": [
+          "tobacco"
+        ]
+      }
+    },
+    {
+      "topic": "prohibited",
+      "text": "Methamphetamine and cannabis utensils are prohibited, including bongs, hash pipes and drug vaporisers and their parts; tobacco pipes and medically approved vaporisers are allowed. Pepper spray, stun devices, airguns and automatic-opening, gravity or butterfly knives need a permit.",
+      "source": "nz-prohibited",
+      "title": "Cannabis gear is banned, and some weapons need a permit",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "drug_gear",
+          "self_defence",
+          "weapon",
+          "blade"
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "The NZD 700 limit covers all goods bought overseas or duty free, including gifts. Alcohol and tobacco have their own limits and do not count toward it.",
+    "Travellers cannot pool their NZD 700 concessions. Children can claim a concession only for items that are for them and that a child would own and use.",
+    "The alcohol and tobacco concessions apply from age 17; you must be 18 to buy them in New Zealand.",
+    "Duty and GST are charged only on the amount over the alcohol and tobacco limits (for tobacco, the first 50 cigarettes or 50 g stay duty free).",
+    "Spirits are modelled as 3.375 L (3 bottles x 1.125 L); the real rule is at most 3 containers and each container at most 1.125 L.",
+    "Cigars and other tobacco products are limited by weight (grams), not by count.",
+    "Concessions apply only to goods for your personal use or as gifts, not to goods carried for someone else or for sale.",
+    "Bring a copy of your prescription, or a letter from your doctor, for every prescription medicine."
+  ],
+  "gaps": [
+    "Heated tobacco sticks are not named on the Customs page; presumably they count as 'tobacco products' (50 g), but the server measures them in sticks, so they are left out of the tobacco group.",
+    "The page does not say whether fortified wine (port, sherry, vermouth) counts as wine or as spirits/liqueur, so fortified_wine is left out of both alcohol groups.",
+    "Cider and pre-mixed drinks are not named either. The server's 'other_alcohol' type (cider, alcopops, liqueurs) is counted with spirits/liqueur because liqueur is named there; this may overcount cider.",
+    "The MPI biosecurity site blocks automated access (both WebFetch and curl returned an empty bot-check page). The NZD 400 and NZD 100,000 figures were read from the Internet Archive copy of the official MPI page dated 11 March 2026 (page says 'Last reviewed: 07.05.24'). Re-check on mpi.govt.nz.",
+    "No sign that the NZD 700 concession or the alcohol and tobacco limits changed in 2025 or 2026; the Customs pages were last updated 9 July 2025."
+  ],
+  "verifiedAt": "2026-10-13"
+}

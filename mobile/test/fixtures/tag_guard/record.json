@@ -1,0 +1,2243 @@
+{
+  "note": "Made by the Capacitor app (app/src/features/tagGuard) with a fixed clock. Regenerate only from the TypeScript app.",
+  "platform": "web",
+  "trip": {
+    "id": "trip-1",
+    "name": "Summer in Lisbon",
+    "color": "#F43F5E",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z",
+    "flightNumber": "TK1883",
+    "fromAirportCode": "jnb",
+    "toAirportCode": "fra",
+    "departureAt": "2026-10-13T10:00:00.000Z"
+  },
+  "luggages": [
+    {
+      "id": "bag-1",
+      "tripId": "trip-1",
+      "name": "Big suitcase",
+      "color": "#7C3AED",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "products": [
+        {
+          "id": "p-1",
+          "barcode": "3017620422003",
+          "name": "Nutella",
+          "quantity": 2,
+          "addedAt": "2026-01-01T00:00:00.000Z",
+          "brand": "Ferrero"
+        },
+        {
+          "id": "p-2",
+          "barcode": "0000000000017",
+          "name": "Café \"Spécial\" 東京",
+          "quantity": 1,
+          "addedAt": "2026-01-01T00:00:00.000Z"
+        }
+      ],
+      "boardingPass": "M1DOE/JANE            EXYZ789 JNBFRATK 1883 226F001A0025 100"
+    },
+    {
+      "id": "bag-2",
+      "tripId": "trip-1",
+      "name": "Duffel",
+      "color": "#7FE3B5",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "products": []
+    },
+    {
+      "id": "bag-3",
+      "tripId": "trip-1",
+      "name": "Backpack",
+      "color": "#7C3AED",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "products": [],
+      "kind": "cabin"
+    }
+  ],
+  "steps": [
+    {
+      "at": "2026-10-13T07:40:00.000Z",
+      "op": "updateBagEvidence",
+      "args": [
+        "bag-3",
+        {
+          "marks": "Blue strap"
+        }
+      ]
+    },
+    {
+      "at": "2026-10-13T07:41:00.000Z",
+      "op": "selectBags",
+      "args": [
+        [
+          "bag-1",
+          "bag-2"
+        ]
+      ]
+    },
+    {
+      "at": "2026-10-13T07:42:00.000Z",
+      "op": "updateDesk",
+      "args": [
+        {
+          "desk": "42",
+          "location": {
+            "lat": -26.1392,
+            "lon": 28.246,
+            "accuracyM": 25,
+            "at": "2026-10-13T07:41:30.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-10-13T07:43:01.000Z",
+      "op": "addBagPhoto",
+      "args": [
+        "bag-1",
+        {
+          "id": "p1",
+          "kind": "bag",
+          "takenAt": "2026-10-13T07:43:00.000Z",
+          "sha256": "f64551fcd6f07823cb87971cfb91446425da18286b3ab1ef935e0cbd7a69f68a",
+          "source": "camera",
+          "location": {
+            "lat": -26.13925,
+            "lon": 28.24611,
+            "accuracyM": 12.5,
+            "at": "2026-10-13T07:42:50.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-10-13T07:44:01.000Z",
+      "op": "addBagPhoto",
+      "args": [
+        "bag-1",
+        {
+          "id": "p2",
+          "kind": "tag",
+          "takenAt": "2026-10-13T07:44:00.000Z",
+          "sha256": "3946ca64ff78d93ca61090a437cbb6b3d2ca0d488f5f9ccf3059608368b27693",
+          "source": "camera"
+        }
+      ]
+    },
+    {
+      "at": "2026-10-13T07:45:01.000Z",
+      "op": "addBagPhoto",
+      "args": [
+        "bag-1",
+        {
+          "id": "p3",
+          "kind": "scale",
+          "takenAt": "2026-10-13T07:45:00.000Z",
+          "sha256": "43bb00d0ce7790a53b91256b370c887b24791a5539a6fbfb70c5870e8c91ae5d",
+          "source": "camera"
+        }
+      ]
+    },
+    {
+      "at": "2026-10-13T07:46:00.000Z",
+      "op": "updateBagEvidence",
+      "args": [
+        "bag-1",
+        {
+          "weightKg": 23.4,
+          "weightFrom": "photo"
+        }
+      ]
+    },
+    {
+      "at": "2026-10-13T07:47:00.000Z",
+      "op": "updateBagEvidence",
+      "args": [
+        "bag-1",
+        {
+          "marks": "  Yellow ribbon \"Zürich\" \\ tag\n ",
+          "closure": {
+            "kind": "zip-tie",
+            "number": "A123"
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-10-13T07:48:01.000Z",
+      "op": "addBagPhoto",
+      "args": [
+        "bag-2",
+        {
+          "id": "p4",
+          "kind": "bag",
+          "takenAt": "2026-10-13T07:48:00.000Z",
+          "sha256": "ab71fc4c8a1c4d62b9202b36ee7c07dd398a0907a37037bd8c3959d6af573608",
+          "source": "file",
+          "originalSha256": "91203466ddbcfa22481375c13dcbc219afeeb47cfe53c7ee770eb701a0a30798",
+          "exifTakenAt": "2026-10-13T09:47:12+02:00",
+          "location": {
+            "lat": 51,
+            "lon": 0,
+            "accuracyM": 100,
+            "at": "2026-10-13T07:47:59.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-10-13T07:49:01.000Z",
+      "op": "addBagPhoto",
+      "args": [
+        "bag-2",
+        {
+          "id": "p5",
+          "kind": "packed",
+          "takenAt": "2026-10-13T07:49:00.000Z",
+          "sha256": "536c351ae15e5f5e3dc37bcc5dea8ab641e70fc0431a088a1d684aef2ebf3e5b"
+        }
+      ]
+    },
+    {
+      "at": "2026-10-13T07:50:00.000Z",
+      "op": "removeBagPhoto",
+      "args": [
+        "bag-2",
+        "p5"
+      ]
+    },
+    {
+      "at": "2026-10-13T07:51:01.000Z",
+      "op": "addBagVideo",
+      "args": [
+        "bag-2",
+        {
+          "id": "v1",
+          "takenAt": "2026-10-13T07:51:00.000Z",
+          "sha256": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe",
+          "mimeType": "video/mp4",
+          "bytes": 4718592,
+          "durationS": 12.3,
+          "source": "camera",
+          "location": {
+            "lat": -26.13925,
+            "lon": 28.24611,
+            "accuracyM": 12.5,
+            "at": "2026-10-13T07:42:50.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-10-13T07:52:01.000Z",
+      "op": "addBagVideo",
+      "args": [
+        "bag-2",
+        {
+          "id": "v2",
+          "takenAt": "2026-10-13T07:52:00.000Z",
+          "sha256": "fb04dcb6970e4c3d1873de51fd5a50d7bb46b3383113602665c350ec40b5f990",
+          "mimeType": "video/quicktime",
+          "bytes": 1000,
+          "durationS": 10,
+          "source": "file"
+        }
+      ]
+    },
+    {
+      "at": "2026-10-13T07:53:00.000Z",
+      "op": "removeBagVideo",
+      "args": [
+        "bag-2",
+        "v2"
+      ]
+    },
+    {
+      "at": "2026-10-13T07:54:00.000Z",
+      "op": "updateBagEvidence",
+      "args": [
+        "bag-2",
+        {
+          "weightKg": 20,
+          "weightFrom": "typed",
+          "closure": {
+            "kind": "tape"
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-10-13T07:55:00.000Z",
+      "op": "updateBagEvidence",
+      "args": [
+        "bag-1",
+        {
+          "tagNumber": "0220123456",
+          "tagFrom": "scan"
+        }
+      ]
+    },
+    {
+      "at": "2026-10-13T07:56:00.000Z",
+      "op": "seal",
+      "args": [
+        {
+          "bag-1": [
+            "6ef0b3abd31c74eced6ac460b986dc26ec4b2b12c563423a4bf6555d5376b9f1",
+            "08980ad5fd762b2ac7d61d992546d177c4d7ea0d407957a690e68ecde92a7407"
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-10-13T07:59:00.000Z",
+      "op": "markShared",
+      "args": [
+        "whatsapp"
+      ]
+    },
+    {
+      "at": "2026-10-13T08:05:00.000Z",
+      "op": "unseal",
+      "args": []
+    },
+    {
+      "at": "2026-10-13T08:06:00.000Z",
+      "op": "updateBagEvidence",
+      "args": [
+        "bag-2",
+        {
+          "tagNumber": "0220654321",
+          "tagFrom": "typed"
+        }
+      ]
+    },
+    {
+      "at": "2026-10-13T08:07:00.000Z",
+      "op": "updateBagEvidence",
+      "args": [
+        "bag-2",
+        {
+          "weightKg": null,
+          "weightFrom": null
+        }
+      ]
+    },
+    {
+      "at": "2026-10-13T08:08:00.000Z",
+      "op": "updateBagEvidence",
+      "args": [
+        "bag-2",
+        {
+          "weightKg": 19.75,
+          "weightFrom": "typed"
+        }
+      ]
+    },
+    {
+      "at": "2026-10-13T08:09:00.000Z",
+      "op": "seal",
+      "args": [
+        {}
+      ]
+    },
+    {
+      "at": "2026-10-13T08:12:00.000Z",
+      "op": "markShared",
+      "args": [
+        "email",
+        "2026-10-13T08:12:30.000Z"
+      ]
+    },
+    {
+      "at": "2026-10-13T22:10:01.000Z",
+      "op": "addArrivalCheck",
+      "args": [
+        {
+          "at": "2026-10-13T22:10:00.000Z",
+          "outcome": "match",
+          "luggageId": "bag-1",
+          "scannedTag": "0220123456",
+          "weightKg": 23.1,
+          "weightFrom": "typed",
+          "closureIntact": true,
+          "photos": [
+            {
+              "id": "a1",
+              "kind": "closure",
+              "takenAt": "2026-10-13T22:09:00.000Z",
+              "sha256": "f55ff16f66f43360266b95db6f8fec01d76031054306ae4a4b380598f6cfd114",
+              "source": "camera"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-10-13T22:12:01.000Z",
+      "op": "addArrivalCheck",
+      "args": [
+        {
+          "at": "2026-10-13T22:12:00.000Z",
+          "outcome": "tampered",
+          "luggageId": "bag-2",
+          "weightKg": 21,
+          "closureIntact": false
+        }
+      ]
+    },
+    {
+      "at": "2026-10-13T22:13:01.000Z",
+      "op": "addArrivalCheck",
+      "args": [
+        {
+          "at": "2026-10-13T22:13:00.000Z",
+          "outcome": "not-yours",
+          "scannedTag": "0220999999"
+        }
+      ]
+    },
+    {
+      "at": "2026-10-13T22:14:00.000Z",
+      "op": "sealArrivals",
+      "args": []
+    },
+    {
+      "at": "2026-10-13T22:16:00.000Z",
+      "op": "logCctvRequest",
+      "args": [
+        "email"
+      ]
+    }
+  ],
+  "store": "{\"trip-2\":{\"tripId\":\"trip-2\",\"bags\":[{\"luggageId\":\"bag-9\",\"photos\":[],\"tagNumber\":\"0220111111\",\"weightKg\":18}],\"seals\":[],\"arrivals\":[],\"events\":[{\"seq\":1,\"at\":\"2026-10-13T07:30:00.000Z\",\"type\":\"details\",\"data\":{\"bag\":\"bag-9\",\"tagNumber\":\"0220111111\",\"weightKg\":18},\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"hash\":\"2a3b9e4e30b469869d1b79a808c618776a7e85244cc10b662c9317f34f15f986\"}],\"updatedAt\":\"2026-10-13T07:30:00.000Z\"},\"trip-1\":{\"tripId\":\"trip-1\",\"bags\":[{\"luggageId\":\"bag-3\",\"photos\":[],\"marks\":\"Blue strap\",\"checked\":false},{\"luggageId\":\"bag-1\",\"photos\":[{\"id\":\"p1\",\"kind\":\"bag\",\"takenAt\":\"2026-10-13T07:43:00.000Z\",\"sha256\":\"f64551fcd6f07823cb87971cfb91446425da18286b3ab1ef935e0cbd7a69f68a\",\"source\":\"camera\",\"location\":{\"lat\":-26.13925,\"lon\":28.24611,\"accuracyM\":12.5,\"at\":\"2026-10-13T07:42:50.000Z\"}},{\"id\":\"p2\",\"kind\":\"tag\",\"takenAt\":\"2026-10-13T07:44:00.000Z\",\"sha256\":\"3946ca64ff78d93ca61090a437cbb6b3d2ca0d488f5f9ccf3059608368b27693\",\"source\":\"camera\"},{\"id\":\"p3\",\"kind\":\"scale\",\"takenAt\":\"2026-10-13T07:45:00.000Z\",\"sha256\":\"43bb00d0ce7790a53b91256b370c887b24791a5539a6fbfb70c5870e8c91ae5d\",\"source\":\"camera\"}],\"checked\":true,\"weightKg\":23.4,\"weightFrom\":\"photo\",\"marks\":\"  Yellow ribbon \\\"Zürich\\\" \\\\ tag\\n \",\"closure\":{\"kind\":\"zip-tie\",\"number\":\"A123\"},\"tagNumber\":\"0220123456\",\"tagFrom\":\"scan\"},{\"luggageId\":\"bag-2\",\"photos\":[{\"id\":\"p4\",\"kind\":\"bag\",\"takenAt\":\"2026-10-13T07:48:00.000Z\",\"sha256\":\"ab71fc4c8a1c4d62b9202b36ee7c07dd398a0907a37037bd8c3959d6af573608\",\"source\":\"file\",\"originalSha256\":\"91203466ddbcfa22481375c13dcbc219afeeb47cfe53c7ee770eb701a0a30798\",\"exifTakenAt\":\"2026-10-13T09:47:12+02:00\",\"location\":{\"lat\":51,\"lon\":0,\"accuracyM\":100,\"at\":\"2026-10-13T07:47:59.000Z\"}}],\"checked\":true,\"videos\":[{\"id\":\"v1\",\"takenAt\":\"2026-10-13T07:51:00.000Z\",\"sha256\":\"3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe\",\"mimeType\":\"video/mp4\",\"bytes\":4718592,\"durationS\":12.3,\"source\":\"camera\",\"location\":{\"lat\":-26.13925,\"lon\":28.24611,\"accuracyM\":12.5,\"at\":\"2026-10-13T07:42:50.000Z\"}}],\"closure\":{\"kind\":\"tape\"},\"tagNumber\":\"0220654321\",\"tagFrom\":\"typed\",\"weightKg\":19.75,\"weightFrom\":\"typed\"}],\"seals\":[{\"sealedAt\":\"2026-10-13T07:56:00.000Z\",\"manifest\":\"{\\\"app\\\":\\\"lo-tag-guard\\\",\\\"bags\\\":[{\\\"closure\\\":{\\\"kind\\\":\\\"zip-tie\\\",\\\"number\\\":\\\"A123\\\"},\\\"contents\\\":[{\\\"barcode\\\":\\\"3017620422003\\\",\\\"brand\\\":\\\"Ferrero\\\",\\\"name\\\":\\\"Nutella\\\",\\\"quantity\\\":2},{\\\"barcode\\\":\\\"0000000000017\\\",\\\"name\\\":\\\"Café \\\\\\\"Spécial\\\\\\\" 東京\\\",\\\"quantity\\\":1}],\\\"id\\\":\\\"bag-1\\\",\\\"marks\\\":\\\"Yellow ribbon \\\\\\\"Zürich\\\\\\\" \\\\\\\\ tag\\\",\\\"name\\\":\\\"Big suitcase\\\",\\\"packedPhotos\\\":[{\\\"sha256\\\":\\\"6ef0b3abd31c74eced6ac460b986dc26ec4b2b12c563423a4bf6555d5376b9f1\\\"},{\\\"sha256\\\":\\\"08980ad5fd762b2ac7d61d992546d177c4d7ea0d407957a690e68ecde92a7407\\\"}],\\\"photos\\\":[{\\\"kind\\\":\\\"bag\\\",\\\"location\\\":{\\\"accuracyM\\\":12.5,\\\"at\\\":\\\"2026-10-13T07:42:50.000Z\\\",\\\"lat\\\":-26.13925,\\\"lon\\\":28.24611},\\\"sha256\\\":\\\"f64551fcd6f07823cb87971cfb91446425da18286b3ab1ef935e0cbd7a69f68a\\\",\\\"source\\\":\\\"camera\\\",\\\"takenAt\\\":\\\"2026-10-13T07:43:00.000Z\\\"},{\\\"kind\\\":\\\"tag\\\",\\\"sha256\\\":\\\"3946ca64ff78d93ca61090a437cbb6b3d2ca0d488f5f9ccf3059608368b27693\\\",\\\"source\\\":\\\"camera\\\",\\\"takenAt\\\":\\\"2026-10-13T07:44:00.000Z\\\"},{\\\"kind\\\":\\\"scale\\\",\\\"sha256\\\":\\\"43bb00d0ce7790a53b91256b370c887b24791a5539a6fbfb70c5870e8c91ae5d\\\",\\\"source\\\":\\\"camera\\\",\\\"takenAt\\\":\\\"2026-10-13T07:45:00.000Z\\\"}],\\\"tagFrom\\\":\\\"scan\\\",\\\"tagNumber\\\":\\\"0220123456\\\",\\\"weightFrom\\\":\\\"photo\\\",\\\"weightKg\\\":23.4},{\\\"closure\\\":{\\\"kind\\\":\\\"tape\\\"},\\\"contents\\\":[],\\\"id\\\":\\\"bag-2\\\",\\\"name\\\":\\\"Duffel\\\",\\\"photos\\\":[{\\\"exifTakenAt\\\":\\\"2026-10-13T09:47:12+02:00\\\",\\\"kind\\\":\\\"bag\\\",\\\"location\\\":{\\\"accuracyM\\\":100,\\\"at\\\":\\\"2026-10-13T07:47:59.000Z\\\",\\\"lat\\\":51,\\\"lon\\\":0},\\\"originalSha256\\\":\\\"91203466ddbcfa22481375c13dcbc219afeeb47cfe53c7ee770eb701a0a30798\\\",\\\"sha256\\\":\\\"ab71fc4c8a1c4d62b9202b36ee7c07dd398a0907a37037bd8c3959d6af573608\\\",\\\"source\\\":\\\"file\\\",\\\"takenAt\\\":\\\"2026-10-13T07:48:00.000Z\\\"}],\\\"tagNumber\\\":\\\"\\\",\\\"videos\\\":[{\\\"bytes\\\":4718592,\\\"durationS\\\":12.3,\\\"mimeType\\\":\\\"video/mp4\\\",\\\"sha256\\\":\\\"3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe\\\",\\\"source\\\":\\\"camera\\\",\\\"takenAt\\\":\\\"2026-10-13T07:51:00.000Z\\\"}],\\\"weightFrom\\\":\\\"typed\\\",\\\"weightKg\\\":20}],\\\"desk\\\":{\\\"desk\\\":\\\"42\\\",\\\"location\\\":{\\\"accuracyM\\\":25,\\\"at\\\":\\\"2026-10-13T07:41:30.000Z\\\",\\\"lat\\\":-26.1392,\\\"lon\\\":28.246}},\\\"device\\\":{\\\"platform\\\":\\\"web\\\"},\\\"log\\\":{\\\"count\\\":16,\\\"head\\\":\\\"37c220bc733725d45521f0e0ed5d5db3de4566b49d890931b776537804bfeb00\\\"},\\\"passenger\\\":{\\\"date\\\":\\\"Aug 13\\\",\\\"flight\\\":\\\"TK1883\\\",\\\"from\\\":\\\"JNB\\\",\\\"name\\\":\\\"DOE/JANE\\\",\\\"pnr\\\":\\\"XYZ789\\\",\\\"to\\\":\\\"FRA\\\"},\\\"sealedAt\\\":\\\"2026-10-13T07:56:00.000Z\\\",\\\"trip\\\":{\\\"departureAt\\\":\\\"2026-10-13T10:00:00.000Z\\\",\\\"flightNumber\\\":\\\"TK1883\\\",\\\"from\\\":\\\"JNB\\\",\\\"name\\\":\\\"Summer in Lisbon\\\",\\\"to\\\":\\\"FRA\\\"},\\\"v\\\":2,\\\"version\\\":1}\",\"sha256\":\"c800ba72a98acfb20c16746757522150f3d21769c8aaa2bcc6bf5cfbe1bc7e6a\",\"version\":1,\"sharedAt\":\"2026-10-13T07:59:00.000Z\",\"supersededAt\":\"2026-10-13T08:05:00.000Z\"},{\"sealedAt\":\"2026-10-13T08:09:00.000Z\",\"manifest\":\"{\\\"app\\\":\\\"lo-tag-guard\\\",\\\"bags\\\":[{\\\"closure\\\":{\\\"kind\\\":\\\"zip-tie\\\",\\\"number\\\":\\\"A123\\\"},\\\"contents\\\":[{\\\"barcode\\\":\\\"3017620422003\\\",\\\"brand\\\":\\\"Ferrero\\\",\\\"name\\\":\\\"Nutella\\\",\\\"quantity\\\":2},{\\\"barcode\\\":\\\"0000000000017\\\",\\\"name\\\":\\\"Café \\\\\\\"Spécial\\\\\\\" 東京\\\",\\\"quantity\\\":1}],\\\"id\\\":\\\"bag-1\\\",\\\"marks\\\":\\\"Yellow ribbon \\\\\\\"Zürich\\\\\\\" \\\\\\\\ tag\\\",\\\"name\\\":\\\"Big suitcase\\\",\\\"photos\\\":[{\\\"kind\\\":\\\"bag\\\",\\\"location\\\":{\\\"accuracyM\\\":12.5,\\\"at\\\":\\\"2026-10-13T07:42:50.000Z\\\",\\\"lat\\\":-26.13925,\\\"lon\\\":28.24611},\\\"sha256\\\":\\\"f64551fcd6f07823cb87971cfb91446425da18286b3ab1ef935e0cbd7a69f68a\\\",\\\"source\\\":\\\"camera\\\",\\\"takenAt\\\":\\\"2026-10-13T07:43:00.000Z\\\"},{\\\"kind\\\":\\\"tag\\\",\\\"sha256\\\":\\\"3946ca64ff78d93ca61090a437cbb6b3d2ca0d488f5f9ccf3059608368b27693\\\",\\\"source\\\":\\\"camera\\\",\\\"takenAt\\\":\\\"2026-10-13T07:44:00.000Z\\\"},{\\\"kind\\\":\\\"scale\\\",\\\"sha256\\\":\\\"43bb00d0ce7790a53b91256b370c887b24791a5539a6fbfb70c5870e8c91ae5d\\\",\\\"source\\\":\\\"camera\\\",\\\"takenAt\\\":\\\"2026-10-13T07:45:00.000Z\\\"}],\\\"tagFrom\\\":\\\"scan\\\",\\\"tagNumber\\\":\\\"0220123456\\\",\\\"weightFrom\\\":\\\"photo\\\",\\\"weightKg\\\":23.4},{\\\"closure\\\":{\\\"kind\\\":\\\"tape\\\"},\\\"contents\\\":[],\\\"id\\\":\\\"bag-2\\\",\\\"name\\\":\\\"Duffel\\\",\\\"photos\\\":[{\\\"exifTakenAt\\\":\\\"2026-10-13T09:47:12+02:00\\\",\\\"kind\\\":\\\"bag\\\",\\\"location\\\":{\\\"accuracyM\\\":100,\\\"at\\\":\\\"2026-10-13T07:47:59.000Z\\\",\\\"lat\\\":51,\\\"lon\\\":0},\\\"originalSha256\\\":\\\"91203466ddbcfa22481375c13dcbc219afeeb47cfe53c7ee770eb701a0a30798\\\",\\\"sha256\\\":\\\"ab71fc4c8a1c4d62b9202b36ee7c07dd398a0907a37037bd8c3959d6af573608\\\",\\\"source\\\":\\\"file\\\",\\\"takenAt\\\":\\\"2026-10-13T07:48:00.000Z\\\"}],\\\"tagFrom\\\":\\\"typed\\\",\\\"tagNumber\\\":\\\"0220654321\\\",\\\"videos\\\":[{\\\"bytes\\\":4718592,\\\"durationS\\\":12.3,\\\"mimeType\\\":\\\"video/mp4\\\",\\\"sha256\\\":\\\"3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe\\\",\\\"source\\\":\\\"camera\\\",\\\"takenAt\\\":\\\"2026-10-13T07:51:00.000Z\\\"}],\\\"weightFrom\\\":\\\"typed\\\",\\\"weightKg\\\":19.75}],\\\"desk\\\":{\\\"desk\\\":\\\"42\\\",\\\"location\\\":{\\\"accuracyM\\\":25,\\\"at\\\":\\\"2026-10-13T07:41:30.000Z\\\",\\\"lat\\\":-26.1392,\\\"lon\\\":28.246}},\\\"device\\\":{\\\"platform\\\":\\\"web\\\"},\\\"log\\\":{\\\"count\\\":22,\\\"head\\\":\\\"11d241ad9f539d5a64e607d4772423ef1b563cfe6ab8776a82baac3317aa9ef4\\\"},\\\"passenger\\\":{\\\"date\\\":\\\"Aug 13\\\",\\\"flight\\\":\\\"TK1883\\\",\\\"from\\\":\\\"JNB\\\",\\\"name\\\":\\\"DOE/JANE\\\",\\\"pnr\\\":\\\"XYZ789\\\",\\\"to\\\":\\\"FRA\\\"},\\\"previous\\\":{\\\"sha256\\\":\\\"c800ba72a98acfb20c16746757522150f3d21769c8aaa2bcc6bf5cfbe1bc7e6a\\\",\\\"version\\\":1},\\\"sealedAt\\\":\\\"2026-10-13T08:09:00.000Z\\\",\\\"trip\\\":{\\\"departureAt\\\":\\\"2026-10-13T10:00:00.000Z\\\",\\\"flightNumber\\\":\\\"TK1883\\\",\\\"from\\\":\\\"JNB\\\",\\\"name\\\":\\\"Summer in Lisbon\\\",\\\"to\\\":\\\"FRA\\\"},\\\"v\\\":2,\\\"version\\\":2}\",\"sha256\":\"b2991693492562011311ba2ce1b19016864fa25fcb747ee47c391e25bd1bfd7a\",\"version\":2,\"sharedAt\":\"2026-10-13T08:12:30.000Z\"}],\"arrivals\":[{\"at\":\"2026-10-13T22:10:00.000Z\",\"outcome\":\"match\",\"luggageId\":\"bag-1\",\"scannedTag\":\"0220123456\",\"weightKg\":23.1,\"weightFrom\":\"typed\",\"closureIntact\":true,\"photos\":[{\"id\":\"a1\",\"kind\":\"closure\",\"takenAt\":\"2026-10-13T22:09:00.000Z\",\"sha256\":\"f55ff16f66f43360266b95db6f8fec01d76031054306ae4a4b380598f6cfd114\",\"source\":\"camera\"}]},{\"at\":\"2026-10-13T22:12:00.000Z\",\"outcome\":\"tampered\",\"luggageId\":\"bag-2\",\"weightKg\":21,\"closureIntact\":false},{\"at\":\"2026-10-13T22:13:00.000Z\",\"outcome\":\"not-yours\",\"scannedTag\":\"0220999999\"}],\"events\":[{\"seq\":1,\"at\":\"2026-10-13T07:40:00.000Z\",\"type\":\"details\",\"data\":{\"bag\":\"bag-3\",\"marks\":\"Blue strap\"},\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"hash\":\"d982dd67ccdcf70d0398f24b90efdde3db2af09f59748bf6acd02b1d1a135718\"},{\"seq\":2,\"at\":\"2026-10-13T07:41:00.000Z\",\"type\":\"bags\",\"data\":{\"selected\":[\"bag-1\",\"bag-2\"]},\"prev\":\"d982dd67ccdcf70d0398f24b90efdde3db2af09f59748bf6acd02b1d1a135718\",\"hash\":\"c72fdf3997b7332bead5479c2ff86942405b109bc15df786ecefe73269a47f3e\"},{\"seq\":3,\"at\":\"2026-10-13T07:42:00.000Z\",\"type\":\"desk\",\"data\":{\"desk\":\"42\",\"location\":{\"lat\":-26.1392,\"lon\":28.246,\"accuracyM\":25,\"at\":\"2026-10-13T07:41:30.000Z\"}},\"prev\":\"c72fdf3997b7332bead5479c2ff86942405b109bc15df786ecefe73269a47f3e\",\"hash\":\"4e466f8bbfe6e9d5f519bd4ac26ab9f9b78b8bbecb3788b251021456a06a33ef\"},{\"seq\":4,\"at\":\"2026-10-13T07:43:01.000Z\",\"type\":\"photo-added\",\"data\":{\"bag\":\"bag-1\",\"kind\":\"bag\",\"sha256\":\"f64551fcd6f07823cb87971cfb91446425da18286b3ab1ef935e0cbd7a69f68a\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:43:00.000Z\"},\"prev\":\"4e466f8bbfe6e9d5f519bd4ac26ab9f9b78b8bbecb3788b251021456a06a33ef\",\"hash\":\"0fa9c148738e00b4ccb00505db8d086ddcad1da9699c941abd578d57eb591733\"},{\"seq\":5,\"at\":\"2026-10-13T07:44:01.000Z\",\"type\":\"photo-added\",\"data\":{\"bag\":\"bag-1\",\"kind\":\"tag\",\"sha256\":\"3946ca64ff78d93ca61090a437cbb6b3d2ca0d488f5f9ccf3059608368b27693\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:44:00.000Z\"},\"prev\":\"0fa9c148738e00b4ccb00505db8d086ddcad1da9699c941abd578d57eb591733\",\"hash\":\"6cdf47e7ab9c06c38d5c281a8aef4cdf20345b75fac5b93d0813accf7c09b739\"},{\"seq\":6,\"at\":\"2026-10-13T07:45:01.000Z\",\"type\":\"photo-added\",\"data\":{\"bag\":\"bag-1\",\"kind\":\"scale\",\"sha256\":\"43bb00d0ce7790a53b91256b370c887b24791a5539a6fbfb70c5870e8c91ae5d\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:45:00.000Z\"},\"prev\":\"6cdf47e7ab9c06c38d5c281a8aef4cdf20345b75fac5b93d0813accf7c09b739\",\"hash\":\"dae8cdbd9be55d657c073364d675e0e590029fd003ead82c3d2dfeff6fa19599\"},{\"seq\":7,\"at\":\"2026-10-13T07:46:00.000Z\",\"type\":\"details\",\"data\":{\"bag\":\"bag-1\",\"weightKg\":23.4,\"weightFrom\":\"photo\"},\"prev\":\"dae8cdbd9be55d657c073364d675e0e590029fd003ead82c3d2dfeff6fa19599\",\"hash\":\"e01b8bd3a8d22efc831d099bfad128e34ed4006709cc577e8377ca2f83de4720\"},{\"seq\":8,\"at\":\"2026-10-13T07:47:00.000Z\",\"type\":\"details\",\"data\":{\"bag\":\"bag-1\",\"marks\":\"  Yellow ribbon \\\"Zürich\\\" \\\\ tag\\n \",\"closure\":{\"kind\":\"zip-tie\",\"number\":\"A123\"}},\"prev\":\"e01b8bd3a8d22efc831d099bfad128e34ed4006709cc577e8377ca2f83de4720\",\"hash\":\"20afd4127dec4ee409ef6bdd6710dfd7edeb01c7668775672c3251164c1d7970\"},{\"seq\":9,\"at\":\"2026-10-13T07:48:01.000Z\",\"type\":\"photo-added\",\"data\":{\"bag\":\"bag-2\",\"kind\":\"bag\",\"sha256\":\"ab71fc4c8a1c4d62b9202b36ee7c07dd398a0907a37037bd8c3959d6af573608\",\"source\":\"file\",\"takenAt\":\"2026-10-13T07:48:00.000Z\"},\"prev\":\"20afd4127dec4ee409ef6bdd6710dfd7edeb01c7668775672c3251164c1d7970\",\"hash\":\"2340086e046fef1e814cf0865b4c02ce0b79243c59d635e4b8364a01d4b7b2eb\"},{\"seq\":10,\"at\":\"2026-10-13T07:49:01.000Z\",\"type\":\"photo-added\",\"data\":{\"bag\":\"bag-2\",\"kind\":\"packed\",\"sha256\":\"536c351ae15e5f5e3dc37bcc5dea8ab641e70fc0431a088a1d684aef2ebf3e5b\",\"takenAt\":\"2026-10-13T07:49:00.000Z\"},\"prev\":\"2340086e046fef1e814cf0865b4c02ce0b79243c59d635e4b8364a01d4b7b2eb\",\"hash\":\"82ef01f2379d1f67a6214b8075d3ec94b72754d808a1789b0d9beb04760b57cd\"},{\"seq\":11,\"at\":\"2026-10-13T07:50:00.000Z\",\"type\":\"photo-removed\",\"data\":{\"bag\":\"bag-2\",\"kind\":\"packed\",\"sha256\":\"536c351ae15e5f5e3dc37bcc5dea8ab641e70fc0431a088a1d684aef2ebf3e5b\"},\"prev\":\"82ef01f2379d1f67a6214b8075d3ec94b72754d808a1789b0d9beb04760b57cd\",\"hash\":\"df1ea9719ea0e81d5528fe27acf74adc79e34b83777423c47430bde39618db50\"},{\"seq\":12,\"at\":\"2026-10-13T07:51:01.000Z\",\"type\":\"video-added\",\"data\":{\"bag\":\"bag-2\",\"sha256\":\"3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:51:00.000Z\",\"durationS\":12.3},\"prev\":\"df1ea9719ea0e81d5528fe27acf74adc79e34b83777423c47430bde39618db50\",\"hash\":\"7549728cd0fa8b4873171dcb36d0189b4db847b86a679c27ff0ecce92cfae8d6\"},{\"seq\":13,\"at\":\"2026-10-13T07:52:01.000Z\",\"type\":\"video-added\",\"data\":{\"bag\":\"bag-2\",\"sha256\":\"fb04dcb6970e4c3d1873de51fd5a50d7bb46b3383113602665c350ec40b5f990\",\"source\":\"file\",\"takenAt\":\"2026-10-13T07:52:00.000Z\",\"durationS\":10},\"prev\":\"7549728cd0fa8b4873171dcb36d0189b4db847b86a679c27ff0ecce92cfae8d6\",\"hash\":\"9c58310a1801ee7e277ea3202b576de8eeca8f44ffc5b9fd3d435424a5e6282d\"},{\"seq\":14,\"at\":\"2026-10-13T07:53:00.000Z\",\"type\":\"video-removed\",\"data\":{\"bag\":\"bag-2\",\"sha256\":\"fb04dcb6970e4c3d1873de51fd5a50d7bb46b3383113602665c350ec40b5f990\"},\"prev\":\"9c58310a1801ee7e277ea3202b576de8eeca8f44ffc5b9fd3d435424a5e6282d\",\"hash\":\"069892bb7940a0fe0dd606a185b4024708770f4fa05d3867587a4afa51a23297\"},{\"seq\":15,\"at\":\"2026-10-13T07:54:00.000Z\",\"type\":\"details\",\"data\":{\"bag\":\"bag-2\",\"weightKg\":20,\"weightFrom\":\"typed\",\"closure\":{\"kind\":\"tape\"}},\"prev\":\"069892bb7940a0fe0dd606a185b4024708770f4fa05d3867587a4afa51a23297\",\"hash\":\"56d15cafd2cbf2a867edbdd4fb65971b8c703cab368725d48e63d8f562496c49\"},{\"seq\":16,\"at\":\"2026-10-13T07:55:00.000Z\",\"type\":\"details\",\"data\":{\"bag\":\"bag-1\",\"tagNumber\":\"0220123456\",\"tagFrom\":\"scan\"},\"prev\":\"56d15cafd2cbf2a867edbdd4fb65971b8c703cab368725d48e63d8f562496c49\",\"hash\":\"37c220bc733725d45521f0e0ed5d5db3de4566b49d890931b776537804bfeb00\"},{\"seq\":17,\"at\":\"2026-10-13T07:56:00.000Z\",\"type\":\"sealed\",\"data\":{\"version\":1,\"sha256\":\"c800ba72a98acfb20c16746757522150f3d21769c8aaa2bcc6bf5cfbe1bc7e6a\"},\"prev\":\"37c220bc733725d45521f0e0ed5d5db3de4566b49d890931b776537804bfeb00\",\"hash\":\"338c60800d78182e64ba0e3ea90ca3a2a9e84c26b82875a9ecaa21ec680942b9\"},{\"seq\":18,\"at\":\"2026-10-13T07:59:00.000Z\",\"type\":\"shared\",\"data\":{\"version\":1,\"via\":\"whatsapp\"},\"prev\":\"338c60800d78182e64ba0e3ea90ca3a2a9e84c26b82875a9ecaa21ec680942b9\",\"hash\":\"6be6598a614a23c5405cf81d06a7591a02974c9c15ef6b1d5fda3d558f94972e\"},{\"seq\":19,\"at\":\"2026-10-13T08:05:00.000Z\",\"type\":\"unsealed\",\"data\":{\"version\":1},\"prev\":\"6be6598a614a23c5405cf81d06a7591a02974c9c15ef6b1d5fda3d558f94972e\",\"hash\":\"99010a706421cf8c6108201a0e57402c59731d94571f47cca3320f3e15514c84\"},{\"seq\":20,\"at\":\"2026-10-13T08:06:00.000Z\",\"type\":\"details\",\"data\":{\"bag\":\"bag-2\",\"tagNumber\":\"0220654321\",\"tagFrom\":\"typed\"},\"prev\":\"99010a706421cf8c6108201a0e57402c59731d94571f47cca3320f3e15514c84\",\"hash\":\"00a508e9bf9c2cb1e448b63879470249a0dc70385346e7a30726a6f550298c5a\"},{\"seq\":21,\"at\":\"2026-10-13T08:07:00.000Z\",\"type\":\"details\",\"data\":{\"bag\":\"bag-2\",\"weightKg\":null,\"weightFrom\":null},\"prev\":\"00a508e9bf9c2cb1e448b63879470249a0dc70385346e7a30726a6f550298c5a\",\"hash\":\"300227f8f1adf9e8e5cedaa536d6098ca64dfa62f59fd20c336a847fd3ce9b1c\"},{\"seq\":22,\"at\":\"2026-10-13T08:08:00.000Z\",\"type\":\"details\",\"data\":{\"bag\":\"bag-2\",\"weightKg\":19.75,\"weightFrom\":\"typed\"},\"prev\":\"300227f8f1adf9e8e5cedaa536d6098ca64dfa62f59fd20c336a847fd3ce9b1c\",\"hash\":\"11d241ad9f539d5a64e607d4772423ef1b563cfe6ab8776a82baac3317aa9ef4\"},{\"seq\":23,\"at\":\"2026-10-13T08:09:00.000Z\",\"type\":\"sealed\",\"data\":{\"version\":2,\"sha256\":\"b2991693492562011311ba2ce1b19016864fa25fcb747ee47c391e25bd1bfd7a\"},\"prev\":\"11d241ad9f539d5a64e607d4772423ef1b563cfe6ab8776a82baac3317aa9ef4\",\"hash\":\"baa5ef6f182aca5412033eabafd6a565d098672aaf466efc475c3da5b6949c87\"},{\"seq\":24,\"at\":\"2026-10-13T08:12:00.000Z\",\"type\":\"shared\",\"data\":{\"version\":2,\"via\":\"email\"},\"prev\":\"baa5ef6f182aca5412033eabafd6a565d098672aaf466efc475c3da5b6949c87\",\"hash\":\"b233f9dbe0f63a9640000a57bf3db878ac3baaead9ff1412583086193dfff778\"},{\"seq\":25,\"at\":\"2026-10-13T22:10:01.000Z\",\"type\":\"arrival\",\"data\":{\"outcome\":\"match\",\"bag\":\"bag-1\",\"scannedTag\":\"0220123456\",\"weightKg\":23.1,\"closureIntact\":true,\"photos\":[{\"kind\":\"closure\",\"sha256\":\"f55ff16f66f43360266b95db6f8fec01d76031054306ae4a4b380598f6cfd114\"}]},\"prev\":\"b233f9dbe0f63a9640000a57bf3db878ac3baaead9ff1412583086193dfff778\",\"hash\":\"c8bfa9b402ebbb9d75839da7120edf4d16010cd8a213cc6a831e2aa5dafe969e\"},{\"seq\":26,\"at\":\"2026-10-13T22:12:01.000Z\",\"type\":\"arrival\",\"data\":{\"outcome\":\"tampered\",\"bag\":\"bag-2\",\"weightKg\":21,\"closureIntact\":false},\"prev\":\"c8bfa9b402ebbb9d75839da7120edf4d16010cd8a213cc6a831e2aa5dafe969e\",\"hash\":\"2227911a8d6e23bceae0f962db00be5637e9a832f705ac3f85ff9965bd10beba\"},{\"seq\":27,\"at\":\"2026-10-13T22:13:01.000Z\",\"type\":\"arrival\",\"data\":{\"outcome\":\"not-yours\",\"scannedTag\":\"0220999999\"},\"prev\":\"2227911a8d6e23bceae0f962db00be5637e9a832f705ac3f85ff9965bd10beba\",\"hash\":\"cfcdf2198b5970a9259e2d5c466c8464043a19da7e4f73a6d953ccbcee79ae9f\"},{\"seq\":28,\"at\":\"2026-10-13T22:16:00.000Z\",\"type\":\"cctv-requested\",\"data\":{\"via\":\"email\"},\"prev\":\"cfcdf2198b5970a9259e2d5c466c8464043a19da7e4f73a6d953ccbcee79ae9f\",\"hash\":\"26c3fff1d0acf2dda963f68b6f88dfc0f8bd0a5864aa1dbcd613333ef23e453c\"}],\"updatedAt\":\"2026-10-13T22:16:00.000Z\",\"selected\":[\"bag-1\",\"bag-2\"],\"desk\":{\"desk\":\"42\",\"location\":{\"lat\":-26.1392,\"lon\":28.246,\"accuracyM\":25,\"at\":\"2026-10-13T07:41:30.000Z\"}},\"arrivalSeal\":{\"sealedAt\":\"2026-10-13T22:14:00.000Z\",\"manifest\":\"{\\\"app\\\":\\\"lo-tag-guard\\\",\\\"arrivals\\\":[{\\\"at\\\":\\\"2026-10-13T22:10:00.000Z\\\",\\\"closureIntact\\\":true,\\\"luggageId\\\":\\\"bag-1\\\",\\\"outcome\\\":\\\"match\\\",\\\"photos\\\":[{\\\"kind\\\":\\\"closure\\\",\\\"sha256\\\":\\\"f55ff16f66f43360266b95db6f8fec01d76031054306ae4a4b380598f6cfd114\\\",\\\"takenAt\\\":\\\"2026-10-13T22:09:00.000Z\\\"}],\\\"scannedTag\\\":\\\"0220123456\\\",\\\"weightFrom\\\":\\\"typed\\\",\\\"weightKg\\\":23.1},{\\\"at\\\":\\\"2026-10-13T22:12:00.000Z\\\",\\\"closureIntact\\\":false,\\\"luggageId\\\":\\\"bag-2\\\",\\\"outcome\\\":\\\"tampered\\\",\\\"weightKg\\\":21},{\\\"at\\\":\\\"2026-10-13T22:13:00.000Z\\\",\\\"outcome\\\":\\\"not-yours\\\",\\\"scannedTag\\\":\\\"0220999999\\\"}],\\\"log\\\":{\\\"count\\\":27,\\\"head\\\":\\\"cfcdf2198b5970a9259e2d5c466c8464043a19da7e4f73a6d953ccbcee79ae9f\\\"},\\\"seal\\\":{\\\"sha256\\\":\\\"b2991693492562011311ba2ce1b19016864fa25fcb747ee47c391e25bd1bfd7a\\\",\\\"version\\\":2},\\\"sealedAt\\\":\\\"2026-10-13T22:14:00.000Z\\\",\\\"type\\\":\\\"arrival\\\",\\\"v\\\":2}\",\"sha256\":\"cf689f1b8eed3e7f9ccb5cb95329ccae074ef41d8b12e0d7e4cc934a93b8411c\"}}}",
+  "record": {
+    "tripId": "trip-1",
+    "bags": [
+      {
+        "luggageId": "bag-3",
+        "photos": [],
+        "marks": "Blue strap",
+        "checked": false
+      },
+      {
+        "luggageId": "bag-1",
+        "photos": [
+          {
+            "id": "p1",
+            "kind": "bag",
+            "takenAt": "2026-10-13T07:43:00.000Z",
+            "sha256": "f64551fcd6f07823cb87971cfb91446425da18286b3ab1ef935e0cbd7a69f68a",
+            "source": "camera",
+            "location": {
+              "lat": -26.13925,
+              "lon": 28.24611,
+              "accuracyM": 12.5,
+              "at": "2026-10-13T07:42:50.000Z"
+            }
+          },
+          {
+            "id": "p2",
+            "kind": "tag",
+            "takenAt": "2026-10-13T07:44:00.000Z",
+            "sha256": "3946ca64ff78d93ca61090a437cbb6b3d2ca0d488f5f9ccf3059608368b27693",
+            "source": "camera"
+          },
+          {
+            "id": "p3",
+            "kind": "scale",
+            "takenAt": "2026-10-13T07:45:00.000Z",
+            "sha256": "43bb00d0ce7790a53b91256b370c887b24791a5539a6fbfb70c5870e8c91ae5d",
+            "source": "camera"
+          }
+        ],
+        "checked": true,
+        "weightKg": 23.4,
+        "weightFrom": "photo",
+        "marks": "  Yellow ribbon \"Zürich\" \\ tag\n ",
+        "closure": {
+          "kind": "zip-tie",
+          "number": "A123"
+        },
+        "tagNumber": "0220123456",
+        "tagFrom": "scan"
+      },
+      {
+        "luggageId": "bag-2",
+        "photos": [
+          {
+            "id": "p4",
+            "kind": "bag",
+            "takenAt": "2026-10-13T07:48:00.000Z",
+            "sha256": "ab71fc4c8a1c4d62b9202b36ee7c07dd398a0907a37037bd8c3959d6af573608",
+            "source": "file",
+            "originalSha256": "91203466ddbcfa22481375c13dcbc219afeeb47cfe53c7ee770eb701a0a30798",
+            "exifTakenAt": "2026-10-13T09:47:12+02:00",
+            "location": {
+              "lat": 51,
+              "lon": 0,
+              "accuracyM": 100,
+              "at": "2026-10-13T07:47:59.000Z"
+            }
+          }
+        ],
+        "checked": true,
+        "videos": [
+          {
+            "id": "v1",
+            "takenAt": "2026-10-13T07:51:00.000Z",
+            "sha256": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe",
+            "mimeType": "video/mp4",
+            "bytes": 4718592,
+            "durationS": 12.3,
+            "source": "camera",
+            "location": {
+              "lat": -26.13925,
+              "lon": 28.24611,
+              "accuracyM": 12.5,
+              "at": "2026-10-13T07:42:50.000Z"
+            }
+          }
+        ],
+        "closure": {
+          "kind": "tape"
+        },
+        "tagNumber": "0220654321",
+        "tagFrom": "typed",
+        "weightKg": 19.75,
+        "weightFrom": "typed"
+      }
+    ],
+    "seals": [
+      {
+        "sealedAt": "2026-10-13T07:56:00.000Z",
+        "manifest": "{\"app\":\"lo-tag-guard\",\"bags\":[{\"closure\":{\"kind\":\"zip-tie\",\"number\":\"A123\"},\"contents\":[{\"barcode\":\"3017620422003\",\"brand\":\"Ferrero\",\"name\":\"Nutella\",\"quantity\":2},{\"barcode\":\"0000000000017\",\"name\":\"Café \\\"Spécial\\\" 東京\",\"quantity\":1}],\"id\":\"bag-1\",\"marks\":\"Yellow ribbon \\\"Zürich\\\" \\\\ tag\",\"name\":\"Big suitcase\",\"packedPhotos\":[{\"sha256\":\"6ef0b3abd31c74eced6ac460b986dc26ec4b2b12c563423a4bf6555d5376b9f1\"},{\"sha256\":\"08980ad5fd762b2ac7d61d992546d177c4d7ea0d407957a690e68ecde92a7407\"}],\"photos\":[{\"kind\":\"bag\",\"location\":{\"accuracyM\":12.5,\"at\":\"2026-10-13T07:42:50.000Z\",\"lat\":-26.13925,\"lon\":28.24611},\"sha256\":\"f64551fcd6f07823cb87971cfb91446425da18286b3ab1ef935e0cbd7a69f68a\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:43:00.000Z\"},{\"kind\":\"tag\",\"sha256\":\"3946ca64ff78d93ca61090a437cbb6b3d2ca0d488f5f9ccf3059608368b27693\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:44:00.000Z\"},{\"kind\":\"scale\",\"sha256\":\"43bb00d0ce7790a53b91256b370c887b24791a5539a6fbfb70c5870e8c91ae5d\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:45:00.000Z\"}],\"tagFrom\":\"scan\",\"tagNumber\":\"0220123456\",\"weightFrom\":\"photo\",\"weightKg\":23.4},{\"closure\":{\"kind\":\"tape\"},\"contents\":[],\"id\":\"bag-2\",\"name\":\"Duffel\",\"photos\":[{\"exifTakenAt\":\"2026-10-13T09:47:12+02:00\",\"kind\":\"bag\",\"location\":{\"accuracyM\":100,\"at\":\"2026-10-13T07:47:59.000Z\",\"lat\":51,\"lon\":0},\"originalSha256\":\"91203466ddbcfa22481375c13dcbc219afeeb47cfe53c7ee770eb701a0a30798\",\"sha256\":\"ab71fc4c8a1c4d62b9202b36ee7c07dd398a0907a37037bd8c3959d6af573608\",\"source\":\"file\",\"takenAt\":\"2026-10-13T07:48:00.000Z\"}],\"tagNumber\":\"\",\"videos\":[{\"bytes\":4718592,\"durationS\":12.3,\"mimeType\":\"video/mp4\",\"sha256\":\"3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:51:00.000Z\"}],\"weightFrom\":\"typed\",\"weightKg\":20}],\"desk\":{\"desk\":\"42\",\"location\":{\"accuracyM\":25,\"at\":\"2026-10-13T07:41:30.000Z\",\"lat\":-26.1392,\"lon\":28.246}},\"device\":{\"platform\":\"web\"},\"log\":{\"count\":16,\"head\":\"37c220bc733725d45521f0e0ed5d5db3de4566b49d890931b776537804bfeb00\"},\"passenger\":{\"date\":\"Aug 13\",\"flight\":\"TK1883\",\"from\":\"JNB\",\"name\":\"DOE/JANE\",\"pnr\":\"XYZ789\",\"to\":\"FRA\"},\"sealedAt\":\"2026-10-13T07:56:00.000Z\",\"trip\":{\"departureAt\":\"2026-10-13T10:00:00.000Z\",\"flightNumber\":\"TK1883\",\"from\":\"JNB\",\"name\":\"Summer in Lisbon\",\"to\":\"FRA\"},\"v\":2,\"version\":1}",
+        "sha256": "c800ba72a98acfb20c16746757522150f3d21769c8aaa2bcc6bf5cfbe1bc7e6a",
+        "version": 1,
+        "sharedAt": "2026-10-13T07:59:00.000Z",
+        "supersededAt": "2026-10-13T08:05:00.000Z"
+      },
+      {
+        "sealedAt": "2026-10-13T08:09:00.000Z",
+        "manifest": "{\"app\":\"lo-tag-guard\",\"bags\":[{\"closure\":{\"kind\":\"zip-tie\",\"number\":\"A123\"},\"contents\":[{\"barcode\":\"3017620422003\",\"brand\":\"Ferrero\",\"name\":\"Nutella\",\"quantity\":2},{\"barcode\":\"0000000000017\",\"name\":\"Café \\\"Spécial\\\" 東京\",\"quantity\":1}],\"id\":\"bag-1\",\"marks\":\"Yellow ribbon \\\"Zürich\\\" \\\\ tag\",\"name\":\"Big suitcase\",\"photos\":[{\"kind\":\"bag\",\"location\":{\"accuracyM\":12.5,\"at\":\"2026-10-13T07:42:50.000Z\",\"lat\":-26.13925,\"lon\":28.24611},\"sha256\":\"f64551fcd6f07823cb87971cfb91446425da18286b3ab1ef935e0cbd7a69f68a\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:43:00.000Z\"},{\"kind\":\"tag\",\"sha256\":\"3946ca64ff78d93ca61090a437cbb6b3d2ca0d488f5f9ccf3059608368b27693\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:44:00.000Z\"},{\"kind\":\"scale\",\"sha256\":\"43bb00d0ce7790a53b91256b370c887b24791a5539a6fbfb70c5870e8c91ae5d\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:45:00.000Z\"}],\"tagFrom\":\"scan\",\"tagNumber\":\"0220123456\",\"weightFrom\":\"photo\",\"weightKg\":23.4},{\"closure\":{\"kind\":\"tape\"},\"contents\":[],\"id\":\"bag-2\",\"name\":\"Duffel\",\"photos\":[{\"exifTakenAt\":\"2026-10-13T09:47:12+02:00\",\"kind\":\"bag\",\"location\":{\"accuracyM\":100,\"at\":\"2026-10-13T07:47:59.000Z\",\"lat\":51,\"lon\":0},\"originalSha256\":\"91203466ddbcfa22481375c13dcbc219afeeb47cfe53c7ee770eb701a0a30798\",\"sha256\":\"ab71fc4c8a1c4d62b9202b36ee7c07dd398a0907a37037bd8c3959d6af573608\",\"source\":\"file\",\"takenAt\":\"2026-10-13T07:48:00.000Z\"}],\"tagFrom\":\"typed\",\"tagNumber\":\"0220654321\",\"videos\":[{\"bytes\":4718592,\"durationS\":12.3,\"mimeType\":\"video/mp4\",\"sha256\":\"3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:51:00.000Z\"}],\"weightFrom\":\"typed\",\"weightKg\":19.75}],\"desk\":{\"desk\":\"42\",\"location\":{\"accuracyM\":25,\"at\":\"2026-10-13T07:41:30.000Z\",\"lat\":-26.1392,\"lon\":28.246}},\"device\":{\"platform\":\"web\"},\"log\":{\"count\":22,\"head\":\"11d241ad9f539d5a64e607d4772423ef1b563cfe6ab8776a82baac3317aa9ef4\"},\"passenger\":{\"date\":\"Aug 13\",\"flight\":\"TK1883\",\"from\":\"JNB\",\"name\":\"DOE/JANE\",\"pnr\":\"XYZ789\",\"to\":\"FRA\"},\"previous\":{\"sha256\":\"c800ba72a98acfb20c16746757522150f3d21769c8aaa2bcc6bf5cfbe1bc7e6a\",\"version\":1},\"sealedAt\":\"2026-10-13T08:09:00.000Z\",\"trip\":{\"departureAt\":\"2026-10-13T10:00:00.000Z\",\"flightNumber\":\"TK1883\",\"from\":\"JNB\",\"name\":\"Summer in Lisbon\",\"to\":\"FRA\"},\"v\":2,\"version\":2}",
+        "sha256": "b2991693492562011311ba2ce1b19016864fa25fcb747ee47c391e25bd1bfd7a",
+        "version": 2,
+        "sharedAt": "2026-10-13T08:12:30.000Z"
+      }
+    ],
+    "arrivals": [
+      {
+        "at": "2026-10-13T22:10:00.000Z",
+        "outcome": "match",
+        "luggageId": "bag-1",
+        "scannedTag": "0220123456",
+        "weightKg": 23.1,
+        "weightFrom": "typed",
+        "closureIntact": true,
+        "photos": [
+          {
+            "id": "a1",
+            "kind": "closure",
+            "takenAt": "2026-10-13T22:09:00.000Z",
+            "sha256": "f55ff16f66f43360266b95db6f8fec01d76031054306ae4a4b380598f6cfd114",
+            "source": "camera"
+          }
+        ]
+      },
+      {
+        "at": "2026-10-13T22:12:00.000Z",
+        "outcome": "tampered",
+        "luggageId": "bag-2",
+        "weightKg": 21,
+        "closureIntact": false
+      },
+      {
+        "at": "2026-10-13T22:13:00.000Z",
+        "outcome": "not-yours",
+        "scannedTag": "0220999999"
+      }
+    ],
+    "events": [
+      {
+        "seq": 1,
+        "at": "2026-10-13T07:40:00.000Z",
+        "type": "details",
+        "data": {
+          "bag": "bag-3",
+          "marks": "Blue strap"
+        },
+        "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "d982dd67ccdcf70d0398f24b90efdde3db2af09f59748bf6acd02b1d1a135718"
+      },
+      {
+        "seq": 2,
+        "at": "2026-10-13T07:41:00.000Z",
+        "type": "bags",
+        "data": {
+          "selected": [
+            "bag-1",
+            "bag-2"
+          ]
+        },
+        "prev": "d982dd67ccdcf70d0398f24b90efdde3db2af09f59748bf6acd02b1d1a135718",
+        "hash": "c72fdf3997b7332bead5479c2ff86942405b109bc15df786ecefe73269a47f3e"
+      },
+      {
+        "seq": 3,
+        "at": "2026-10-13T07:42:00.000Z",
+        "type": "desk",
+        "data": {
+          "desk": "42",
+          "location": {
+            "lat": -26.1392,
+            "lon": 28.246,
+            "accuracyM": 25,
+            "at": "2026-10-13T07:41:30.000Z"
+          }
+        },
+        "prev": "c72fdf3997b7332bead5479c2ff86942405b109bc15df786ecefe73269a47f3e",
+        "hash": "4e466f8bbfe6e9d5f519bd4ac26ab9f9b78b8bbecb3788b251021456a06a33ef"
+      },
+      {
+        "seq": 4,
+        "at": "2026-10-13T07:43:01.000Z",
+        "type": "photo-added",
+        "data": {
+          "bag": "bag-1",
+          "kind": "bag",
+          "sha256": "f64551fcd6f07823cb87971cfb91446425da18286b3ab1ef935e0cbd7a69f68a",
+          "source": "camera",
+          "takenAt": "2026-10-13T07:43:00.000Z"
+        },
+        "prev": "4e466f8bbfe6e9d5f519bd4ac26ab9f9b78b8bbecb3788b251021456a06a33ef",
+        "hash": "0fa9c148738e00b4ccb00505db8d086ddcad1da9699c941abd578d57eb591733"
+      },
+      {
+        "seq": 5,
+        "at": "2026-10-13T07:44:01.000Z",
+        "type": "photo-added",
+        "data": {
+          "bag": "bag-1",
+          "kind": "tag",
+          "sha256": "3946ca64ff78d93ca61090a437cbb6b3d2ca0d488f5f9ccf3059608368b27693",
+          "source": "camera",
+          "takenAt": "2026-10-13T07:44:00.000Z"
+        },
+        "prev": "0fa9c148738e00b4ccb00505db8d086ddcad1da9699c941abd578d57eb591733",
+        "hash": "6cdf47e7ab9c06c38d5c281a8aef4cdf20345b75fac5b93d0813accf7c09b739"
+      },
+      {
+        "seq": 6,
+        "at": "2026-10-13T07:45:01.000Z",
+        "type": "photo-added",
+        "data": {
+          "bag": "bag-1",
+          "kind": "scale",
+          "sha256": "43bb00d0ce7790a53b91256b370c887b24791a5539a6fbfb70c5870e8c91ae5d",
+          "source": "camera",
+          "takenAt": "2026-10-13T07:45:00.000Z"
+        },
+        "prev": "6cdf47e7ab9c06c38d5c281a8aef4cdf20345b75fac5b93d0813accf7c09b739",
+        "hash": "dae8cdbd9be55d657c073364d675e0e590029fd003ead82c3d2dfeff6fa19599"
+      },
+      {
+        "seq": 7,
+        "at": "2026-10-13T07:46:00.000Z",
+        "type": "details",
+        "data": {
+          "bag": "bag-1",
+          "weightKg": 23.4,
+          "weightFrom": "photo"
+        },
+        "prev": "dae8cdbd9be55d657c073364d675e0e590029fd003ead82c3d2dfeff6fa19599",
+        "hash": "e01b8bd3a8d22efc831d099bfad128e34ed4006709cc577e8377ca2f83de4720"
+      },
+      {
+        "seq": 8,
+        "at": "2026-10-13T07:47:00.000Z",
+        "type": "details",
+        "data": {
+          "bag": "bag-1",
+          "marks": "  Yellow ribbon \"Zürich\" \\ tag\n ",
+          "closure": {
+            "kind": "zip-tie",
+            "number": "A123"
+          }
+        },
+        "prev": "e01b8bd3a8d22efc831d099bfad128e34ed4006709cc577e8377ca2f83de4720",
+        "hash": "20afd4127dec4ee409ef6bdd6710dfd7edeb01c7668775672c3251164c1d7970"
+      },
+      {
+        "seq": 9,
+        "at": "2026-10-13T07:48:01.000Z",
+        "type": "photo-added",
+        "data": {
+          "bag": "bag-2",
+          "kind": "bag",
+          "sha256": "ab71fc4c8a1c4d62b9202b36ee7c07dd398a0907a37037bd8c3959d6af573608",
+          "source": "file",
+          "takenAt": "2026-10-13T07:48:00.000Z"
+        },
+        "prev": "20afd4127dec4ee409ef6bdd6710dfd7edeb01c7668775672c3251164c1d7970",
+        "hash": "2340086e046fef1e814cf0865b4c02ce0b79243c59d635e4b8364a01d4b7b2eb"
+      },
+      {
+        "seq": 10,
+        "at": "2026-10-13T07:49:01.000Z",
+        "type": "photo-added",
+        "data": {
+          "bag": "bag-2",
+          "kind": "packed",
+          "sha256": "536c351ae15e5f5e3dc37bcc5dea8ab641e70fc0431a088a1d684aef2ebf3e5b",
+          "takenAt": "2026-10-13T07:49:00.000Z"
+        },
+        "prev": "2340086e046fef1e814cf0865b4c02ce0b79243c59d635e4b8364a01d4b7b2eb",
+        "hash": "82ef01f2379d1f67a6214b8075d3ec94b72754d808a1789b0d9beb04760b57cd"
+      },
+      {
+        "seq": 11,
+        "at": "2026-10-13T07:50:00.000Z",
+        "type": "photo-removed",
+        "data": {
+          "bag": "bag-2",
+          "kind": "packed",
+          "sha256": "536c351ae15e5f5e3dc37bcc5dea8ab641e70fc0431a088a1d684aef2ebf3e5b"
+        },
+        "prev": "82ef01f2379d1f67a6214b8075d3ec94b72754d808a1789b0d9beb04760b57cd",
+        "hash": "df1ea9719ea0e81d5528fe27acf74adc79e34b83777423c47430bde39618db50"
+      },
+      {
+        "seq": 12,
+        "at": "2026-10-13T07:51:01.000Z",
+        "type": "video-added",
+        "data": {
+          "bag": "bag-2",
+          "sha256": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe",
+          "source": "camera",
+          "takenAt": "2026-10-13T07:51:00.000Z",
+          "durationS": 12.3
+        },
+        "prev": "df1ea9719ea0e81d5528fe27acf74adc79e34b83777423c47430bde39618db50",
+        "hash": "7549728cd0fa8b4873171dcb36d0189b4db847b86a679c27ff0ecce92cfae8d6"
+      },
+      {
+        "seq": 13,
+        "at": "2026-10-13T07:52:01.000Z",
+        "type": "video-added",
+        "data": {
+          "bag": "bag-2",
+          "sha256": "fb04dcb6970e4c3d1873de51fd5a50d7bb46b3383113602665c350ec40b5f990",
+          "source": "file",
+          "takenAt": "2026-10-13T07:52:00.000Z",
+          "durationS": 10
+        },
+        "prev": "7549728cd0fa8b4873171dcb36d0189b4db847b86a679c27ff0ecce92cfae8d6",
+        "hash": "9c58310a1801ee7e277ea3202b576de8eeca8f44ffc5b9fd3d435424a5e6282d"
+      },
+      {
+        "seq": 14,
+        "at": "2026-10-13T07:53:00.000Z",
+        "type": "video-removed",
+        "data": {
+          "bag": "bag-2",
+          "sha256": "fb04dcb6970e4c3d1873de51fd5a50d7bb46b3383113602665c350ec40b5f990"
+        },
+        "prev": "9c58310a1801ee7e277ea3202b576de8eeca8f44ffc5b9fd3d435424a5e6282d",
+        "hash": "069892bb7940a0fe0dd606a185b4024708770f4fa05d3867587a4afa51a23297"
+      },
+      {
+        "seq": 15,
+        "at": "2026-10-13T07:54:00.000Z",
+        "type": "details",
+        "data": {
+          "bag": "bag-2",
+          "weightKg": 20,
+          "weightFrom": "typed",
+          "closure": {
+            "kind": "tape"
+          }
+        },
+        "prev": "069892bb7940a0fe0dd606a185b4024708770f4fa05d3867587a4afa51a23297",
+        "hash": "56d15cafd2cbf2a867edbdd4fb65971b8c703cab368725d48e63d8f562496c49"
+      },
+      {
+        "seq": 16,
+        "at": "2026-10-13T07:55:00.000Z",
+        "type": "details",
+        "data": {
+          "bag": "bag-1",
+          "tagNumber": "0220123456",
+          "tagFrom": "scan"
+        },
+        "prev": "56d15cafd2cbf2a867edbdd4fb65971b8c703cab368725d48e63d8f562496c49",
+        "hash": "37c220bc733725d45521f0e0ed5d5db3de4566b49d890931b776537804bfeb00"
+      },
+      {
+        "seq": 17,
+        "at": "2026-10-13T07:56:00.000Z",
+        "type": "sealed",
+        "data": {
+          "version": 1,
+          "sha256": "c800ba72a98acfb20c16746757522150f3d21769c8aaa2bcc6bf5cfbe1bc7e6a"
+        },
+        "prev": "37c220bc733725d45521f0e0ed5d5db3de4566b49d890931b776537804bfeb00",
+        "hash": "338c60800d78182e64ba0e3ea90ca3a2a9e84c26b82875a9ecaa21ec680942b9"
+      },
+      {
+        "seq": 18,
+        "at": "2026-10-13T07:59:00.000Z",
+        "type": "shared",
+        "data": {
+          "version": 1,
+          "via": "whatsapp"
+        },
+        "prev": "338c60800d78182e64ba0e3ea90ca3a2a9e84c26b82875a9ecaa21ec680942b9",
+        "hash": "6be6598a614a23c5405cf81d06a7591a02974c9c15ef6b1d5fda3d558f94972e"
+      },
+      {
+        "seq": 19,
+        "at": "2026-10-13T08:05:00.000Z",
+        "type": "unsealed",
+        "data": {
+          "version": 1
+        },
+        "prev": "6be6598a614a23c5405cf81d06a7591a02974c9c15ef6b1d5fda3d558f94972e",
+        "hash": "99010a706421cf8c6108201a0e57402c59731d94571f47cca3320f3e15514c84"
+      },
+      {
+        "seq": 20,
+        "at": "2026-10-13T08:06:00.000Z",
+        "type": "details",
+        "data": {
+          "bag": "bag-2",
+          "tagNumber": "0220654321",
+          "tagFrom": "typed"
+        },
+        "prev": "99010a706421cf8c6108201a0e57402c59731d94571f47cca3320f3e15514c84",
+        "hash": "00a508e9bf9c2cb1e448b63879470249a0dc70385346e7a30726a6f550298c5a"
+      },
+      {
+        "seq": 21,
+        "at": "2026-10-13T08:07:00.000Z",
+        "type": "details",
+        "data": {
+          "bag": "bag-2",
+          "weightKg": null,
+          "weightFrom": null
+        },
+        "prev": "00a508e9bf9c2cb1e448b63879470249a0dc70385346e7a30726a6f550298c5a",
+        "hash": "300227f8f1adf9e8e5cedaa536d6098ca64dfa62f59fd20c336a847fd3ce9b1c"
+      },
+      {
+        "seq": 22,
+        "at": "2026-10-13T08:08:00.000Z",
+        "type": "details",
+        "data": {
+          "bag": "bag-2",
+          "weightKg": 19.75,
+          "weightFrom": "typed"
+        },
+        "prev": "300227f8f1adf9e8e5cedaa536d6098ca64dfa62f59fd20c336a847fd3ce9b1c",
+        "hash": "11d241ad9f539d5a64e607d4772423ef1b563cfe6ab8776a82baac3317aa9ef4"
+      },
+      {
+        "seq": 23,
+        "at": "2026-10-13T08:09:00.000Z",
+        "type": "sealed",
+        "data": {
+          "version": 2,
+          "sha256": "b2991693492562011311ba2ce1b19016864fa25fcb747ee47c391e25bd1bfd7a"
+        },
+        "prev": "11d241ad9f539d5a64e607d4772423ef1b563cfe6ab8776a82baac3317aa9ef4",
+        "hash": "baa5ef6f182aca5412033eabafd6a565d098672aaf466efc475c3da5b6949c87"
+      },
+      {
+        "seq": 24,
+        "at": "2026-10-13T08:12:00.000Z",
+        "type": "shared",
+        "data": {
+          "version": 2,
+          "via": "email"
+        },
+        "prev": "baa5ef6f182aca5412033eabafd6a565d098672aaf466efc475c3da5b6949c87",
+        "hash": "b233f9dbe0f63a9640000a57bf3db878ac3baaead9ff1412583086193dfff778"
+      },
+      {
+        "seq": 25,
+        "at": "2026-10-13T22:10:01.000Z",
+        "type": "arrival",
+        "data": {
+          "outcome": "match",
+          "bag": "bag-1",
+          "scannedTag": "0220123456",
+          "weightKg": 23.1,
+          "closureIntact": true,
+          "photos": [
+            {
+              "kind": "closure",
+              "sha256": "f55ff16f66f43360266b95db6f8fec01d76031054306ae4a4b380598f6cfd114"
+            }
+          ]
+        },
+        "prev": "b233f9dbe0f63a9640000a57bf3db878ac3baaead9ff1412583086193dfff778",
+        "hash": "c8bfa9b402ebbb9d75839da7120edf4d16010cd8a213cc6a831e2aa5dafe969e"
+      },
+      {
+        "seq": 26,
+        "at": "2026-10-13T22:12:01.000Z",
+        "type": "arrival",
+        "data": {
+          "outcome": "tampered",
+          "bag": "bag-2",
+          "weightKg": 21,
+          "closureIntact": false
+        },
+        "prev": "c8bfa9b402ebbb9d75839da7120edf4d16010cd8a213cc6a831e2aa5dafe969e",
+        "hash": "2227911a8d6e23bceae0f962db00be5637e9a832f705ac3f85ff9965bd10beba"
+      },
+      {
+        "seq": 27,
+        "at": "2026-10-13T22:13:01.000Z",
+        "type": "arrival",
+        "data": {
+          "outcome": "not-yours",
+          "scannedTag": "0220999999"
+        },
+        "prev": "2227911a8d6e23bceae0f962db00be5637e9a832f705ac3f85ff9965bd10beba",
+        "hash": "cfcdf2198b5970a9259e2d5c466c8464043a19da7e4f73a6d953ccbcee79ae9f"
+      },
+      {
+        "seq": 28,
+        "at": "2026-10-13T22:16:00.000Z",
+        "type": "cctv-requested",
+        "data": {
+          "via": "email"
+        },
+        "prev": "cfcdf2198b5970a9259e2d5c466c8464043a19da7e4f73a6d953ccbcee79ae9f",
+        "hash": "26c3fff1d0acf2dda963f68b6f88dfc0f8bd0a5864aa1dbcd613333ef23e453c"
+      }
+    ],
+    "updatedAt": "2026-10-13T22:16:00.000Z",
+    "selected": [
+      "bag-1",
+      "bag-2"
+    ],
+    "desk": {
+      "desk": "42",
+      "location": {
+        "lat": -26.1392,
+        "lon": 28.246,
+        "accuracyM": 25,
+        "at": "2026-10-13T07:41:30.000Z"
+      }
+    },
+    "arrivalSeal": {
+      "sealedAt": "2026-10-13T22:14:00.000Z",
+      "manifest": "{\"app\":\"lo-tag-guard\",\"arrivals\":[{\"at\":\"2026-10-13T22:10:00.000Z\",\"closureIntact\":true,\"luggageId\":\"bag-1\",\"outcome\":\"match\",\"photos\":[{\"kind\":\"closure\",\"sha256\":\"f55ff16f66f43360266b95db6f8fec01d76031054306ae4a4b380598f6cfd114\",\"takenAt\":\"2026-10-13T22:09:00.000Z\"}],\"scannedTag\":\"0220123456\",\"weightFrom\":\"typed\",\"weightKg\":23.1},{\"at\":\"2026-10-13T22:12:00.000Z\",\"closureIntact\":false,\"luggageId\":\"bag-2\",\"outcome\":\"tampered\",\"weightKg\":21},{\"at\":\"2026-10-13T22:13:00.000Z\",\"outcome\":\"not-yours\",\"scannedTag\":\"0220999999\"}],\"log\":{\"count\":27,\"head\":\"cfcdf2198b5970a9259e2d5c466c8464043a19da7e4f73a6d953ccbcee79ae9f\"},\"seal\":{\"sha256\":\"b2991693492562011311ba2ce1b19016864fa25fcb747ee47c391e25bd1bfd7a\",\"version\":2},\"sealedAt\":\"2026-10-13T22:14:00.000Z\",\"type\":\"arrival\",\"v\":2}",
+      "sha256": "cf689f1b8eed3e7f9ccb5cb95329ccae074ef41d8b12e0d7e4cc934a93b8411c"
+    }
+  },
+  "seals": [
+    {
+      "record": {
+        "tripId": "trip-1",
+        "bags": [
+          {
+            "luggageId": "bag-3",
+            "photos": [],
+            "marks": "Blue strap",
+            "checked": false
+          },
+          {
+            "luggageId": "bag-2",
+            "photos": [
+              {
+                "id": "p4",
+                "kind": "bag",
+                "takenAt": "2026-10-13T07:48:00.000Z",
+                "sha256": "ab71fc4c8a1c4d62b9202b36ee7c07dd398a0907a37037bd8c3959d6af573608",
+                "source": "file",
+                "originalSha256": "91203466ddbcfa22481375c13dcbc219afeeb47cfe53c7ee770eb701a0a30798",
+                "exifTakenAt": "2026-10-13T09:47:12+02:00",
+                "location": {
+                  "lat": 51,
+                  "lon": 0,
+                  "accuracyM": 100,
+                  "at": "2026-10-13T07:47:59.000Z"
+                }
+              }
+            ],
+            "checked": true,
+            "videos": [
+              {
+                "id": "v1",
+                "takenAt": "2026-10-13T07:51:00.000Z",
+                "sha256": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe",
+                "mimeType": "video/mp4",
+                "bytes": 4718592,
+                "durationS": 12.3,
+                "source": "camera",
+                "location": {
+                  "lat": -26.13925,
+                  "lon": 28.24611,
+                  "accuracyM": 12.5,
+                  "at": "2026-10-13T07:42:50.000Z"
+                }
+              }
+            ],
+            "weightKg": 20,
+            "weightFrom": "typed",
+            "closure": {
+              "kind": "tape"
+            }
+          },
+          {
+            "luggageId": "bag-1",
+            "photos": [
+              {
+                "id": "p1",
+                "kind": "bag",
+                "takenAt": "2026-10-13T07:43:00.000Z",
+                "sha256": "f64551fcd6f07823cb87971cfb91446425da18286b3ab1ef935e0cbd7a69f68a",
+                "source": "camera",
+                "location": {
+                  "lat": -26.13925,
+                  "lon": 28.24611,
+                  "accuracyM": 12.5,
+                  "at": "2026-10-13T07:42:50.000Z"
+                }
+              },
+              {
+                "id": "p2",
+                "kind": "tag",
+                "takenAt": "2026-10-13T07:44:00.000Z",
+                "sha256": "3946ca64ff78d93ca61090a437cbb6b3d2ca0d488f5f9ccf3059608368b27693",
+                "source": "camera"
+              },
+              {
+                "id": "p3",
+                "kind": "scale",
+                "takenAt": "2026-10-13T07:45:00.000Z",
+                "sha256": "43bb00d0ce7790a53b91256b370c887b24791a5539a6fbfb70c5870e8c91ae5d",
+                "source": "camera"
+              }
+            ],
+            "checked": true,
+            "weightKg": 23.4,
+            "weightFrom": "photo",
+            "marks": "  Yellow ribbon \"Zürich\" \\ tag\n ",
+            "closure": {
+              "kind": "zip-tie",
+              "number": "A123"
+            },
+            "tagNumber": "0220123456",
+            "tagFrom": "scan"
+          }
+        ],
+        "seals": [],
+        "arrivals": [],
+        "events": [
+          {
+            "seq": 1,
+            "at": "2026-10-13T07:40:00.000Z",
+            "type": "details",
+            "data": {
+              "bag": "bag-3",
+              "marks": "Blue strap"
+            },
+            "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+            "hash": "d982dd67ccdcf70d0398f24b90efdde3db2af09f59748bf6acd02b1d1a135718"
+          },
+          {
+            "seq": 2,
+            "at": "2026-10-13T07:41:00.000Z",
+            "type": "bags",
+            "data": {
+              "selected": [
+                "bag-1",
+                "bag-2"
+              ]
+            },
+            "prev": "d982dd67ccdcf70d0398f24b90efdde3db2af09f59748bf6acd02b1d1a135718",
+            "hash": "c72fdf3997b7332bead5479c2ff86942405b109bc15df786ecefe73269a47f3e"
+          },
+          {
+            "seq": 3,
+            "at": "2026-10-13T07:42:00.000Z",
+            "type": "desk",
+            "data": {
+              "desk": "42",
+              "location": {
+                "lat": -26.1392,
+                "lon": 28.246,
+                "accuracyM": 25,
+                "at": "2026-10-13T07:41:30.000Z"
+              }
+            },
+            "prev": "c72fdf3997b7332bead5479c2ff86942405b109bc15df786ecefe73269a47f3e",
+            "hash": "4e466f8bbfe6e9d5f519bd4ac26ab9f9b78b8bbecb3788b251021456a06a33ef"
+          },
+          {
+            "seq": 4,
+            "at": "2026-10-13T07:43:01.000Z",
+            "type": "photo-added",
+            "data": {
+              "bag": "bag-1",
+              "kind": "bag",
+              "sha256": "f64551fcd6f07823cb87971cfb91446425da18286b3ab1ef935e0cbd7a69f68a",
+              "source": "camera",
+              "takenAt": "2026-10-13T07:43:00.000Z"
+            },
+            "prev": "4e466f8bbfe6e9d5f519bd4ac26ab9f9b78b8bbecb3788b251021456a06a33ef",
+            "hash": "0fa9c148738e00b4ccb00505db8d086ddcad1da9699c941abd578d57eb591733"
+          },
+          {
+            "seq": 5,
+            "at": "2026-10-13T07:44:01.000Z",
+            "type": "photo-added",
+            "data": {
+              "bag": "bag-1",
+              "kind": "tag",
+              "sha256": "3946ca64ff78d93ca61090a437cbb6b3d2ca0d488f5f9ccf3059608368b27693",
+              "source": "camera",
+              "takenAt": "2026-10-13T07:44:00.000Z"
+            },
+            "prev": "0fa9c148738e00b4ccb00505db8d086ddcad1da9699c941abd578d57eb591733",
+            "hash": "6cdf47e7ab9c06c38d5c281a8aef4cdf20345b75fac5b93d0813accf7c09b739"
+          },
+          {
+            "seq": 6,
+            "at": "2026-10-13T07:45:01.000Z",
+            "type": "photo-added",
+            "data": {
+              "bag": "bag-1",
+              "kind": "scale",
+              "sha256": "43bb00d0ce7790a53b91256b370c887b24791a5539a6fbfb70c5870e8c91ae5d",
+              "source": "camera",
+              "takenAt": "2026-10-13T07:45:00.000Z"
+            },
+            "prev": "6cdf47e7ab9c06c38d5c281a8aef4cdf20345b75fac5b93d0813accf7c09b739",
+            "hash": "dae8cdbd9be55d657c073364d675e0e590029fd003ead82c3d2dfeff6fa19599"
+          },
+          {
+            "seq": 7,
+            "at": "2026-10-13T07:46:00.000Z",
+            "type": "details",
+            "data": {
+              "bag": "bag-1",
+              "weightKg": 23.4,
+              "weightFrom": "photo"
+            },
+            "prev": "dae8cdbd9be55d657c073364d675e0e590029fd003ead82c3d2dfeff6fa19599",
+            "hash": "e01b8bd3a8d22efc831d099bfad128e34ed4006709cc577e8377ca2f83de4720"
+          },
+          {
+            "seq": 8,
+            "at": "2026-10-13T07:47:00.000Z",
+            "type": "details",
+            "data": {
+              "bag": "bag-1",
+              "marks": "  Yellow ribbon \"Zürich\" \\ tag\n ",
+              "closure": {
+                "kind": "zip-tie",
+                "number": "A123"
+              }
+            },
+            "prev": "e01b8bd3a8d22efc831d099bfad128e34ed4006709cc577e8377ca2f83de4720",
+            "hash": "20afd4127dec4ee409ef6bdd6710dfd7edeb01c7668775672c3251164c1d7970"
+          },
+          {
+            "seq": 9,
+            "at": "2026-10-13T07:48:01.000Z",
+            "type": "photo-added",
+            "data": {
+              "bag": "bag-2",
+              "kind": "bag",
+              "sha256": "ab71fc4c8a1c4d62b9202b36ee7c07dd398a0907a37037bd8c3959d6af573608",
+              "source": "file",
+              "takenAt": "2026-10-13T07:48:00.000Z"
+            },
+            "prev": "20afd4127dec4ee409ef6bdd6710dfd7edeb01c7668775672c3251164c1d7970",
+            "hash": "2340086e046fef1e814cf0865b4c02ce0b79243c59d635e4b8364a01d4b7b2eb"
+          },
+          {
+            "seq": 10,
+            "at": "2026-10-13T07:49:01.000Z",
+            "type": "photo-added",
+            "data": {
+              "bag": "bag-2",
+              "kind": "packed",
+              "sha256": "536c351ae15e5f5e3dc37bcc5dea8ab641e70fc0431a088a1d684aef2ebf3e5b",
+              "takenAt": "2026-10-13T07:49:00.000Z"
+            },
+            "prev": "2340086e046fef1e814cf0865b4c02ce0b79243c59d635e4b8364a01d4b7b2eb",
+            "hash": "82ef01f2379d1f67a6214b8075d3ec94b72754d808a1789b0d9beb04760b57cd"
+          },
+          {
+            "seq": 11,
+            "at": "2026-10-13T07:50:00.000Z",
+            "type": "photo-removed",
+            "data": {
+              "bag": "bag-2",
+              "kind": "packed",
+              "sha256": "536c351ae15e5f5e3dc37bcc5dea8ab641e70fc0431a088a1d684aef2ebf3e5b"
+            },
+            "prev": "82ef01f2379d1f67a6214b8075d3ec94b72754d808a1789b0d9beb04760b57cd",
+            "hash": "df1ea9719ea0e81d5528fe27acf74adc79e34b83777423c47430bde39618db50"
+          },
+          {
+            "seq": 12,
+            "at": "2026-10-13T07:51:01.000Z",
+            "type": "video-added",
+            "data": {
+              "bag": "bag-2",
+              "sha256": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe",
+              "source": "camera",
+              "takenAt": "2026-10-13T07:51:00.000Z",
+              "durationS": 12.3
+            },
+            "prev": "df1ea9719ea0e81d5528fe27acf74adc79e34b83777423c47430bde39618db50",
+            "hash": "7549728cd0fa8b4873171dcb36d0189b4db847b86a679c27ff0ecce92cfae8d6"
+          },
+          {
+            "seq": 13,
+            "at": "2026-10-13T07:52:01.000Z",
+            "type": "video-added",
+            "data": {
+              "bag": "bag-2",
+              "sha256": "fb04dcb6970e4c3d1873de51fd5a50d7bb46b3383113602665c350ec40b5f990",
+              "source": "file",
+              "takenAt": "2026-10-13T07:52:00.000Z",
+              "durationS": 10
+            },
+            "prev": "7549728cd0fa8b4873171dcb36d0189b4db847b86a679c27ff0ecce92cfae8d6",
+            "hash": "9c58310a1801ee7e277ea3202b576de8eeca8f44ffc5b9fd3d435424a5e6282d"
+          },
+          {
+            "seq": 14,
+            "at": "2026-10-13T07:53:00.000Z",
+            "type": "video-removed",
+            "data": {
+              "bag": "bag-2",
+              "sha256": "fb04dcb6970e4c3d1873de51fd5a50d7bb46b3383113602665c350ec40b5f990"
+            },
+            "prev": "9c58310a1801ee7e277ea3202b576de8eeca8f44ffc5b9fd3d435424a5e6282d",
+            "hash": "069892bb7940a0fe0dd606a185b4024708770f4fa05d3867587a4afa51a23297"
+          },
+          {
+            "seq": 15,
+            "at": "2026-10-13T07:54:00.000Z",
+            "type": "details",
+            "data": {
+              "bag": "bag-2",
+              "weightKg": 20,
+              "weightFrom": "typed",
+              "closure": {
+                "kind": "tape"
+              }
+            },
+            "prev": "069892bb7940a0fe0dd606a185b4024708770f4fa05d3867587a4afa51a23297",
+            "hash": "56d15cafd2cbf2a867edbdd4fb65971b8c703cab368725d48e63d8f562496c49"
+          },
+          {
+            "seq": 16,
+            "at": "2026-10-13T07:55:00.000Z",
+            "type": "details",
+            "data": {
+              "bag": "bag-1",
+              "tagNumber": "0220123456",
+              "tagFrom": "scan"
+            },
+            "prev": "56d15cafd2cbf2a867edbdd4fb65971b8c703cab368725d48e63d8f562496c49",
+            "hash": "37c220bc733725d45521f0e0ed5d5db3de4566b49d890931b776537804bfeb00"
+          }
+        ],
+        "updatedAt": "2026-10-13T07:55:00.000Z",
+        "selected": [
+          "bag-1",
+          "bag-2"
+        ],
+        "desk": {
+          "desk": "42",
+          "location": {
+            "lat": -26.1392,
+            "lon": 28.246,
+            "accuracyM": 25,
+            "at": "2026-10-13T07:41:30.000Z"
+          }
+        }
+      },
+      "sealedAt": "2026-10-13T07:56:00.000Z",
+      "packed": {
+        "bag-1": [
+          "6ef0b3abd31c74eced6ac460b986dc26ec4b2b12c563423a4bf6555d5376b9f1",
+          "08980ad5fd762b2ac7d61d992546d177c4d7ea0d407957a690e68ecde92a7407"
+        ]
+      },
+      "manifest": "{\"app\":\"lo-tag-guard\",\"bags\":[{\"closure\":{\"kind\":\"zip-tie\",\"number\":\"A123\"},\"contents\":[{\"barcode\":\"3017620422003\",\"brand\":\"Ferrero\",\"name\":\"Nutella\",\"quantity\":2},{\"barcode\":\"0000000000017\",\"name\":\"Café \\\"Spécial\\\" 東京\",\"quantity\":1}],\"id\":\"bag-1\",\"marks\":\"Yellow ribbon \\\"Zürich\\\" \\\\ tag\",\"name\":\"Big suitcase\",\"packedPhotos\":[{\"sha256\":\"6ef0b3abd31c74eced6ac460b986dc26ec4b2b12c563423a4bf6555d5376b9f1\"},{\"sha256\":\"08980ad5fd762b2ac7d61d992546d177c4d7ea0d407957a690e68ecde92a7407\"}],\"photos\":[{\"kind\":\"bag\",\"location\":{\"accuracyM\":12.5,\"at\":\"2026-10-13T07:42:50.000Z\",\"lat\":-26.13925,\"lon\":28.24611},\"sha256\":\"f64551fcd6f07823cb87971cfb91446425da18286b3ab1ef935e0cbd7a69f68a\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:43:00.000Z\"},{\"kind\":\"tag\",\"sha256\":\"3946ca64ff78d93ca61090a437cbb6b3d2ca0d488f5f9ccf3059608368b27693\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:44:00.000Z\"},{\"kind\":\"scale\",\"sha256\":\"43bb00d0ce7790a53b91256b370c887b24791a5539a6fbfb70c5870e8c91ae5d\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:45:00.000Z\"}],\"tagFrom\":\"scan\",\"tagNumber\":\"0220123456\",\"weightFrom\":\"photo\",\"weightKg\":23.4},{\"closure\":{\"kind\":\"tape\"},\"contents\":[],\"id\":\"bag-2\",\"name\":\"Duffel\",\"photos\":[{\"exifTakenAt\":\"2026-10-13T09:47:12+02:00\",\"kind\":\"bag\",\"location\":{\"accuracyM\":100,\"at\":\"2026-10-13T07:47:59.000Z\",\"lat\":51,\"lon\":0},\"originalSha256\":\"91203466ddbcfa22481375c13dcbc219afeeb47cfe53c7ee770eb701a0a30798\",\"sha256\":\"ab71fc4c8a1c4d62b9202b36ee7c07dd398a0907a37037bd8c3959d6af573608\",\"source\":\"file\",\"takenAt\":\"2026-10-13T07:48:00.000Z\"}],\"tagNumber\":\"\",\"videos\":[{\"bytes\":4718592,\"durationS\":12.3,\"mimeType\":\"video/mp4\",\"sha256\":\"3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:51:00.000Z\"}],\"weightFrom\":\"typed\",\"weightKg\":20}],\"desk\":{\"desk\":\"42\",\"location\":{\"accuracyM\":25,\"at\":\"2026-10-13T07:41:30.000Z\",\"lat\":-26.1392,\"lon\":28.246}},\"device\":{\"platform\":\"web\"},\"log\":{\"count\":16,\"head\":\"37c220bc733725d45521f0e0ed5d5db3de4566b49d890931b776537804bfeb00\"},\"passenger\":{\"date\":\"Aug 13\",\"flight\":\"TK1883\",\"from\":\"JNB\",\"name\":\"DOE/JANE\",\"pnr\":\"XYZ789\",\"to\":\"FRA\"},\"sealedAt\":\"2026-10-13T07:56:00.000Z\",\"trip\":{\"departureAt\":\"2026-10-13T10:00:00.000Z\",\"flightNumber\":\"TK1883\",\"from\":\"JNB\",\"name\":\"Summer in Lisbon\",\"to\":\"FRA\"},\"v\":2,\"version\":1}",
+      "sha256": "c800ba72a98acfb20c16746757522150f3d21769c8aaa2bcc6bf5cfbe1bc7e6a"
+    },
+    {
+      "record": {
+        "tripId": "trip-1",
+        "bags": [
+          {
+            "luggageId": "bag-3",
+            "photos": [],
+            "marks": "Blue strap",
+            "checked": false
+          },
+          {
+            "luggageId": "bag-1",
+            "photos": [
+              {
+                "id": "p1",
+                "kind": "bag",
+                "takenAt": "2026-10-13T07:43:00.000Z",
+                "sha256": "f64551fcd6f07823cb87971cfb91446425da18286b3ab1ef935e0cbd7a69f68a",
+                "source": "camera",
+                "location": {
+                  "lat": -26.13925,
+                  "lon": 28.24611,
+                  "accuracyM": 12.5,
+                  "at": "2026-10-13T07:42:50.000Z"
+                }
+              },
+              {
+                "id": "p2",
+                "kind": "tag",
+                "takenAt": "2026-10-13T07:44:00.000Z",
+                "sha256": "3946ca64ff78d93ca61090a437cbb6b3d2ca0d488f5f9ccf3059608368b27693",
+                "source": "camera"
+              },
+              {
+                "id": "p3",
+                "kind": "scale",
+                "takenAt": "2026-10-13T07:45:00.000Z",
+                "sha256": "43bb00d0ce7790a53b91256b370c887b24791a5539a6fbfb70c5870e8c91ae5d",
+                "source": "camera"
+              }
+            ],
+            "checked": true,
+            "weightKg": 23.4,
+            "weightFrom": "photo",
+            "marks": "  Yellow ribbon \"Zürich\" \\ tag\n ",
+            "closure": {
+              "kind": "zip-tie",
+              "number": "A123"
+            },
+            "tagNumber": "0220123456",
+            "tagFrom": "scan"
+          },
+          {
+            "luggageId": "bag-2",
+            "photos": [
+              {
+                "id": "p4",
+                "kind": "bag",
+                "takenAt": "2026-10-13T07:48:00.000Z",
+                "sha256": "ab71fc4c8a1c4d62b9202b36ee7c07dd398a0907a37037bd8c3959d6af573608",
+                "source": "file",
+                "originalSha256": "91203466ddbcfa22481375c13dcbc219afeeb47cfe53c7ee770eb701a0a30798",
+                "exifTakenAt": "2026-10-13T09:47:12+02:00",
+                "location": {
+                  "lat": 51,
+                  "lon": 0,
+                  "accuracyM": 100,
+                  "at": "2026-10-13T07:47:59.000Z"
+                }
+              }
+            ],
+            "checked": true,
+            "videos": [
+              {
+                "id": "v1",
+                "takenAt": "2026-10-13T07:51:00.000Z",
+                "sha256": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe",
+                "mimeType": "video/mp4",
+                "bytes": 4718592,
+                "durationS": 12.3,
+                "source": "camera",
+                "location": {
+                  "lat": -26.13925,
+                  "lon": 28.24611,
+                  "accuracyM": 12.5,
+                  "at": "2026-10-13T07:42:50.000Z"
+                }
+              }
+            ],
+            "closure": {
+              "kind": "tape"
+            },
+            "tagNumber": "0220654321",
+            "tagFrom": "typed",
+            "weightKg": 19.75,
+            "weightFrom": "typed"
+          }
+        ],
+        "seals": [
+          {
+            "sealedAt": "2026-10-13T07:56:00.000Z",
+            "manifest": "{\"app\":\"lo-tag-guard\",\"bags\":[{\"closure\":{\"kind\":\"zip-tie\",\"number\":\"A123\"},\"contents\":[{\"barcode\":\"3017620422003\",\"brand\":\"Ferrero\",\"name\":\"Nutella\",\"quantity\":2},{\"barcode\":\"0000000000017\",\"name\":\"Café \\\"Spécial\\\" 東京\",\"quantity\":1}],\"id\":\"bag-1\",\"marks\":\"Yellow ribbon \\\"Zürich\\\" \\\\ tag\",\"name\":\"Big suitcase\",\"packedPhotos\":[{\"sha256\":\"6ef0b3abd31c74eced6ac460b986dc26ec4b2b12c563423a4bf6555d5376b9f1\"},{\"sha256\":\"08980ad5fd762b2ac7d61d992546d177c4d7ea0d407957a690e68ecde92a7407\"}],\"photos\":[{\"kind\":\"bag\",\"location\":{\"accuracyM\":12.5,\"at\":\"2026-10-13T07:42:50.000Z\",\"lat\":-26.13925,\"lon\":28.24611},\"sha256\":\"f64551fcd6f07823cb87971cfb91446425da18286b3ab1ef935e0cbd7a69f68a\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:43:00.000Z\"},{\"kind\":\"tag\",\"sha256\":\"3946ca64ff78d93ca61090a437cbb6b3d2ca0d488f5f9ccf3059608368b27693\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:44:00.000Z\"},{\"kind\":\"scale\",\"sha256\":\"43bb00d0ce7790a53b91256b370c887b24791a5539a6fbfb70c5870e8c91ae5d\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:45:00.000Z\"}],\"tagFrom\":\"scan\",\"tagNumber\":\"0220123456\",\"weightFrom\":\"photo\",\"weightKg\":23.4},{\"closure\":{\"kind\":\"tape\"},\"contents\":[],\"id\":\"bag-2\",\"name\":\"Duffel\",\"photos\":[{\"exifTakenAt\":\"2026-10-13T09:47:12+02:00\",\"kind\":\"bag\",\"location\":{\"accuracyM\":100,\"at\":\"2026-10-13T07:47:59.000Z\",\"lat\":51,\"lon\":0},\"originalSha256\":\"91203466ddbcfa22481375c13dcbc219afeeb47cfe53c7ee770eb701a0a30798\",\"sha256\":\"ab71fc4c8a1c4d62b9202b36ee7c07dd398a0907a37037bd8c3959d6af573608\",\"source\":\"file\",\"takenAt\":\"2026-10-13T07:48:00.000Z\"}],\"tagNumber\":\"\",\"videos\":[{\"bytes\":4718592,\"durationS\":12.3,\"mimeType\":\"video/mp4\",\"sha256\":\"3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:51:00.000Z\"}],\"weightFrom\":\"typed\",\"weightKg\":20}],\"desk\":{\"desk\":\"42\",\"location\":{\"accuracyM\":25,\"at\":\"2026-10-13T07:41:30.000Z\",\"lat\":-26.1392,\"lon\":28.246}},\"device\":{\"platform\":\"web\"},\"log\":{\"count\":16,\"head\":\"37c220bc733725d45521f0e0ed5d5db3de4566b49d890931b776537804bfeb00\"},\"passenger\":{\"date\":\"Aug 13\",\"flight\":\"TK1883\",\"from\":\"JNB\",\"name\":\"DOE/JANE\",\"pnr\":\"XYZ789\",\"to\":\"FRA\"},\"sealedAt\":\"2026-10-13T07:56:00.000Z\",\"trip\":{\"departureAt\":\"2026-10-13T10:00:00.000Z\",\"flightNumber\":\"TK1883\",\"from\":\"JNB\",\"name\":\"Summer in Lisbon\",\"to\":\"FRA\"},\"v\":2,\"version\":1}",
+            "sha256": "c800ba72a98acfb20c16746757522150f3d21769c8aaa2bcc6bf5cfbe1bc7e6a",
+            "version": 1,
+            "sharedAt": "2026-10-13T07:59:00.000Z",
+            "supersededAt": "2026-10-13T08:05:00.000Z"
+          }
+        ],
+        "arrivals": [],
+        "events": [
+          {
+            "seq": 1,
+            "at": "2026-10-13T07:40:00.000Z",
+            "type": "details",
+            "data": {
+              "bag": "bag-3",
+              "marks": "Blue strap"
+            },
+            "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+            "hash": "d982dd67ccdcf70d0398f24b90efdde3db2af09f59748bf6acd02b1d1a135718"
+          },
+          {
+            "seq": 2,
+            "at": "2026-10-13T07:41:00.000Z",
+            "type": "bags",
+            "data": {
+              "selected": [
+                "bag-1",
+                "bag-2"
+              ]
+            },
+            "prev": "d982dd67ccdcf70d0398f24b90efdde3db2af09f59748bf6acd02b1d1a135718",
+            "hash": "c72fdf3997b7332bead5479c2ff86942405b109bc15df786ecefe73269a47f3e"
+          },
+          {
+            "seq": 3,
+            "at": "2026-10-13T07:42:00.000Z",
+            "type": "desk",
+            "data": {
+              "desk": "42",
+              "location": {
+                "lat": -26.1392,
+                "lon": 28.246,
+                "accuracyM": 25,
+                "at": "2026-10-13T07:41:30.000Z"
+              }
+            },
+            "prev": "c72fdf3997b7332bead5479c2ff86942405b109bc15df786ecefe73269a47f3e",
+            "hash": "4e466f8bbfe6e9d5f519bd4ac26ab9f9b78b8bbecb3788b251021456a06a33ef"
+          },
+          {
+            "seq": 4,
+            "at": "2026-10-13T07:43:01.000Z",
+            "type": "photo-added",
+            "data": {
+              "bag": "bag-1",
+              "kind": "bag",
+              "sha256": "f64551fcd6f07823cb87971cfb91446425da18286b3ab1ef935e0cbd7a69f68a",
+              "source": "camera",
+              "takenAt": "2026-10-13T07:43:00.000Z"
+            },
+            "prev": "4e466f8bbfe6e9d5f519bd4ac26ab9f9b78b8bbecb3788b251021456a06a33ef",
+            "hash": "0fa9c148738e00b4ccb00505db8d086ddcad1da9699c941abd578d57eb591733"
+          },
+          {
+            "seq": 5,
+            "at": "2026-10-13T07:44:01.000Z",
+            "type": "photo-added",
+            "data": {
+              "bag": "bag-1",
+              "kind": "tag",
+              "sha256": "3946ca64ff78d93ca61090a437cbb6b3d2ca0d488f5f9ccf3059608368b27693",
+              "source": "camera",
+              "takenAt": "2026-10-13T07:44:00.000Z"
+            },
+            "prev": "0fa9c148738e00b4ccb00505db8d086ddcad1da9699c941abd578d57eb591733",
+            "hash": "6cdf47e7ab9c06c38d5c281a8aef4cdf20345b75fac5b93d0813accf7c09b739"
+          },
+          {
+            "seq": 6,
+            "at": "2026-10-13T07:45:01.000Z",
+            "type": "photo-added",
+            "data": {
+              "bag": "bag-1",
+              "kind": "scale",
+              "sha256": "43bb00d0ce7790a53b91256b370c887b24791a5539a6fbfb70c5870e8c91ae5d",
+              "source": "camera",
+              "takenAt": "2026-10-13T07:45:00.000Z"
+            },
+            "prev": "6cdf47e7ab9c06c38d5c281a8aef4cdf20345b75fac5b93d0813accf7c09b739",
+            "hash": "dae8cdbd9be55d657c073364d675e0e590029fd003ead82c3d2dfeff6fa19599"
+          },
+          {
+            "seq": 7,
+            "at": "2026-10-13T07:46:00.000Z",
+            "type": "details",
+            "data": {
+              "bag": "bag-1",
+              "weightKg": 23.4,
+              "weightFrom": "photo"
+            },
+            "prev": "dae8cdbd9be55d657c073364d675e0e590029fd003ead82c3d2dfeff6fa19599",
+            "hash": "e01b8bd3a8d22efc831d099bfad128e34ed4006709cc577e8377ca2f83de4720"
+          },
+          {
+            "seq": 8,
+            "at": "2026-10-13T07:47:00.000Z",
+            "type": "details",
+            "data": {
+              "bag": "bag-1",
+              "marks": "  Yellow ribbon \"Zürich\" \\ tag\n ",
+              "closure": {
+                "kind": "zip-tie",
+                "number": "A123"
+              }
+            },
+            "prev": "e01b8bd3a8d22efc831d099bfad128e34ed4006709cc577e8377ca2f83de4720",
+            "hash": "20afd4127dec4ee409ef6bdd6710dfd7edeb01c7668775672c3251164c1d7970"
+          },
+          {
+            "seq": 9,
+            "at": "2026-10-13T07:48:01.000Z",
+            "type": "photo-added",
+            "data": {
+              "bag": "bag-2",
+              "kind": "bag",
+              "sha256": "ab71fc4c8a1c4d62b9202b36ee7c07dd398a0907a37037bd8c3959d6af573608",
+              "source": "file",
+              "takenAt": "2026-10-13T07:48:00.000Z"
+            },
+            "prev": "20afd4127dec4ee409ef6bdd6710dfd7edeb01c7668775672c3251164c1d7970",
+            "hash": "2340086e046fef1e814cf0865b4c02ce0b79243c59d635e4b8364a01d4b7b2eb"
+          },
+          {
+            "seq": 10,
+            "at": "2026-10-13T07:49:01.000Z",
+            "type": "photo-added",
+            "data": {
+              "bag": "bag-2",
+              "kind": "packed",
+              "sha256": "536c351ae15e5f5e3dc37bcc5dea8ab641e70fc0431a088a1d684aef2ebf3e5b",
+              "takenAt": "2026-10-13T07:49:00.000Z"
+            },
+            "prev": "2340086e046fef1e814cf0865b4c02ce0b79243c59d635e4b8364a01d4b7b2eb",
+            "hash": "82ef01f2379d1f67a6214b8075d3ec94b72754d808a1789b0d9beb04760b57cd"
+          },
+          {
+            "seq": 11,
+            "at": "2026-10-13T07:50:00.000Z",
+            "type": "photo-removed",
+            "data": {
+              "bag": "bag-2",
+              "kind": "packed",
+              "sha256": "536c351ae15e5f5e3dc37bcc5dea8ab641e70fc0431a088a1d684aef2ebf3e5b"
+            },
+            "prev": "82ef01f2379d1f67a6214b8075d3ec94b72754d808a1789b0d9beb04760b57cd",
+            "hash": "df1ea9719ea0e81d5528fe27acf74adc79e34b83777423c47430bde39618db50"
+          },
+          {
+            "seq": 12,
+            "at": "2026-10-13T07:51:01.000Z",
+            "type": "video-added",
+            "data": {
+              "bag": "bag-2",
+              "sha256": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe",
+              "source": "camera",
+              "takenAt": "2026-10-13T07:51:00.000Z",
+              "durationS": 12.3
+            },
+            "prev": "df1ea9719ea0e81d5528fe27acf74adc79e34b83777423c47430bde39618db50",
+            "hash": "7549728cd0fa8b4873171dcb36d0189b4db847b86a679c27ff0ecce92cfae8d6"
+          },
+          {
+            "seq": 13,
+            "at": "2026-10-13T07:52:01.000Z",
+            "type": "video-added",
+            "data": {
+              "bag": "bag-2",
+              "sha256": "fb04dcb6970e4c3d1873de51fd5a50d7bb46b3383113602665c350ec40b5f990",
+              "source": "file",
+              "takenAt": "2026-10-13T07:52:00.000Z",
+              "durationS": 10
+            },
+            "prev": "7549728cd0fa8b4873171dcb36d0189b4db847b86a679c27ff0ecce92cfae8d6",
+            "hash": "9c58310a1801ee7e277ea3202b576de8eeca8f44ffc5b9fd3d435424a5e6282d"
+          },
+          {
+            "seq": 14,
+            "at": "2026-10-13T07:53:00.000Z",
+            "type": "video-removed",
+            "data": {
+              "bag": "bag-2",
+              "sha256": "fb04dcb6970e4c3d1873de51fd5a50d7bb46b3383113602665c350ec40b5f990"
+            },
+            "prev": "9c58310a1801ee7e277ea3202b576de8eeca8f44ffc5b9fd3d435424a5e6282d",
+            "hash": "069892bb7940a0fe0dd606a185b4024708770f4fa05d3867587a4afa51a23297"
+          },
+          {
+            "seq": 15,
+            "at": "2026-10-13T07:54:00.000Z",
+            "type": "details",
+            "data": {
+              "bag": "bag-2",
+              "weightKg": 20,
+              "weightFrom": "typed",
+              "closure": {
+                "kind": "tape"
+              }
+            },
+            "prev": "069892bb7940a0fe0dd606a185b4024708770f4fa05d3867587a4afa51a23297",
+            "hash": "56d15cafd2cbf2a867edbdd4fb65971b8c703cab368725d48e63d8f562496c49"
+          },
+          {
+            "seq": 16,
+            "at": "2026-10-13T07:55:00.000Z",
+            "type": "details",
+            "data": {
+              "bag": "bag-1",
+              "tagNumber": "0220123456",
+              "tagFrom": "scan"
+            },
+            "prev": "56d15cafd2cbf2a867edbdd4fb65971b8c703cab368725d48e63d8f562496c49",
+            "hash": "37c220bc733725d45521f0e0ed5d5db3de4566b49d890931b776537804bfeb00"
+          },
+          {
+            "seq": 17,
+            "at": "2026-10-13T07:56:00.000Z",
+            "type": "sealed",
+            "data": {
+              "version": 1,
+              "sha256": "c800ba72a98acfb20c16746757522150f3d21769c8aaa2bcc6bf5cfbe1bc7e6a"
+            },
+            "prev": "37c220bc733725d45521f0e0ed5d5db3de4566b49d890931b776537804bfeb00",
+            "hash": "338c60800d78182e64ba0e3ea90ca3a2a9e84c26b82875a9ecaa21ec680942b9"
+          },
+          {
+            "seq": 18,
+            "at": "2026-10-13T07:59:00.000Z",
+            "type": "shared",
+            "data": {
+              "version": 1,
+              "via": "whatsapp"
+            },
+            "prev": "338c60800d78182e64ba0e3ea90ca3a2a9e84c26b82875a9ecaa21ec680942b9",
+            "hash": "6be6598a614a23c5405cf81d06a7591a02974c9c15ef6b1d5fda3d558f94972e"
+          },
+          {
+            "seq": 19,
+            "at": "2026-10-13T08:05:00.000Z",
+            "type": "unsealed",
+            "data": {
+              "version": 1
+            },
+            "prev": "6be6598a614a23c5405cf81d06a7591a02974c9c15ef6b1d5fda3d558f94972e",
+            "hash": "99010a706421cf8c6108201a0e57402c59731d94571f47cca3320f3e15514c84"
+          },
+          {
+            "seq": 20,
+            "at": "2026-10-13T08:06:00.000Z",
+            "type": "details",
+            "data": {
+              "bag": "bag-2",
+              "tagNumber": "0220654321",
+              "tagFrom": "typed"
+            },
+            "prev": "99010a706421cf8c6108201a0e57402c59731d94571f47cca3320f3e15514c84",
+            "hash": "00a508e9bf9c2cb1e448b63879470249a0dc70385346e7a30726a6f550298c5a"
+          },
+          {
+            "seq": 21,
+            "at": "2026-10-13T08:07:00.000Z",
+            "type": "details",
+            "data": {
+              "bag": "bag-2",
+              "weightKg": null,
+              "weightFrom": null
+            },
+            "prev": "00a508e9bf9c2cb1e448b63879470249a0dc70385346e7a30726a6f550298c5a",
+            "hash": "300227f8f1adf9e8e5cedaa536d6098ca64dfa62f59fd20c336a847fd3ce9b1c"
+          },
+          {
+            "seq": 22,
+            "at": "2026-10-13T08:08:00.000Z",
+            "type": "details",
+            "data": {
+              "bag": "bag-2",
+              "weightKg": 19.75,
+              "weightFrom": "typed"
+            },
+            "prev": "300227f8f1adf9e8e5cedaa536d6098ca64dfa62f59fd20c336a847fd3ce9b1c",
+            "hash": "11d241ad9f539d5a64e607d4772423ef1b563cfe6ab8776a82baac3317aa9ef4"
+          }
+        ],
+        "updatedAt": "2026-10-13T08:08:00.000Z",
+        "selected": [
+          "bag-1",
+          "bag-2"
+        ],
+        "desk": {
+          "desk": "42",
+          "location": {
+            "lat": -26.1392,
+            "lon": 28.246,
+            "accuracyM": 25,
+            "at": "2026-10-13T07:41:30.000Z"
+          }
+        }
+      },
+      "sealedAt": "2026-10-13T08:09:00.000Z",
+      "packed": {},
+      "manifest": "{\"app\":\"lo-tag-guard\",\"bags\":[{\"closure\":{\"kind\":\"zip-tie\",\"number\":\"A123\"},\"contents\":[{\"barcode\":\"3017620422003\",\"brand\":\"Ferrero\",\"name\":\"Nutella\",\"quantity\":2},{\"barcode\":\"0000000000017\",\"name\":\"Café \\\"Spécial\\\" 東京\",\"quantity\":1}],\"id\":\"bag-1\",\"marks\":\"Yellow ribbon \\\"Zürich\\\" \\\\ tag\",\"name\":\"Big suitcase\",\"photos\":[{\"kind\":\"bag\",\"location\":{\"accuracyM\":12.5,\"at\":\"2026-10-13T07:42:50.000Z\",\"lat\":-26.13925,\"lon\":28.24611},\"sha256\":\"f64551fcd6f07823cb87971cfb91446425da18286b3ab1ef935e0cbd7a69f68a\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:43:00.000Z\"},{\"kind\":\"tag\",\"sha256\":\"3946ca64ff78d93ca61090a437cbb6b3d2ca0d488f5f9ccf3059608368b27693\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:44:00.000Z\"},{\"kind\":\"scale\",\"sha256\":\"43bb00d0ce7790a53b91256b370c887b24791a5539a6fbfb70c5870e8c91ae5d\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:45:00.000Z\"}],\"tagFrom\":\"scan\",\"tagNumber\":\"0220123456\",\"weightFrom\":\"photo\",\"weightKg\":23.4},{\"closure\":{\"kind\":\"tape\"},\"contents\":[],\"id\":\"bag-2\",\"name\":\"Duffel\",\"photos\":[{\"exifTakenAt\":\"2026-10-13T09:47:12+02:00\",\"kind\":\"bag\",\"location\":{\"accuracyM\":100,\"at\":\"2026-10-13T07:47:59.000Z\",\"lat\":51,\"lon\":0},\"originalSha256\":\"91203466ddbcfa22481375c13dcbc219afeeb47cfe53c7ee770eb701a0a30798\",\"sha256\":\"ab71fc4c8a1c4d62b9202b36ee7c07dd398a0907a37037bd8c3959d6af573608\",\"source\":\"file\",\"takenAt\":\"2026-10-13T07:48:00.000Z\"}],\"tagFrom\":\"typed\",\"tagNumber\":\"0220654321\",\"videos\":[{\"bytes\":4718592,\"durationS\":12.3,\"mimeType\":\"video/mp4\",\"sha256\":\"3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:51:00.000Z\"}],\"weightFrom\":\"typed\",\"weightKg\":19.75}],\"desk\":{\"desk\":\"42\",\"location\":{\"accuracyM\":25,\"at\":\"2026-10-13T07:41:30.000Z\",\"lat\":-26.1392,\"lon\":28.246}},\"device\":{\"platform\":\"web\"},\"log\":{\"count\":22,\"head\":\"11d241ad9f539d5a64e607d4772423ef1b563cfe6ab8776a82baac3317aa9ef4\"},\"passenger\":{\"date\":\"Aug 13\",\"flight\":\"TK1883\",\"from\":\"JNB\",\"name\":\"DOE/JANE\",\"pnr\":\"XYZ789\",\"to\":\"FRA\"},\"previous\":{\"sha256\":\"c800ba72a98acfb20c16746757522150f3d21769c8aaa2bcc6bf5cfbe1bc7e6a\",\"version\":1},\"sealedAt\":\"2026-10-13T08:09:00.000Z\",\"trip\":{\"departureAt\":\"2026-10-13T10:00:00.000Z\",\"flightNumber\":\"TK1883\",\"from\":\"JNB\",\"name\":\"Summer in Lisbon\",\"to\":\"FRA\"},\"v\":2,\"version\":2}",
+      "sha256": "b2991693492562011311ba2ce1b19016864fa25fcb747ee47c391e25bd1bfd7a"
+    }
+  ],
+  "arrivalSeal": {
+    "record": {
+      "tripId": "trip-1",
+      "bags": [
+        {
+          "luggageId": "bag-3",
+          "photos": [],
+          "marks": "Blue strap",
+          "checked": false
+        },
+        {
+          "luggageId": "bag-1",
+          "photos": [
+            {
+              "id": "p1",
+              "kind": "bag",
+              "takenAt": "2026-10-13T07:43:00.000Z",
+              "sha256": "f64551fcd6f07823cb87971cfb91446425da18286b3ab1ef935e0cbd7a69f68a",
+              "source": "camera",
+              "location": {
+                "lat": -26.13925,
+                "lon": 28.24611,
+                "accuracyM": 12.5,
+                "at": "2026-10-13T07:42:50.000Z"
+              }
+            },
+            {
+              "id": "p2",
+              "kind": "tag",
+              "takenAt": "2026-10-13T07:44:00.000Z",
+              "sha256": "3946ca64ff78d93ca61090a437cbb6b3d2ca0d488f5f9ccf3059608368b27693",
+              "source": "camera"
+            },
+            {
+              "id": "p3",
+              "kind": "scale",
+              "takenAt": "2026-10-13T07:45:00.000Z",
+              "sha256": "43bb00d0ce7790a53b91256b370c887b24791a5539a6fbfb70c5870e8c91ae5d",
+              "source": "camera"
+            }
+          ],
+          "checked": true,
+          "weightKg": 23.4,
+          "weightFrom": "photo",
+          "marks": "  Yellow ribbon \"Zürich\" \\ tag\n ",
+          "closure": {
+            "kind": "zip-tie",
+            "number": "A123"
+          },
+          "tagNumber": "0220123456",
+          "tagFrom": "scan"
+        },
+        {
+          "luggageId": "bag-2",
+          "photos": [
+            {
+              "id": "p4",
+              "kind": "bag",
+              "takenAt": "2026-10-13T07:48:00.000Z",
+              "sha256": "ab71fc4c8a1c4d62b9202b36ee7c07dd398a0907a37037bd8c3959d6af573608",
+              "source": "file",
+              "originalSha256": "91203466ddbcfa22481375c13dcbc219afeeb47cfe53c7ee770eb701a0a30798",
+              "exifTakenAt": "2026-10-13T09:47:12+02:00",
+              "location": {
+                "lat": 51,
+                "lon": 0,
+                "accuracyM": 100,
+                "at": "2026-10-13T07:47:59.000Z"
+              }
+            }
+          ],
+          "checked": true,
+          "videos": [
+            {
+              "id": "v1",
+              "takenAt": "2026-10-13T07:51:00.000Z",
+              "sha256": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe",
+              "mimeType": "video/mp4",
+              "bytes": 4718592,
+              "durationS": 12.3,
+              "source": "camera",
+              "location": {
+                "lat": -26.13925,
+                "lon": 28.24611,
+                "accuracyM": 12.5,
+                "at": "2026-10-13T07:42:50.000Z"
+              }
+            }
+          ],
+          "closure": {
+            "kind": "tape"
+          },
+          "tagNumber": "0220654321",
+          "tagFrom": "typed",
+          "weightKg": 19.75,
+          "weightFrom": "typed"
+        }
+      ],
+      "seals": [
+        {
+          "sealedAt": "2026-10-13T07:56:00.000Z",
+          "manifest": "{\"app\":\"lo-tag-guard\",\"bags\":[{\"closure\":{\"kind\":\"zip-tie\",\"number\":\"A123\"},\"contents\":[{\"barcode\":\"3017620422003\",\"brand\":\"Ferrero\",\"name\":\"Nutella\",\"quantity\":2},{\"barcode\":\"0000000000017\",\"name\":\"Café \\\"Spécial\\\" 東京\",\"quantity\":1}],\"id\":\"bag-1\",\"marks\":\"Yellow ribbon \\\"Zürich\\\" \\\\ tag\",\"name\":\"Big suitcase\",\"packedPhotos\":[{\"sha256\":\"6ef0b3abd31c74eced6ac460b986dc26ec4b2b12c563423a4bf6555d5376b9f1\"},{\"sha256\":\"08980ad5fd762b2ac7d61d992546d177c4d7ea0d407957a690e68ecde92a7407\"}],\"photos\":[{\"kind\":\"bag\",\"location\":{\"accuracyM\":12.5,\"at\":\"2026-10-13T07:42:50.000Z\",\"lat\":-26.13925,\"lon\":28.24611},\"sha256\":\"f64551fcd6f07823cb87971cfb91446425da18286b3ab1ef935e0cbd7a69f68a\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:43:00.000Z\"},{\"kind\":\"tag\",\"sha256\":\"3946ca64ff78d93ca61090a437cbb6b3d2ca0d488f5f9ccf3059608368b27693\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:44:00.000Z\"},{\"kind\":\"scale\",\"sha256\":\"43bb00d0ce7790a53b91256b370c887b24791a5539a6fbfb70c5870e8c91ae5d\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:45:00.000Z\"}],\"tagFrom\":\"scan\",\"tagNumber\":\"0220123456\",\"weightFrom\":\"photo\",\"weightKg\":23.4},{\"closure\":{\"kind\":\"tape\"},\"contents\":[],\"id\":\"bag-2\",\"name\":\"Duffel\",\"photos\":[{\"exifTakenAt\":\"2026-10-13T09:47:12+02:00\",\"kind\":\"bag\",\"location\":{\"accuracyM\":100,\"at\":\"2026-10-13T07:47:59.000Z\",\"lat\":51,\"lon\":0},\"originalSha256\":\"91203466ddbcfa22481375c13dcbc219afeeb47cfe53c7ee770eb701a0a30798\",\"sha256\":\"ab71fc4c8a1c4d62b9202b36ee7c07dd398a0907a37037bd8c3959d6af573608\",\"source\":\"file\",\"takenAt\":\"2026-10-13T07:48:00.000Z\"}],\"tagNumber\":\"\",\"videos\":[{\"bytes\":4718592,\"durationS\":12.3,\"mimeType\":\"video/mp4\",\"sha256\":\"3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:51:00.000Z\"}],\"weightFrom\":\"typed\",\"weightKg\":20}],\"desk\":{\"desk\":\"42\",\"location\":{\"accuracyM\":25,\"at\":\"2026-10-13T07:41:30.000Z\",\"lat\":-26.1392,\"lon\":28.246}},\"device\":{\"platform\":\"web\"},\"log\":{\"count\":16,\"head\":\"37c220bc733725d45521f0e0ed5d5db3de4566b49d890931b776537804bfeb00\"},\"passenger\":{\"date\":\"Aug 13\",\"flight\":\"TK1883\",\"from\":\"JNB\",\"name\":\"DOE/JANE\",\"pnr\":\"XYZ789\",\"to\":\"FRA\"},\"sealedAt\":\"2026-10-13T07:56:00.000Z\",\"trip\":{\"departureAt\":\"2026-10-13T10:00:00.000Z\",\"flightNumber\":\"TK1883\",\"from\":\"JNB\",\"name\":\"Summer in Lisbon\",\"to\":\"FRA\"},\"v\":2,\"version\":1}",
+          "sha256": "c800ba72a98acfb20c16746757522150f3d21769c8aaa2bcc6bf5cfbe1bc7e6a",
+          "version": 1,
+          "sharedAt": "2026-10-13T07:59:00.000Z",
+          "supersededAt": "2026-10-13T08:05:00.000Z"
+        },
+        {
+          "sealedAt": "2026-10-13T08:09:00.000Z",
+          "manifest": "{\"app\":\"lo-tag-guard\",\"bags\":[{\"closure\":{\"kind\":\"zip-tie\",\"number\":\"A123\"},\"contents\":[{\"barcode\":\"3017620422003\",\"brand\":\"Ferrero\",\"name\":\"Nutella\",\"quantity\":2},{\"barcode\":\"0000000000017\",\"name\":\"Café \\\"Spécial\\\" 東京\",\"quantity\":1}],\"id\":\"bag-1\",\"marks\":\"Yellow ribbon \\\"Zürich\\\" \\\\ tag\",\"name\":\"Big suitcase\",\"photos\":[{\"kind\":\"bag\",\"location\":{\"accuracyM\":12.5,\"at\":\"2026-10-13T07:42:50.000Z\",\"lat\":-26.13925,\"lon\":28.24611},\"sha256\":\"f64551fcd6f07823cb87971cfb91446425da18286b3ab1ef935e0cbd7a69f68a\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:43:00.000Z\"},{\"kind\":\"tag\",\"sha256\":\"3946ca64ff78d93ca61090a437cbb6b3d2ca0d488f5f9ccf3059608368b27693\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:44:00.000Z\"},{\"kind\":\"scale\",\"sha256\":\"43bb00d0ce7790a53b91256b370c887b24791a5539a6fbfb70c5870e8c91ae5d\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:45:00.000Z\"}],\"tagFrom\":\"scan\",\"tagNumber\":\"0220123456\",\"weightFrom\":\"photo\",\"weightKg\":23.4},{\"closure\":{\"kind\":\"tape\"},\"contents\":[],\"id\":\"bag-2\",\"name\":\"Duffel\",\"photos\":[{\"exifTakenAt\":\"2026-10-13T09:47:12+02:00\",\"kind\":\"bag\",\"location\":{\"accuracyM\":100,\"at\":\"2026-10-13T07:47:59.000Z\",\"lat\":51,\"lon\":0},\"originalSha256\":\"91203466ddbcfa22481375c13dcbc219afeeb47cfe53c7ee770eb701a0a30798\",\"sha256\":\"ab71fc4c8a1c4d62b9202b36ee7c07dd398a0907a37037bd8c3959d6af573608\",\"source\":\"file\",\"takenAt\":\"2026-10-13T07:48:00.000Z\"}],\"tagFrom\":\"typed\",\"tagNumber\":\"0220654321\",\"videos\":[{\"bytes\":4718592,\"durationS\":12.3,\"mimeType\":\"video/mp4\",\"sha256\":\"3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe\",\"source\":\"camera\",\"takenAt\":\"2026-10-13T07:51:00.000Z\"}],\"weightFrom\":\"typed\",\"weightKg\":19.75}],\"desk\":{\"desk\":\"42\",\"location\":{\"accuracyM\":25,\"at\":\"2026-10-13T07:41:30.000Z\",\"lat\":-26.1392,\"lon\":28.246}},\"device\":{\"platform\":\"web\"},\"log\":{\"count\":22,\"head\":\"11d241ad9f539d5a64e607d4772423ef1b563cfe6ab8776a82baac3317aa9ef4\"},\"passenger\":{\"date\":\"Aug 13\",\"flight\":\"TK1883\",\"from\":\"JNB\",\"name\":\"DOE/JANE\",\"pnr\":\"XYZ789\",\"to\":\"FRA\"},\"previous\":{\"sha256\":\"c800ba72a98acfb20c16746757522150f3d21769c8aaa2bcc6bf5cfbe1bc7e6a\",\"version\":1},\"sealedAt\":\"2026-10-13T08:09:00.000Z\",\"trip\":{\"departureAt\":\"2026-10-13T10:00:00.000Z\",\"flightNumber\":\"TK1883\",\"from\":\"JNB\",\"name\":\"Summer in Lisbon\",\"to\":\"FRA\"},\"v\":2,\"version\":2}",
+          "sha256": "b2991693492562011311ba2ce1b19016864fa25fcb747ee47c391e25bd1bfd7a",
+          "version": 2,
+          "sharedAt": "2026-10-13T08:12:30.000Z"
+        }
+      ],
+      "arrivals": [
+        {
+          "at": "2026-10-13T22:10:00.000Z",
+          "outcome": "match",
+          "luggageId": "bag-1",
+          "scannedTag": "0220123456",
+          "weightKg": 23.1,
+          "weightFrom": "typed",
+          "closureIntact": true,
+          "photos": [
+            {
+              "id": "a1",
+              "kind": "closure",
+              "takenAt": "2026-10-13T22:09:00.000Z",
+              "sha256": "f55ff16f66f43360266b95db6f8fec01d76031054306ae4a4b380598f6cfd114",
+              "source": "camera"
+            }
+          ]
+        },
+        {
+          "at": "2026-10-13T22:12:00.000Z",
+          "outcome": "tampered",
+          "luggageId": "bag-2",
+          "weightKg": 21,
+          "closureIntact": false
+        },
+        {
+          "at": "2026-10-13T22:13:00.000Z",
+          "outcome": "not-yours",
+          "scannedTag": "0220999999"
+        }
+      ],
+      "events": [
+        {
+          "seq": 1,
+          "at": "2026-10-13T07:40:00.000Z",
+          "type": "details",
+          "data": {
+            "bag": "bag-3",
+            "marks": "Blue strap"
+          },
+          "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+          "hash": "d982dd67ccdcf70d0398f24b90efdde3db2af09f59748bf6acd02b1d1a135718"
+        },
+        {
+          "seq": 2,
+          "at": "2026-10-13T07:41:00.000Z",
+          "type": "bags",
+          "data": {
+            "selected": [
+              "bag-1",
+              "bag-2"
+            ]
+          },
+          "prev": "d982dd67ccdcf70d0398f24b90efdde3db2af09f59748bf6acd02b1d1a135718",
+          "hash": "c72fdf3997b7332bead5479c2ff86942405b109bc15df786ecefe73269a47f3e"
+        },
+        {
+          "seq": 3,
+          "at": "2026-10-13T07:42:00.000Z",
+          "type": "desk",
+          "data": {
+            "desk": "42",
+            "location": {
+              "lat": -26.1392,
+              "lon": 28.246,
+              "accuracyM": 25,
+              "at": "2026-10-13T07:41:30.000Z"
+            }
+          },
+          "prev": "c72fdf3997b7332bead5479c2ff86942405b109bc15df786ecefe73269a47f3e",
+          "hash": "4e466f8bbfe6e9d5f519bd4ac26ab9f9b78b8bbecb3788b251021456a06a33ef"
+        },
+        {
+          "seq": 4,
+          "at": "2026-10-13T07:43:01.000Z",
+          "type": "photo-added",
+          "data": {
+            "bag": "bag-1",
+            "kind": "bag",
+            "sha256": "f64551fcd6f07823cb87971cfb91446425da18286b3ab1ef935e0cbd7a69f68a",
+            "source": "camera",
+            "takenAt": "2026-10-13T07:43:00.000Z"
+          },
+          "prev": "4e466f8bbfe6e9d5f519bd4ac26ab9f9b78b8bbecb3788b251021456a06a33ef",
+          "hash": "0fa9c148738e00b4ccb00505db8d086ddcad1da9699c941abd578d57eb591733"
+        },
+        {
+          "seq": 5,
+          "at": "2026-10-13T07:44:01.000Z",
+          "type": "photo-added",
+          "data": {
+            "bag": "bag-1",
+            "kind": "tag",
+            "sha256": "3946ca64ff78d93ca61090a437cbb6b3d2ca0d488f5f9ccf3059608368b27693",
+            "source": "camera",
+            "takenAt": "2026-10-13T07:44:00.000Z"
+          },
+          "prev": "0fa9c148738e00b4ccb00505db8d086ddcad1da9699c941abd578d57eb591733",
+          "hash": "6cdf47e7ab9c06c38d5c281a8aef4cdf20345b75fac5b93d0813accf7c09b739"
+        },
+        {
+          "seq": 6,
+          "at": "2026-10-13T07:45:01.000Z",
+          "type": "photo-added",
+          "data": {
+            "bag": "bag-1",
+            "kind": "scale",
+            "sha256": "43bb00d0ce7790a53b91256b370c887b24791a5539a6fbfb70c5870e8c91ae5d",
+            "source": "camera",
+            "takenAt": "2026-10-13T07:45:00.000Z"
+          },
+          "prev": "6cdf47e7ab9c06c38d5c281a8aef4cdf20345b75fac5b93d0813accf7c09b739",
+          "hash": "dae8cdbd9be55d657c073364d675e0e590029fd003ead82c3d2dfeff6fa19599"
+        },
+        {
+          "seq": 7,
+          "at": "2026-10-13T07:46:00.000Z",
+          "type": "details",
+          "data": {
+            "bag": "bag-1",
+            "weightKg": 23.4,
+            "weightFrom": "photo"
+          },
+          "prev": "dae8cdbd9be55d657c073364d675e0e590029fd003ead82c3d2dfeff6fa19599",
+          "hash": "e01b8bd3a8d22efc831d099bfad128e34ed4006709cc577e8377ca2f83de4720"
+        },
+        {
+          "seq": 8,
+          "at": "2026-10-13T07:47:00.000Z",
+          "type": "details",
+          "data": {
+            "bag": "bag-1",
+            "marks": "  Yellow ribbon \"Zürich\" \\ tag\n ",
+            "closure": {
+              "kind": "zip-tie",
+              "number": "A123"
+            }
+          },
+          "prev": "e01b8bd3a8d22efc831d099bfad128e34ed4006709cc577e8377ca2f83de4720",
+          "hash": "20afd4127dec4ee409ef6bdd6710dfd7edeb01c7668775672c3251164c1d7970"
+        },
+        {
+          "seq": 9,
+          "at": "2026-10-13T07:48:01.000Z",
+          "type": "photo-added",
+          "data": {
+            "bag": "bag-2",
+            "kind": "bag",
+            "sha256": "ab71fc4c8a1c4d62b9202b36ee7c07dd398a0907a37037bd8c3959d6af573608",
+            "source": "file",
+            "takenAt": "2026-10-13T07:48:00.000Z"
+          },
+          "prev": "20afd4127dec4ee409ef6bdd6710dfd7edeb01c7668775672c3251164c1d7970",
+          "hash": "2340086e046fef1e814cf0865b4c02ce0b79243c59d635e4b8364a01d4b7b2eb"
+        },
+        {
+          "seq": 10,
+          "at": "2026-10-13T07:49:01.000Z",
+          "type": "photo-added",
+          "data": {
+            "bag": "bag-2",
+            "kind": "packed",
+            "sha256": "536c351ae15e5f5e3dc37bcc5dea8ab641e70fc0431a088a1d684aef2ebf3e5b",
+            "takenAt": "2026-10-13T07:49:00.000Z"
+          },
+          "prev": "2340086e046fef1e814cf0865b4c02ce0b79243c59d635e4b8364a01d4b7b2eb",
+          "hash": "82ef01f2379d1f67a6214b8075d3ec94b72754d808a1789b0d9beb04760b57cd"
+        },
+        {
+          "seq": 11,
+          "at": "2026-10-13T07:50:00.000Z",
+          "type": "photo-removed",
+          "data": {
+            "bag": "bag-2",
+            "kind": "packed",
+            "sha256": "536c351ae15e5f5e3dc37bcc5dea8ab641e70fc0431a088a1d684aef2ebf3e5b"
+          },
+          "prev": "82ef01f2379d1f67a6214b8075d3ec94b72754d808a1789b0d9beb04760b57cd",
+          "hash": "df1ea9719ea0e81d5528fe27acf74adc79e34b83777423c47430bde39618db50"
+        },
+        {
+          "seq": 12,
+          "at": "2026-10-13T07:51:01.000Z",
+          "type": "video-added",
+          "data": {
+            "bag": "bag-2",
+            "sha256": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe",
+            "source": "camera",
+            "takenAt": "2026-10-13T07:51:00.000Z",
+            "durationS": 12.3
+          },
+          "prev": "df1ea9719ea0e81d5528fe27acf74adc79e34b83777423c47430bde39618db50",
+          "hash": "7549728cd0fa8b4873171dcb36d0189b4db847b86a679c27ff0ecce92cfae8d6"
+        },
+        {
+          "seq": 13,
+          "at": "2026-10-13T07:52:01.000Z",
+          "type": "video-added",
+          "data": {
+            "bag": "bag-2",
+            "sha256": "fb04dcb6970e4c3d1873de51fd5a50d7bb46b3383113602665c350ec40b5f990",
+            "source": "file",
+            "takenAt": "2026-10-13T07:52:00.000Z",
+            "durationS": 10
+          },
+          "prev": "7549728cd0fa8b4873171dcb36d0189b4db847b86a679c27ff0ecce92cfae8d6",
+          "hash": "9c58310a1801ee7e277ea3202b576de8eeca8f44ffc5b9fd3d435424a5e6282d"
+        },
+        {
+          "seq": 14,
+          "at": "2026-10-13T07:53:00.000Z",
+          "type": "video-removed",
+          "data": {
+            "bag": "bag-2",
+            "sha256": "fb04dcb6970e4c3d1873de51fd5a50d7bb46b3383113602665c350ec40b5f990"
+          },
+          "prev": "9c58310a1801ee7e277ea3202b576de8eeca8f44ffc5b9fd3d435424a5e6282d",
+          "hash": "069892bb7940a0fe0dd606a185b4024708770f4fa05d3867587a4afa51a23297"
+        },
+        {
+          "seq": 15,
+          "at": "2026-10-13T07:54:00.000Z",
+          "type": "details",
+          "data": {
+            "bag": "bag-2",
+            "weightKg": 20,
+            "weightFrom": "typed",
+            "closure": {
+              "kind": "tape"
+            }
+          },
+          "prev": "069892bb7940a0fe0dd606a185b4024708770f4fa05d3867587a4afa51a23297",
+          "hash": "56d15cafd2cbf2a867edbdd4fb65971b8c703cab368725d48e63d8f562496c49"
+        },
+        {
+          "seq": 16,
+          "at": "2026-10-13T07:55:00.000Z",
+          "type": "details",
+          "data": {
+            "bag": "bag-1",
+            "tagNumber": "0220123456",
+            "tagFrom": "scan"
+          },
+          "prev": "56d15cafd2cbf2a867edbdd4fb65971b8c703cab368725d48e63d8f562496c49",
+          "hash": "37c220bc733725d45521f0e0ed5d5db3de4566b49d890931b776537804bfeb00"
+        },
+        {
+          "seq": 17,
+          "at": "2026-10-13T07:56:00.000Z",
+          "type": "sealed",
+          "data": {
+            "version": 1,
+            "sha256": "c800ba72a98acfb20c16746757522150f3d21769c8aaa2bcc6bf5cfbe1bc7e6a"
+          },
+          "prev": "37c220bc733725d45521f0e0ed5d5db3de4566b49d890931b776537804bfeb00",
+          "hash": "338c60800d78182e64ba0e3ea90ca3a2a9e84c26b82875a9ecaa21ec680942b9"
+        },
+        {
+          "seq": 18,
+          "at": "2026-10-13T07:59:00.000Z",
+          "type": "shared",
+          "data": {
+            "version": 1,
+            "via": "whatsapp"
+          },
+          "prev": "338c60800d78182e64ba0e3ea90ca3a2a9e84c26b82875a9ecaa21ec680942b9",
+          "hash": "6be6598a614a23c5405cf81d06a7591a02974c9c15ef6b1d5fda3d558f94972e"
+        },
+        {
+          "seq": 19,
+          "at": "2026-10-13T08:05:00.000Z",
+          "type": "unsealed",
+          "data": {
+            "version": 1
+          },
+          "prev": "6be6598a614a23c5405cf81d06a7591a02974c9c15ef6b1d5fda3d558f94972e",
+          "hash": "99010a706421cf8c6108201a0e57402c59731d94571f47cca3320f3e15514c84"
+        },
+        {
+          "seq": 20,
+          "at": "2026-10-13T08:06:00.000Z",
+          "type": "details",
+          "data": {
+            "bag": "bag-2",
+            "tagNumber": "0220654321",
+            "tagFrom": "typed"
+          },
+          "prev": "99010a706421cf8c6108201a0e57402c59731d94571f47cca3320f3e15514c84",
+          "hash": "00a508e9bf9c2cb1e448b63879470249a0dc70385346e7a30726a6f550298c5a"
+        },
+        {
+          "seq": 21,
+          "at": "2026-10-13T08:07:00.000Z",
+          "type": "details",
+          "data": {
+            "bag": "bag-2",
+            "weightKg": null,
+            "weightFrom": null
+          },
+          "prev": "00a508e9bf9c2cb1e448b63879470249a0dc70385346e7a30726a6f550298c5a",
+          "hash": "300227f8f1adf9e8e5cedaa536d6098ca64dfa62f59fd20c336a847fd3ce9b1c"
+        },
+        {
+          "seq": 22,
+          "at": "2026-10-13T08:08:00.000Z",
+          "type": "details",
+          "data": {
+            "bag": "bag-2",
+            "weightKg": 19.75,
+            "weightFrom": "typed"
+          },
+          "prev": "300227f8f1adf9e8e5cedaa536d6098ca64dfa62f59fd20c336a847fd3ce9b1c",
+          "hash": "11d241ad9f539d5a64e607d4772423ef1b563cfe6ab8776a82baac3317aa9ef4"
+        },
+        {
+          "seq": 23,
+          "at": "2026-10-13T08:09:00.000Z",
+          "type": "sealed",
+          "data": {
+            "version": 2,
+            "sha256": "b2991693492562011311ba2ce1b19016864fa25fcb747ee47c391e25bd1bfd7a"
+          },
+          "prev": "11d241ad9f539d5a64e607d4772423ef1b563cfe6ab8776a82baac3317aa9ef4",
+          "hash": "baa5ef6f182aca5412033eabafd6a565d098672aaf466efc475c3da5b6949c87"
+        },
+        {
+          "seq": 24,
+          "at": "2026-10-13T08:12:00.000Z",
+          "type": "shared",
+          "data": {
+            "version": 2,
+            "via": "email"
+          },
+          "prev": "baa5ef6f182aca5412033eabafd6a565d098672aaf466efc475c3da5b6949c87",
+          "hash": "b233f9dbe0f63a9640000a57bf3db878ac3baaead9ff1412583086193dfff778"
+        },
+        {
+          "seq": 25,
+          "at": "2026-10-13T22:10:01.000Z",
+          "type": "arrival",
+          "data": {
+            "outcome": "match",
+            "bag": "bag-1",
+            "scannedTag": "0220123456",
+            "weightKg": 23.1,
+            "closureIntact": true,
+            "photos": [
+              {
+                "kind": "closure",
+                "sha256": "f55ff16f66f43360266b95db6f8fec01d76031054306ae4a4b380598f6cfd114"
+              }
+            ]
+          },
+          "prev": "b233f9dbe0f63a9640000a57bf3db878ac3baaead9ff1412583086193dfff778",
+          "hash": "c8bfa9b402ebbb9d75839da7120edf4d16010cd8a213cc6a831e2aa5dafe969e"
+        },
+        {
+          "seq": 26,
+          "at": "2026-10-13T22:12:01.000Z",
+          "type": "arrival",
+          "data": {
+            "outcome": "tampered",
+            "bag": "bag-2",
+            "weightKg": 21,
+            "closureIntact": false
+          },
+          "prev": "c8bfa9b402ebbb9d75839da7120edf4d16010cd8a213cc6a831e2aa5dafe969e",
+          "hash": "2227911a8d6e23bceae0f962db00be5637e9a832f705ac3f85ff9965bd10beba"
+        },
+        {
+          "seq": 27,
+          "at": "2026-10-13T22:13:01.000Z",
+          "type": "arrival",
+          "data": {
+            "outcome": "not-yours",
+            "scannedTag": "0220999999"
+          },
+          "prev": "2227911a8d6e23bceae0f962db00be5637e9a832f705ac3f85ff9965bd10beba",
+          "hash": "cfcdf2198b5970a9259e2d5c466c8464043a19da7e4f73a6d953ccbcee79ae9f"
+        }
+      ],
+      "updatedAt": "2026-10-13T22:13:01.000Z",
+      "selected": [
+        "bag-1",
+        "bag-2"
+      ],
+      "desk": {
+        "desk": "42",
+        "location": {
+          "lat": -26.1392,
+          "lon": 28.246,
+          "accuracyM": 25,
+          "at": "2026-10-13T07:41:30.000Z"
+        }
+      }
+    },
+    "sealedAt": "2026-10-13T22:14:00.000Z",
+    "manifest": "{\"app\":\"lo-tag-guard\",\"arrivals\":[{\"at\":\"2026-10-13T22:10:00.000Z\",\"closureIntact\":true,\"luggageId\":\"bag-1\",\"outcome\":\"match\",\"photos\":[{\"kind\":\"closure\",\"sha256\":\"f55ff16f66f43360266b95db6f8fec01d76031054306ae4a4b380598f6cfd114\",\"takenAt\":\"2026-10-13T22:09:00.000Z\"}],\"scannedTag\":\"0220123456\",\"weightFrom\":\"typed\",\"weightKg\":23.1},{\"at\":\"2026-10-13T22:12:00.000Z\",\"closureIntact\":false,\"luggageId\":\"bag-2\",\"outcome\":\"tampered\",\"weightKg\":21},{\"at\":\"2026-10-13T22:13:00.000Z\",\"outcome\":\"not-yours\",\"scannedTag\":\"0220999999\"}],\"log\":{\"count\":27,\"head\":\"cfcdf2198b5970a9259e2d5c466c8464043a19da7e4f73a6d953ccbcee79ae9f\"},\"seal\":{\"sha256\":\"b2991693492562011311ba2ce1b19016864fa25fcb747ee47c391e25bd1bfd7a\",\"version\":2},\"sealedAt\":\"2026-10-13T22:14:00.000Z\",\"type\":\"arrival\",\"v\":2}",
+    "sha256": "cf689f1b8eed3e7f9ccb5cb95329ccae074ef41d8b12e0d7e4cc934a93b8411c"
+  },
+  "other": {
+    "tripId": "trip-2",
+    "bags": [
+      {
+        "luggageId": "bag-9",
+        "photos": [],
+        "tagNumber": "0220111111",
+        "weightKg": 18
+      }
+    ],
+    "seals": [],
+    "arrivals": [],
+    "events": [
+      {
+        "seq": 1,
+        "at": "2026-10-13T07:30:00.000Z",
+        "type": "details",
+        "data": {
+          "bag": "bag-9",
+          "tagNumber": "0220111111",
+          "weightKg": 18
+        },
+        "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "2a3b9e4e30b469869d1b79a808c618776a7e85244cc10b662c9317f34f15f986"
+      }
+    ],
+    "updatedAt": "2026-10-13T07:30:00.000Z"
+  }
+}

@@ -1,0 +1,17 @@
+# Starts the app as on a new phone: no records, no keys in the Keychain,
+# and no permission asked yet, so the flows answer the system's prompts.
+appId: com.arsslensoft.bagtrail
+---
+# A prompt left by a flow that failed stays above the app. It is dismissed
+# before the launch, which forgets the answer.
+- tapOn:
+    text: "Don’t Allow|Don't allow"
+    optional: true
+- launchApp:
+    clearState: true
+    clearKeychain: true
+    permissions:
+      all: unset
+- extendedWaitUntil:
+    visible: Trips
+    timeout: 30000

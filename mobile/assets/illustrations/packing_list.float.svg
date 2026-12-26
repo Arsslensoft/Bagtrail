@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+  <circle cx="186" cy="56" r="9" fill="#8B6CFF"/>
+  <polyline points="182.2 56.2 185.1 59.1 190 53.3" fill="none" stroke="#FAF8FF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="214" cy="84" r="6" fill="#5B3FD9"/>
+  <polyline points="211.5 84.1 213.4 86 216.6 82.2" fill="none" stroke="#FAF8FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M60 71Q60.8 75.2 65 76Q60.8 76.8 60 81Q59.2 76.8 55 76Q59.2 75.2 60 71Z" fill="#8B6CFF"/>
+  <path d="M284 100.4Q284.6 103.4 287.6 104Q284.6 104.6 284 107.6Q283.4 104.6 280.4 104Q283.4 103.4 284 100.4Z" fill="#8B6CFF" opacity="0.8"/>
+  <circle cx="150" cy="40" r="2.2" fill="#8B6CFF" opacity="0.5"/>
+</svg>

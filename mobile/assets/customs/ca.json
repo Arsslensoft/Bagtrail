@@ -1,0 +1,553 @@
+{
+  "id": "ca",
+  "name": "Canada",
+  "countries": [
+    "CA"
+  ],
+  "freeMovementFrom": [],
+  "currency": "CAD",
+  "agencies": {
+    "*": {
+      "name": "Canada Border Services Agency (CBSA)",
+      "url": "https://www.cbsa-asfc.gc.ca/"
+    }
+  },
+  "sources": [
+    {
+      "id": "tgc-exemptions",
+      "title": "Government of Canada: Personal exemptions mini guide, modified 3 Sep 2026",
+      "url": "https://travel.gc.ca/returning/customs/personal-exemptions",
+      "language": "en"
+    },
+    {
+      "id": "cbsa-declare",
+      "title": "CBSA: I Declare: A guide for residents returning to Canada, modified 25 Nov 2025",
+      "url": "https://www.cbsa-asfc.gc.ca/travel-voyage/declare-eng.html",
+      "language": "en"
+    },
+    {
+      "id": "cbsa-visitors",
+      "title": "CBSA: What visitors can bring into Canada, modified 2 Apr 2025",
+      "url": "https://www.cbsa-asfc.gc.ca/travel-voyage/bring-apporter-eng.html",
+      "language": "en"
+    },
+    {
+      "id": "sor-87-720",
+      "title": "Non-residents' Temporary Importation of Baggage and Conveyances Regulations (SOR/87-720), section 4, current to 21 Sep 2026",
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-87-720/page-1.html",
+      "language": "en"
+    },
+    {
+      "id": "excise-act-2001",
+      "title": "Excise Act, 2001, section 2 definitions (cigar includes cigarillo), current to 21 Sep 2026",
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/E-14.1/page-1.html",
+      "language": "en"
+    },
+    {
+      "id": "cfia-food",
+      "title": "CFIA: Bringing food into Canada for personal use, modified 26 May 2026",
+      "url": "https://inspection.canada.ca/en/food-safety-consumers/bring-food-personal-use",
+      "language": "en"
+    },
+    {
+      "id": "cbsa-cannabis",
+      "title": "CBSA: Cannabis at the border, modified 26 Mar 2021",
+      "url": "https://www.cbsa-asfc.gc.ca/travel-voyage/cannabis-eng.html",
+      "language": "en"
+    },
+    {
+      "id": "cbsa-cash",
+      "title": "CBSA: Travelling with CAN$10,000 or more? Declare it, modified 29 May 2026",
+      "url": "https://www.cbsa-asfc.gc.ca/travel-voyage/ttd-vdd-eng.html",
+      "language": "en"
+    },
+    {
+      "id": "hc-health-products",
+      "title": "Health Canada: Bringing health products into Canada for personal use (GUI-0116), page dated 13 Jul 2026",
+      "url": "https://www.canada.ca/en/health-canada/services/drugs-health-products/compliance-enforcement/importation-exportation/personal-use-health-products-guidance/document.html",
+      "language": "en"
+    },
+    {
+      "id": "cbsa-us-tariffs",
+      "title": "CBSA: Canadian tariffs on certain US goods: How they apply at the border, modified 8 Sep 2026",
+      "url": "https://www.cbsa-asfc.gc.ca/travel-voyage/tariffs-tarifs/index-eng.html",
+      "language": "en"
+    }
+  ],
+  "variants": [
+    {
+      "when": {
+        "traveller": "resident",
+        "minHoursAway": 48
+      },
+      "goods": {
+        "amount": 800,
+        "currency": "CAD",
+        "source": "tgc-exemptions",
+        "quote": "You can claim goods worth up to CAN$800 without paying any duty and taxes."
+      },
+      "alcohol": {
+        "minAge": 18,
+        "groups": [
+          {
+            "label": "Wine, or other alcoholic beverages, or beer (one allowance)",
+            "alternatives": [
+              {
+                "label": "wine",
+                "types": [
+                  "wine",
+                  "sparkling_wine"
+                ],
+                "litres": 1.5
+              },
+              {
+                "label": "beer or ale",
+                "types": [
+                  "beer"
+                ],
+                "litres": 8.5
+              },
+              {
+                "label": "any alcoholic beverages",
+                "types": [
+                  "beer",
+                  "wine",
+                  "sparkling_wine",
+                  "fortified_wine",
+                  "spirits",
+                  "cider",
+                  "other_alcohol"
+                ],
+                "litres": 1.14
+              }
+            ],
+            "source": "tgc-exemptions",
+            "quote": "You can bring back up to 1.5 litres of wine or 1.14 litres of alcoholic beverages or up to 8.5 litres of beer.",
+            "exclusive": true
+          }
+        ]
+      },
+      "tobacco": {
+        "minAge": 18,
+        "groups": [
+          {
+            "label": "Cigarettes",
+            "alternatives": [
+              {
+                "types": [
+                  "cigarettes"
+                ],
+                "count": 200
+              }
+            ],
+            "source": "tgc-exemptions",
+            "quote": "You can bring back 200 cigarettes, 50 cigars, 200 grams of manufactured tobacco and 200 tobacco sticks."
+          },
+          {
+            "label": "Cigars (cigarillos are cigars under the Excise Act, 2001)",
+            "alternatives": [
+              {
+                "types": [
+                  "cigars",
+                  "cigarillos"
+                ],
+                "count": 50
+              }
+            ],
+            "source": "tgc-exemptions",
+            "quote": "You can bring back 200 cigarettes, 50 cigars, 200 grams of manufactured tobacco and 200 tobacco sticks."
+          },
+          {
+            "label": "Manufactured tobacco",
+            "alternatives": [
+              {
+                "types": [
+                  "smoking_tobacco"
+                ],
+                "grams": 200
+              }
+            ],
+            "source": "tgc-exemptions",
+            "quote": "You can bring back 200 cigarettes, 50 cigars, 200 grams of manufactured tobacco and 200 tobacco sticks."
+          },
+          {
+            "label": "Vaping products (stamped), liquid",
+            "alternatives": [
+              {
+                "types": [
+                  "e_liquid"
+                ],
+                "millilitres": 120
+              }
+            ],
+            "source": "cbsa-declare",
+            "quote": "Maximum of 120 milliliters (liquid) or 120 grams (solid) within any combination of not more than 12 vaping devices and immediate containers"
+          }
+        ]
+      }
+    },
+    {
+      "when": {
+        "traveller": "resident",
+        "minHoursAway": 24
+      },
+      "goods": {
+        "amount": 200,
+        "currency": "CAD",
+        "source": "tgc-exemptions",
+        "quote": "You can claim goods of up to CAN$200 without paying any duty and taxes."
+      },
+      "alcohol": {
+        "minAge": 18,
+        "groups": [
+          {
+            "label": "No alcohol in the 24-hour exemption",
+            "alternatives": [
+              {
+                "types": [
+                  "beer",
+                  "wine",
+                  "sparkling_wine",
+                  "fortified_wine",
+                  "spirits",
+                  "cider",
+                  "other_alcohol"
+                ],
+                "litres": 0
+              }
+            ],
+            "source": "cbsa-declare",
+            "quote": "Tobacco products and alcoholic beverages are not included in this exemption."
+          }
+        ]
+      },
+      "tobacco": {
+        "minAge": 18,
+        "groups": [
+          {
+            "label": "No tobacco in the 24-hour exemption",
+            "alternatives": [
+              {
+                "types": [
+                  "cigarettes",
+                  "cigarillos",
+                  "cigars",
+                  "heated_tobacco"
+                ],
+                "count": 0
+              },
+              {
+                "types": [
+                  "smoking_tobacco"
+                ],
+                "grams": 0
+              }
+            ],
+            "source": "cbsa-declare",
+            "quote": "Tobacco products and alcoholic beverages are not included in this exemption."
+          }
+        ]
+      }
+    },
+    {
+      "when": {
+        "traveller": "resident"
+      },
+      "goods": {
+        "amount": 0,
+        "currency": "CAD",
+        "source": "cbsa-declare",
+        "quote": "Personal exemptions do not apply to same-day cross-border shoppers."
+      },
+      "alcohol": {
+        "minAge": 18,
+        "groups": [
+          {
+            "label": "No exemption after less than 24 hours away",
+            "alternatives": [
+              {
+                "types": [
+                  "beer",
+                  "wine",
+                  "sparkling_wine",
+                  "fortified_wine",
+                  "spirits",
+                  "cider",
+                  "other_alcohol"
+                ],
+                "litres": 0
+              }
+            ],
+            "source": "tgc-exemptions",
+            "quote": "There are no personal exemptions for cross-border shoppers."
+          }
+        ]
+      },
+      "tobacco": {
+        "minAge": 18,
+        "groups": [
+          {
+            "label": "No exemption after less than 24 hours away",
+            "alternatives": [
+              {
+                "types": [
+                  "cigarettes",
+                  "cigarillos",
+                  "cigars",
+                  "heated_tobacco"
+                ],
+                "count": 0
+              },
+              {
+                "types": [
+                  "smoking_tobacco"
+                ],
+                "grams": 0
+              },
+              {
+                "types": [
+                  "e_liquid"
+                ],
+                "millilitres": 0
+              }
+            ],
+            "source": "tgc-exemptions",
+            "quote": "There are no personal exemptions for cross-border shoppers."
+          }
+        ]
+      }
+    },
+    {
+      "when": {
+        "traveller": "visitor"
+      },
+      "alcohol": {
+        "minAge": 18,
+        "groups": [
+          {
+            "label": "Wine, or spirits (or wine and spirits), or beer (one allowance)",
+            "alternatives": [
+              {
+                "label": "wine",
+                "types": [
+                  "wine",
+                  "sparkling_wine"
+                ],
+                "litres": 1.5
+              },
+              {
+                "label": "beer or ale",
+                "types": [
+                  "beer"
+                ],
+                "litres": 8.5
+              },
+              {
+                "label": "spirits, or wine and spirits together",
+                "types": [
+                  "wine",
+                  "sparkling_wine",
+                  "fortified_wine",
+                  "spirits",
+                  "cider",
+                  "other_alcohol"
+                ],
+                "litres": 1.14
+              }
+            ],
+            "source": "sor-87-720",
+            "quote": "1.5 L of wine, or 1.14 L of spirits, or 1.14 L of wine and spirits, or 8.5 L of beer or ale",
+            "exclusive": true
+          }
+        ]
+      },
+      "tobacco": {
+        "minAge": 18,
+        "groups": [
+          {
+            "label": "Cigarettes",
+            "alternatives": [
+              {
+                "types": [
+                  "cigarettes"
+                ],
+                "count": 200
+              }
+            ],
+            "source": "sor-87-720",
+            "quote": "200 cigarettes, 50 cigars, 200 g of manufactured tobacco and 200 tobacco sticks"
+          },
+          {
+            "label": "Cigars (cigarillos are cigars under the Excise Act, 2001)",
+            "alternatives": [
+              {
+                "types": [
+                  "cigars",
+                  "cigarillos"
+                ],
+                "count": 50
+              }
+            ],
+            "source": "sor-87-720",
+            "quote": "200 cigarettes, 50 cigars, 200 g of manufactured tobacco and 200 tobacco sticks"
+          },
+          {
+            "label": "Manufactured tobacco",
+            "alternatives": [
+              {
+                "types": [
+                  "smoking_tobacco"
+                ],
+                "grams": 200
+              }
+            ],
+            "source": "sor-87-720",
+            "quote": "200 cigarettes, 50 cigars, 200 g of manufactured tobacco and 200 tobacco sticks"
+          },
+          {
+            "label": "Vaping substance, liquid",
+            "alternatives": [
+              {
+                "types": [
+                  "e_liquid"
+                ],
+                "millilitres": 120
+              }
+            ],
+            "source": "sor-87-720",
+            "quote": "120 millilitres of vaping substance in liquid form, or 120 grams of vaping substance in solid form, within any combination of not more than twelve vaping devices and immediate containers"
+          }
+        ]
+      }
+    }
+  ],
+  "restrictions": [
+    {
+      "topic": "biosecurity",
+      "text": "Declare all food, plant and animal products (and pets) when you arrive. If you do not, officers may seize them and you may have to pay a penalty of up to CAD 1,300.",
+      "source": "cbsa-visitors",
+      "title": "Declare all food, plant and animal products",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "food",
+          "plant"
+        ]
+      }
+    },
+    {
+      "topic": "biosecurity",
+      "text": "From countries other than the United States, fresh, dried and cured meats (such as hams and sausages) are not permitted; only cooked, shelf-stable meat in a sealed container may come in, and only in your baggage.",
+      "source": "cfia-food",
+      "title": "Most meat is not allowed in",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "meat"
+        ],
+        "notFrom": [
+          "US"
+        ]
+      }
+    },
+    {
+      "topic": "prohibited",
+      "text": "Taking cannabis across the border in any form, including oils with THC or CBD, is a serious criminal offence without a Health Canada permit, whatever the amount, even with a medical document and even though cannabis is legal in Canada. Declare any cannabis you have.",
+      "source": "cbsa-cannabis",
+      "title": "Cannabis and CBD cannot cross the border",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "cannabis"
+        ]
+      }
+    },
+    {
+      "topic": "cash",
+      "text": "Declare cash or monetary instruments worth CAD 10,000 or more, in any mix of currencies, when entering or leaving Canada. Carrying it is legal; not declaring it can lead to seizure.",
+      "source": "cbsa-cash",
+      "title": "Declare cash of CAD 10,000 or more",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "cash"
+        ]
+      }
+    },
+    {
+      "topic": "medicine",
+      "text": "Bring no more than a 90-day supply or a single course of treatment, whichever is less, in the original retail package or with the original label attached. Medicines that contain controlled substances have extra rules.",
+      "source": "hc-health-products",
+      "title": "Bring 90 days of medicine at most, in its packaging",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "medicine"
+        ]
+      }
+    },
+    {
+      "topic": "tobacco",
+      "text": "To be duty-free, cigarettes, manufactured tobacco, tobacco sticks and vaping products must carry the 'duty paid Canada droit acquitté' stamp; unstamped products pay a special duty. Without the stamp you may import at most five units (one unit is, for example, 200 cigarettes or 50 cigars).",
+      "source": "cbsa-declare",
+      "title": "Tobacco needs a Canadian duty stamp to be duty-free",
+      "severity": "medium",
+      "when": {
+        "traits": [
+          "cigarettes",
+          "cigarillos",
+          "cigars",
+          "smoking_tobacco",
+          "heated_tobacco",
+          "vape"
+        ]
+      }
+    },
+    {
+      "topic": "alcohol",
+      "text": "Alcohol above the exemption pays duty, taxes and provincial or territorial levies, and the quantity must stay within the limit set by the liquor authority of the province where you enter.",
+      "source": "cbsa-declare",
+      "title": "Alcohol over the exemption pays duty",
+      "severity": "medium",
+      "when": {
+        "over": [
+          "alcohol"
+        ]
+      }
+    },
+    {
+      "topic": "other",
+      "text": "Since 8 September 2026 Canada charges counter tariffs of 15%, 25% or 50% on certain goods made in the US. Residents pay them on goods above their exemption, and visitors on goods that will stay in Canada. The tariff depends on where the goods were made, not where they were bought.",
+      "source": "cbsa-us-tariffs",
+      "title": "Goods made in the US may pay a counter tariff",
+      "severity": "low",
+      "when": {
+        "over": [
+          "goods"
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "Minimum age for alcohol is 18 when entering in Alberta, Manitoba or Quebec and 19 in every other province and territory (cbsa-declare, cbsa-visitors). minAge is set to 18; use 19 for arrivals outside those three provinces. Tobacco and vaping: 18 everywhere.",
+    "The hours away are counted from the time you left: a 24-hour absence means leaving at 19:00 Friday and returning no earlier than 19:00 Saturday (cbsa-declare).",
+    "After 7 days or more away the exemption is still CAD 800; the only difference is that goods other than alcohol and tobacco may follow later. Exemptions cannot be combined with each other or with another person's, or transferred (cbsa-declare).",
+    "24-hour exemption: if the goods are worth more than CAD 200, the exemption is lost and duty and taxes apply to everything (cbsa-declare).",
+    "After 48 hours or more, goods up to CAD 300 above the exemption get a 7% duty rate (not alcohol or tobacco); GST/HST still apply (cbsa-declare).",
+    "Alcohol is one allowance you choose from: 1.5 L of wine, or 8.5 L of beer, or 1.14 L of other alcoholic beverages (for visitors, 1.14 L of spirits or of wine and spirits together). The check uses whichever single option covers everything you carry, so a mix only fits the 1.14 L option. Alcoholic beverages means products over 0.5% ABV; beer coolers count as beer and wine coolers as wine (cbsa-declare).",
+    "The 200 tobacco sticks allowance (a separate amount, allowed together with the others) has no matching item type and is not modelled. The vaping allowance is also limited to no more than 12 vaping devices and containers in total, and 120 g if the substance is solid.",
+    "Visitors: gifts are free of duty and taxes if each one is worth under CAD 60, and alcohol, tobacco, vaping products and advertising matter cannot be gifts; above CAD 60 duty and taxes apply to the excess (cbsa-visitors). Visitors' own personal goods are free if declared and taken home. There is no general value allowance for visitors, so the visitor variant has no goods limit.",
+    "Visitors: CBSA says 'Be prepared to pay duties and taxes on any quantity of alcohol, tobacco and vaping products you declare', and amounts over the limits may need a provincial or territorial permit (cbsa-visitors). The visitor quantities are maximums for baggage, not a promise of duty-free entry.",
+    "Global Affairs Canada sets extra quantity or value limits on certain foods; above them duty is 150% to 300% unless you hold an import permit (cbsa-declare).",
+    "Residents who spend six months or less abroad keep the resident exemptions (cbsa-declare)."
+  ],
+  "gaps": [
+    "Visitor duty status: the CBSA visitor page (modified 2 Apr 2025) and SOR/87-720 give quantity limits but do not say these amounts are free of duty and tax; the page warns that duties and taxes could apply. No official page found says a visitor's alcohol or tobacco is duty-free.",
+    "Vaping in the 24-hour exemption: CBSA says only that 'Tobacco products and alcoholic beverages are not included'; whether vaping products are excluded is not stated, so e_liquid is not modelled in that variant.",
+    "The resident vaping allowance (120 ml) is on the CBSA I Declare page (25 Nov 2025) but not on the travel.gc.ca mini guide (3 Sep 2026); the regulation for residents was not checked.",
+    "Heated tobacco: no Canadian limit for heated tobacco units was found. The Excise Act's 'tobacco stick' is a roll that 'requires further preparation to be consumed', which may not cover heated sticks, so heated_tobacco is modelled only where every tobacco product is excluded (the 0 limits).",
+    "Which alcohol types count as 'wine' was not confirmed for fortified wine, cider or liqueurs; they are put in the stricter 1.14 L alternative.",
+    "No change to the CAD 200 or 800 amounts or to the alcohol and tobacco quantities in 2025 or 2026 was found. The counter tariffs on US goods (from 8 Sep 2026) are new but do not change the exemptions."
+  ],
+  "verifiedAt": "2026-10-13"
+}

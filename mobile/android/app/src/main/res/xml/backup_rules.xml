@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older. The app lock's device key and wrong-PIN count,
+     and tag guard's signing key (flutter_secure_storage), are encrypted with
+     a Keystore key that never leaves the phone, so a restored copy could
+     never be read: a restored phone makes new ones. flutter_secure_storage 11
+     keeps the wrapped key in FlutterSecureKeyStorage.xml and its settings in
+     a second, namespaced configuration file, so both are left out too.
+     Photos and videos are left out too: Auto Backup stops backing up an
+     app whose data passes 25 MB, and they would soon pass it. The records
+     stay in, so trips, bags and items come back. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="FlutterSecureStorage.xml" />
+    <exclude domain="sharedpref" path="FlutterSecureKeyStorage.xml" />
+    <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration.xml" />
+    <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration:FlutterSecureStorage.xml" />
+    <exclude domain="file" path="item-photos/" />
+    <exclude domain="file" path="claim-pack/" />
+    <exclude domain="file" path="tag-guard/" />
+    <exclude domain="file" path="tag-guard-video/" />
+</full-backup-content>

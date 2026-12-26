@@ -1,0 +1,34 @@
+appId: com.arsslensoft.bagtrail
+name: Trips and bags stay on the phone until deleted
+---
+- runFlow: ../subflows/start_clean.yaml
+- assertVisible: "(?s)No trips yet.*"
+
+# A trip needs a name.
+- tapOn: Create trip
+- tapOn: Create
+- assertVisible: Name is required
+- tapOn: Cancel
+- assertVisible: "(?s)No trips yet.*"
+
+- runFlow: ../subflows/create_trip.yaml
+- tapOn: "(?s)Go back.*"
+- assertVisible: "Lisbon in spring, YUL to LIS, 1 bag"
+- assertVisible: "1 upcoming · 1 bag · 0 items"
+
+# The app starts again and reads the trip back from its files.
+- stopApp
+- launchApp
+- tapOn: "Lisbon in spring, YUL to LIS, 1 bag"
+- assertVisible: "Blue carry-on, 0 items, 0 products, No tag yet"
+
+- tapOn: "(?s)Delete.*"
+- assertVisible: Delete trip\?
+- tapOn:
+    text: Delete
+    below: Delete trip\?
+- assertVisible: "(?s)No trips yet.*"
+
+- stopApp
+- launchApp
+- assertVisible: "(?s)No trips yet.*"

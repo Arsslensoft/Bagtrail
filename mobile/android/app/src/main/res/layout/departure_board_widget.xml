@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The departure board widget (DepartureBoardWidget.kt), after the iOS medium size. Geist Mono can't be used in RemoteViews before Android 12, so the tiles use the system monospace font. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/board_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/board_background"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/board_eyebrow" android:letterSpacing="0.1" android:textStyle="bold" android:textSize="10sp" android:textColor="@color/board_text3" />
+
+    <LinearLayout android:id="@+id/board_route" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal" android:gravity="center_vertical">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="start">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+            <TextView android:id="@+id/board_from_1" android:layout_width="22dp" android:layout_height="30dp" android:layout_marginEnd="3dp" android:background="@drawable/board_tile" android:gravity="center" android:fontFamily="monospace" android:textStyle="bold" android:textSize="16sp" android:textColor="@color/board_text" />
+            <TextView android:id="@+id/board_from_2" android:layout_width="22dp" android:layout_height="30dp" android:layout_marginEnd="3dp" android:background="@drawable/board_tile" android:gravity="center" android:fontFamily="monospace" android:textStyle="bold" android:textSize="16sp" android:textColor="@color/board_text" />
+            <TextView android:id="@+id/board_from_3" android:layout_width="22dp" android:layout_height="30dp" android:layout_marginEnd="3dp" android:background="@drawable/board_tile" android:gravity="center" android:fontFamily="monospace" android:textStyle="bold" android:textSize="16sp" android:textColor="@color/board_text" />
+            </LinearLayout>
+            <TextView android:id="@+id/board_from_city" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:maxLines="1" android:ellipsize="end" android:textSize="12sp" android:textColor="@color/board_text2" />
+        </LinearLayout>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="✈" android:textSize="16sp" android:textColor="@color/board_accent" />
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="end">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+            <TextView android:id="@+id/board_to_1" android:layout_width="22dp" android:layout_height="30dp" android:layout_marginEnd="3dp" android:background="@drawable/board_tile" android:gravity="center" android:fontFamily="monospace" android:textStyle="bold" android:textSize="16sp" android:textColor="@color/board_text" />
+            <TextView android:id="@+id/board_to_2" android:layout_width="22dp" android:layout_height="30dp" android:layout_marginEnd="3dp" android:background="@drawable/board_tile" android:gravity="center" android:fontFamily="monospace" android:textStyle="bold" android:textSize="16sp" android:textColor="@color/board_text" />
+            <TextView android:id="@+id/board_to_3" android:layout_width="22dp" android:layout_height="30dp" android:layout_marginEnd="3dp" android:background="@drawable/board_tile" android:gravity="center" android:fontFamily="monospace" android:textStyle="bold" android:textSize="16sp" android:textColor="@color/board_text" />
+            </LinearLayout>
+            <TextView android:id="@+id/board_to_city" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:maxLines="1" android:ellipsize="end" android:textSize="12sp" android:textColor="@color/board_text2" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+
+    <TextView android:id="@+id/board_headline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:textStyle="bold" android:textSize="12sp" android:textColor="@color/board_text2" />
+    <Chronometer android:id="@+id/board_countdown" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="monospace" android:textStyle="bold" android:textSize="22sp" android:textColor="@color/board_accent" />
+    <TextView android:id="@+id/board_when" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" android:maxLines="1" android:fontFamily="monospace" android:textStyle="bold" android:textSize="20sp" android:textColor="@color/board_accent" />
+    <TextView android:id="@+id/board_details" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:maxLines="1" android:ellipsize="end" android:fontFamily="monospace" android:textSize="11sp" android:textColor="@color/board_text3" />
+</LinearLayout>

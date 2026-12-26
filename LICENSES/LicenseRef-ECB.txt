@@ -1,0 +1,5 @@
+The euro foreign exchange reference rates of the European Central Bank may be reused free of charge, with the
+source named: https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/
+
+mobile/assets/rates.json holds one day's rates, made by mobile/tool/rates.py. The rates are for information
+only.

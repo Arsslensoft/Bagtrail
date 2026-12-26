@@ -1,0 +1,4 @@
+// The app's version and build number (FLUTTER_BUILD_NAME and NUMBER),
+// without the Pods settings Runner's xcconfigs bring: the extension links
+// no pods.
+#include "../Flutter/Generated.xcconfig"

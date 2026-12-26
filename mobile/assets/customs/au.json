@@ -1,0 +1,270 @@
+{
+  "id": "au",
+  "name": "Australia",
+  "countries": [
+    "AU"
+  ],
+  "freeMovementFrom": [],
+  "currency": "AUD",
+  "agencies": {
+    "*": {
+      "name": "Australian Border Force (ABF)",
+      "url": "https://www.abf.gov.au/"
+    }
+  },
+  "sources": [
+    {
+      "id": "abf-duty-free",
+      "title": "Duty free (Australian Border Force)",
+      "url": "https://www.abf.gov.au/entering-and-leaving-australia/duty-free",
+      "language": "en"
+    },
+    {
+      "id": "abf-tobacco",
+      "title": "Prohibited goods: Tobacco (Australian Border Force)",
+      "url": "https://www.abf.gov.au/importing-exporting-and-manufacturing/prohibited-goods/tobacco",
+      "language": "en"
+    },
+    {
+      "id": "abf-vapes",
+      "title": "Vaping goods and nicotine pouches (Australian Border Force)",
+      "url": "https://www.abf.gov.au/importing-exporting-and-manufacturing/prohibited-goods/tobacco/nicotine-electronic-cigarettes-vapes",
+      "language": "en"
+    },
+    {
+      "id": "abf-food",
+      "title": "Can you bring it in? Food (Australian Border Force)",
+      "url": "https://www.abf.gov.au/entering-and-leaving-australia/can-you-bring-it-in/categories/food",
+      "language": "en"
+    },
+    {
+      "id": "abf-declare",
+      "title": "Can you bring it in? Declare it (Australian Border Force)",
+      "url": "https://www.abf.gov.au/entering-and-leaving-australia/can-you-bring-it-in/declare-it",
+      "language": "en"
+    },
+    {
+      "id": "abf-currency",
+      "title": "Importing precious metals, coins, jewellery and currency (Australian Border Force)",
+      "url": "https://www.abf.gov.au/importing-exporting-and-manufacturing/importing/how-to-import/types-of-imports/importing-precious-metals-coins-jewellery-currency",
+      "language": "en"
+    },
+    {
+      "id": "tga-entering",
+      "title": "Travelling with medicines and medical devices: Entering Australia (Therapeutic Goods Administration)",
+      "url": "https://www.tga.gov.au/resources/consumer-information-and-resources/travelling-medicines-and-medical-devices/entering-australia",
+      "language": "en"
+    },
+    {
+      "id": "tga-vapes",
+      "title": "Vapes: information for individuals and patients (Therapeutic Goods Administration)",
+      "url": "https://www.tga.gov.au/products/unapproved-therapeutic-goods/therapeutic-vaping-goods/vaping-hub/vapes-information-individuals-and-patients",
+      "language": "en"
+    }
+  ],
+  "variants": [
+    {
+      "when": {
+        "traveller": "any"
+      },
+      "goods": {
+        "amount": 900,
+        "currency": "AUD",
+        "source": "abf-duty-free",
+        "quote": "If you are aged 18 years or over, you can bring up to AUD900 worth of general goods into Australia duty free."
+      },
+      "alcohol": {
+        "minAge": 18,
+        "groups": [
+          {
+            "label": "Alcoholic beverages, 2.25 litres in total",
+            "alternatives": [
+              {
+                "label": "any alcoholic beverage",
+                "types": [
+                  "beer",
+                  "wine",
+                  "sparkling_wine",
+                  "fortified_wine",
+                  "spirits",
+                  "cider",
+                  "other_alcohol"
+                ],
+                "litres": 2.25
+              }
+            ],
+            "source": "abf-duty-free",
+            "quote": "If you are aged 18 years or over, you can bring 2.25 litres of alcoholic beverages duty free into Australia with you."
+          }
+        ]
+      },
+      "tobacco": {
+        "minAge": 18,
+        "groups": [
+          {
+            "label": "Tobacco: one unopened packet of up to 25 cigarettes or 25 g of other tobacco (plus one open packet of cigarettes)",
+            "alternatives": [
+              {
+                "label": "cigarettes (unopened packet)",
+                "types": [
+                  "cigarettes"
+                ],
+                "count": 25
+              },
+              {
+                "label": "other tobacco products, by weight",
+                "types": [
+                  "cigars",
+                  "cigarillos",
+                  "smoking_tobacco"
+                ],
+                "grams": 25
+              }
+            ],
+            "source": "abf-tobacco",
+            "quote": "one unopen packet of up to 25 cigarettes or 25 grams of other tobacco products and one open packet of cigarettes."
+          },
+          {
+            "label": "Nicotine vape liquid: traveller's exemption limit of 200 mL (a legal import limit, not a duty allowance)",
+            "alternatives": [
+              {
+                "label": "vape liquid",
+                "types": [
+                  "e_liquid"
+                ],
+                "millilitres": 200
+              }
+            ],
+            "source": "tga-vapes",
+            "quote": "200 mL of vape substance in liquid form."
+          }
+        ]
+      }
+    }
+  ],
+  "restrictions": [
+    {
+      "topic": "biosecurity",
+      "text": "Declare all food you bring, even small amounts and cooking ingredients, as well as plant material and animal items. Some items are allowed, some need a permit and some are refused.",
+      "source": "abf-food",
+      "title": "Declare all food, plant and animal items",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "food",
+          "plant",
+          "wood",
+          "betel",
+          "med_herbal"
+        ]
+      }
+    },
+    {
+      "topic": "biosecurity",
+      "text": "A false or missing biosecurity declaration can lead to an infringement notice, civil penalties, prosecution and visa cancellation. You are not penalised under the Biosecurity Act if you declare everything, even goods that are not allowed in, and you can drop them in the terminal bins before screening.",
+      "source": "abf-declare",
+      "title": "Declaring everything keeps you from a fine",
+      "severity": "medium",
+      "when": {
+        "traits": [
+          "food",
+          "plant",
+          "wood"
+        ]
+      }
+    },
+    {
+      "topic": "medicine",
+      "text": "Under the traveller's exemption you may bring medicines for yourself or an immediate family member travelling with you: no more than 3 months' supply, in original packaging, with the prescription or a doctor's letter for prescription medicines. Never bring medicines for anyone else.",
+      "source": "tga-entering",
+      "title": "Carry your prescription, for 3 months at most",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "medicine"
+        ]
+      }
+    },
+    {
+      "topic": "tobacco",
+      "text": "Vapes are allowed only under the traveller's exemption, for treating yourself or someone in your care on the same flight: at most 2 vapes, 20 accessories (cartridges, capsules or pods) and 200 mL of vape liquid. Vapes cannot be ordered from overseas, even with a prescription.",
+      "source": "tga-vapes",
+      "title": "Vapes are allowed only for your own treatment",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "vape"
+        ]
+      }
+    },
+    {
+      "topic": "prohibited",
+      "text": "From 24 July 2026, travellers cannot bring nicotine pouches into Australia.",
+      "source": "abf-vapes",
+      "title": "Nicotine pouches are banned",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "nicotine_pouch"
+        ]
+      }
+    },
+    {
+      "topic": "tobacco",
+      "text": "Travellers under 18 cannot bring any tobacco. If you exceed the tobacco allowance you pay duty on all of your tobacco, not just the excess, and undeclared excess tobacco can lead to prosecution or visa cancellation.",
+      "source": "abf-tobacco",
+      "title": "Over the tobacco limit, you pay duty on all of it",
+      "severity": "high",
+      "when": {
+        "over": [
+          "tobacco"
+        ]
+      }
+    },
+    {
+      "topic": "other",
+      "text": "If you exceed any duty-free limit, duty and tax apply to all items of that type (general goods, alcohol or tobacco), not just the amount over the limit. Declare the excess and keep proof of purchase.",
+      "source": "abf-duty-free",
+      "title": "Over a limit, duty applies to everything of that type",
+      "severity": "medium",
+      "when": {
+        "over": [
+          "goods",
+          "alcohol"
+        ]
+      }
+    },
+    {
+      "topic": "cash",
+      "text": "You must report physical currency and bearer negotiable instruments (Australian or foreign) with a combined value of AUD 10,000 or more under the AML/CTF Act.",
+      "source": "abf-currency",
+      "title": "Report cash of AUD 10,000 or more",
+      "severity": "high",
+      "when": {
+        "traits": [
+          "cash"
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "Travellers under 18 get AUD 450 of general goods and no alcohol or tobacco allowance. Crew get AUD 450 of general goods and the same 2.25 L alcohol allowance.",
+    "Families (partners and their children under 18) on the same flight can pool their general goods allowances if they go through Customs together; for example two adults and two children get AUD 2,700.",
+    "All alcohol in accompanied baggage counts toward 2.25 L, wherever or however it was bought, including duty-free bought on arrival.",
+    "Tobacco: one open packet of cigarettes is allowed in addition to the unopened packet of up to 25 cigarettes. The server cannot tell open from unopened packets, so 25 is the limit here.",
+    "Cigars and other non-cigarette tobacco are limited by weight (25 g), not by count.",
+    "The e_liquid group is the TGA traveller's exemption quantity, which is a legal import limit, not a duty-free allowance. Devices (2) and accessories (20) are in restrictions only.",
+    "Clothing, footwear and personal grooming items, and goods you have owned and used overseas for 12 months or more, are free of duty and tax.",
+    "Goods bought under the Tourist Refund Scheme and brought back must be declared and count toward the AUD 900 allowance.",
+    "Duty-free concessions do not apply to commercial goods."
+  ],
+  "gaps": [
+    "WebFetch got HTTP 403 from abf.gov.au, so the ABF pages were read with curl directly from abf.gov.au at the same URLs (the tobacco and vapes pages say 'Last updated 23/09/2026'). Every quote was checked against that live page text.",
+    "tga.gov.au, agriculture.gov.au and austrac.gov.au timed out from this machine for both WebFetch and curl. The TGA quotes come from Internet Archive copies of the official pages: Entering Australia (snapshot 6 June 2026, page last updated 27 March 2024) and Vapes for individuals (snapshot 22 September 2026, page last updated 1 October 2024). Re-check on tga.gov.au.",
+    "Department of Agriculture (DAFF) pages could not be opened, so the biosecurity rules come from ABF pages that relay them; no biosecurity fine amounts are given.",
+    "The cash threshold comes from an ABF importing page quoting the AML/CTF Act (AUD 10,000 or more), not from the AUSTRAC traveller page, which could not be opened. How travellers report (form or Incoming Passenger Card question) is not covered.",
+    "Heated tobacco: the ABF duty-free page lists heat-not-burn products among tobacco that travellers may bring without a permit, but the ABF vapes page says heat-not-burn products need prior permission under Regulation 5A. Whether heat sticks count as cigarettes (25) or other tobacco (25 g) is not stated, so heated_tobacco is left out of the tobacco group.",
+    "The TGA vapes page does not say whether a prescription is needed under the traveller's exemption; it says only that the vapes must be for treating the traveller or someone in their care."
+  ],
+  "verifiedAt": "2026-10-13"
+}

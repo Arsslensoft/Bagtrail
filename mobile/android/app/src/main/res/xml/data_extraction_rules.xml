@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 and later: the same as backup_rules.xml for cloud backups,
+     which stop past 25 MB. A transfer to a new phone has no such limit, so
+     it keeps the photos and videos.
+     Cloud backups are made only when they can be end-to-end encrypted, with
+     the phone's screen lock: the records hold boarding passes and booking
+     references, which shouldn't sit in a backup Google could read. -->
+<data-extraction-rules>
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
+        <exclude domain="sharedpref" path="FlutterSecureStorage.xml" />
+        <exclude domain="sharedpref" path="FlutterSecureKeyStorage.xml" />
+        <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration.xml" />
+        <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration:FlutterSecureStorage.xml" />
+        <exclude domain="file" path="item-photos/" />
+        <exclude domain="file" path="claim-pack/" />
+        <exclude domain="file" path="tag-guard/" />
+        <exclude domain="file" path="tag-guard-video/" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="FlutterSecureStorage.xml" />
+        <exclude domain="sharedpref" path="FlutterSecureKeyStorage.xml" />
+        <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration.xml" />
+        <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration:FlutterSecureStorage.xml" />
+    </device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,79 @@
+appId: com.arsslensoft.bagtrail
+name: The app lock opens with the PIN or the recovery code, and erases
+---
+- runFlow: ../subflows/start_clean.yaml
+- runFlow: ../subflows/create_trip.yaml
+- tapOn: "(?s)Go back.*"
+
+# Turn the lock on, keeping the recovery code.
+- tapOn: "(?s)Settings.*"
+- scrollUntilVisible:
+    element: Lock with a PIN, Off
+- tapOn: Lock with a PIN, Off
+- runFlow:
+    file: ../subflows/enter_pin.yaml
+    env:
+      PIN: "246810"
+- assertVisible: Enter it again
+- runFlow:
+    file: ../subflows/enter_pin.yaml
+    env:
+      PIN: "246810"
+- copyTextFrom: "Recovery code, .*"
+- evalScript: ${output.recoveryCode = maestro.copiedText.replace('Recovery code, ', '').replace(/[^0-9A-Z]/g, '')}
+- tapOn: "(?s)I.ve saved my recovery code.*"
+- tapOn: "(?s)Turn on the lock.*"
+- assertVisible: "Lock with a PIN, On: everything on this phone is encrypted"
+
+# Started again, the app is shut until the PIN; a wrong one is refused.
+- stopApp
+- launchApp
+- assertVisible: Enter your PIN
+- assertNotVisible: "Lisbon in spring, YUL to LIS, 1 bag"
+- runFlow:
+    file: ../subflows/enter_pin.yaml
+    env:
+      PIN: "135790"
+- assertVisible: Wrong PIN. 4 tries left before a wait.
+- runFlow:
+    file: ../subflows/enter_pin.yaml
+    env:
+      PIN: "246810"
+- assertVisible: "Lisbon in spring, YUL to LIS, 1 bag"
+
+# The recovery code opens it too, and a new PIN is chosen.
+- stopApp
+- launchApp
+- tapOn: Use recovery code
+- tapOn: '(?s)Recovery code(\n.*)?'
+- inputText: ${output.recoveryCode}
+- tapOn: "(?s)Open.*"
+- assertVisible: Choose a new PIN
+- runFlow:
+    file: ../subflows/enter_pin.yaml
+    env:
+      PIN: "975310"
+- assertVisible: Enter it again
+- runFlow:
+    file: ../subflows/enter_pin.yaml
+    env:
+      PIN: "975310"
+- assertVisible: "Lisbon in spring, YUL to LIS, 1 bag"
+- stopApp
+- launchApp
+- runFlow:
+    file: ../subflows/enter_pin.yaml
+    env:
+      PIN: "975310"
+- assertVisible: "Lisbon in spring, YUL to LIS, 1 bag"
+
+# A forgotten PIN: erasing deletes everything and turns the lock off.
+- stopApp
+- launchApp
+- tapOn: Forgot it\?
+- assertVisible: Erase everything\?
+- tapOn: Erase
+- assertVisible: "(?s)No trips yet.*"
+- stopApp
+- launchApp
+- assertVisible: "(?s)No trips yet.*"

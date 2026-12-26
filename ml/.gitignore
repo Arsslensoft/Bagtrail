@@ -1,0 +1,4 @@
+# Downloads, and what is made from them. gather.py and train.py make them again.
+cache/
+build/
+__pycache__/

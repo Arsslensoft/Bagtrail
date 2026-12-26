@@ -1,0 +1,19 @@
+appId: com.arsslensoft.bagtrail
+name: A trip is shared as a file
+---
+- runFlow: ../subflows/start_clean.yaml
+- runFlow: ../subflows/create_trip.yaml
+
+- tapOn: "(?s)Export trip.*"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible: Plain Text and 1 Document
+      - tapOn: Close
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back
+- assertVisible: "Blue carry-on, 0 items, 0 products, No tag yet"

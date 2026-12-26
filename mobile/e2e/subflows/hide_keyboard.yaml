@@ -1,0 +1,14 @@
+# Maestro's hideKeyboard doesn't reach Flutter's iOS keyboard, so the
+# keyboard's own key closes it there.
+appId: com.arsslensoft.bagtrail
+---
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: done
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - hideKeyboard
