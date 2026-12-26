@@ -1,0 +1,73 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  // Dependabot updates the pub packages, Gradle and the actions (.github/dependabot.yml). Renovate
+  // watches only what Dependabot cannot read: the Flutter version CI and the test container use,
+  // with the SHA-256 Flutter publishes for it, and the container's base image. They open and merge
+  // by themselves once the checks pass, by the automerge label
+  // (.github/workflows/dependabot-automerge.yml). tool/ci/check_flutter_pin.mjs, in CI, checks that
+  // every place names one Flutter and that the checksum is its own.
+  extends: ['config:best-practices'],
+  enabledManagers: ['custom.regex', 'dockerfile'],
+  // Commits through GitHub's API, so they carry its verified signature
+  platformCommit: 'enabled',
+  semanticCommits: 'enabled',
+  semanticCommitType: 'chore',
+  semanticCommitScope: 'deps',
+  rebaseWhen: 'behind-base-branch',
+  labels: ['dependencies'],
+  dependencyDashboardApproval: true,
+  customManagers: [
+    {
+      customType: 'regex',
+      managerFilePatterns: [
+        '/^\\.github/actions/setup-flutter/action\\.yml$/',
+        '/^mobile/tool/docker/(Containerfile|flutter\\.sh)$/',
+        '/^(CONTRIBUTING|mobile/README)\\.md$/',
+      ],
+      matchStrings: [
+        'flutter-(?<currentValue>\\d+\\.\\d+\\.\\d+)',
+        'Flutter (?<currentValue>\\d+\\.\\d+\\.\\d+)',
+        'Flutter SDK, version (?<currentValue>\\d+\\.\\d+\\.\\d+)',
+        '--branch (?<currentValue>\\d+\\.\\d+\\.\\d+) https://github\\.com/flutter/flutter',
+        'bagtrail-flutter:(?<currentValue>\\d+\\.\\d+\\.\\d+)',
+      ],
+      depNameTemplate: 'flutter',
+      datasourceTemplate: 'custom.flutter',
+    },
+    {
+      // The containers' download, with its checksum
+      customType: 'regex',
+      managerFilePatterns: ['/^mobile/tool/docker/Containerfile$/'],
+      matchStrings: [
+        'flutter_linux_(?<currentValue>\\d+\\.\\d+\\.\\d+)-stable\\.tar\\.xz[^"]*"(?<currentDigest>[a-f0-9]{64})',
+      ],
+      depNameTemplate: 'flutter',
+      datasourceTemplate: 'custom.flutter',
+    },
+  ],
+  customDatasources: {
+    // Flutter's stable releases, with the SHA-256 of each one's Linux archive as its digest
+    flutter: {
+      defaultRegistryUrlTemplate: 'https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json',
+      transformTemplates: [
+        '{"releases": [releases[channel="stable" and $not($contains(version, "-"))].{"version": version, "digest": sha256, "releaseTimestamp": release_date}], "sourceUrl": "https://github.com/flutter/flutter"}',
+      ],
+    },
+  },
+  packageRules: [
+    {
+      matchManagers: ['dockerfile'],
+      matchUpdateTypes: ['digest'],
+      dependencyDashboardApproval: false,
+      addLabels: ['automerge'],
+    },
+    {
+      matchDepNames: ['flutter'],
+      groupName: 'Flutter',
+      dependencyDashboardApproval: false,
+      addLabels: ['automerge'],
+      // As long as Dependabot waits (.github/dependabot.yml)
+      minimumReleaseAge: '7 days',
+    },
+  ],
+}
