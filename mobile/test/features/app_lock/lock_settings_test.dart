@@ -77,6 +77,21 @@ void main() {
     expect(find.text('Off'), findsOneWidget);
   });
 
+  testWidgets('choosing a PIN fits a phone 320 wide', (tester) async {
+    await pumpSection(tester);
+    tester.view.physicalSize = const Size(320, 640) * 3;
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Lock with a PIN'));
+    await tester.pumpAndSettle();
+    // The pad's last row is below the fold on a screen this short.
+    await tester.ensureVisible(find.bySemanticsLabel('0'));
+    await tester.pumpAndSettle();
+
+    await typePin(tester, pin);
+    await tester.pumpAndSettle();
+    expect(find.text('Enter it again'), findsOneWidget);
+  });
+
   testWidgets('turning it on: a PIN twice, the recovery code saved, then everything encrypted', (tester) async {
     await pumpSection(tester);
     await tester.tap(find.text('Lock with a PIN'));

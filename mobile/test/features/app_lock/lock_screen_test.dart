@@ -93,6 +93,16 @@ void main() {
     expect(lock.locked, isFalse);
   });
 
+  testWidgets('fits a phone 320 wide, and opens there', (tester) async {
+    await lockIt(tester);
+    tester.view.physicalSize = const Size(320, 640) * 3;
+    await pumpLockScreen(tester);
+
+    await typePin(tester, pin);
+    await settleLock(tester, () => !lock.locked);
+    expect(lock.locked, isFalse);
+  });
+
   testWidgets('counts the wait down and takes no PIN until it is over', (tester) async {
     await lockIt(tester);
     await pumpLockScreen(tester);
