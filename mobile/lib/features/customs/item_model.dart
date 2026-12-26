@@ -205,21 +205,14 @@ class ItemModel implements TraitModel {
     required this.names,
     required this.thresholds,
     required this.words,
-    required Float32List scales,
-    required Int8List table,
-    required _Layer project,
-    required Float32List places,
-    required List<_Block> blocks,
-    required _Norm norm,
-    required _Layer output,
-  }) : _traits = [for (final name in names) ItemTrait.fromJson(name)],
-       _scales = scales,
-       _table = table,
-       _project = project,
-       _places = places,
-       _blocks = blocks,
-       _norm = norm,
-       _output = output;
+    required this._scales,
+    required this._table,
+    required this._project,
+    required this._places,
+    required this._blocks,
+    required this._norm,
+    required this._output,
+  }) : _traits = [for (final name in names) ItemTrait.fromJson(name)];
 
   /// Reads the file `ml/reader.py` writes. Throws a [FormatException] when
   /// [file] isn't one.
