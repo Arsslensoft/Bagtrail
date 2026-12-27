@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 
@@ -20,6 +20,9 @@ typedef PositionReader = Future<RawPosition?> Function(Duration timeout);
 /// A fix is worth attaching to a photo while it is this fresh.
 const fixFresh = Duration(minutes: 5);
 
+/// When the phone's location service gives up by itself, also with a prompt still open.
+const _longestSearch = Duration(minutes: 2);
+
 /// A fix from the last minute is as good as a new one, and comes at once.
 const _maximumAge = Duration(minutes: 1);
 
@@ -30,6 +33,29 @@ double _round(double value) => (value + 0.5).floorToDouble();
 bool isFresh(GeoFix? fix, {DateTime? now}) {
   final at = parseIso(fix?.at);
   return at != null && (now ?? DateTime.now()).difference(at) <= fixFresh;
+}
+
+/// [answer], or a [TimeoutException] once the app has been in front for [limit] without it. Android can lay a
+/// prompt of Google's over the app before it looks for the phone: the time the traveller takes to read that
+/// doesn't count, and the whole [limit] starts again after it.
+Future<T> whileInFront<T>(Future<T> answer, Duration limit) async {
+  final late = Completer<T>();
+  Timer? timer;
+  void follow(AppLifecycleState? state) {
+    timer?.cancel();
+    // Null until the platform first tells: the app is starting, in front.
+    if (state != null && state != AppLifecycleState.resumed) return;
+    timer = Timer(limit, () => late.completeError(TimeoutException('No answer in time', limit)));
+  }
+
+  final listener = AppLifecycleListener(onStateChange: follow);
+  follow(WidgetsBinding.instance.lifecycleState);
+  try {
+    return await Future.any([answer, late.future]);
+  } finally {
+    timer?.cancel();
+    listener.dispose();
+  }
 }
 
 /// Great-circle distance in kilometres.
@@ -91,8 +117,11 @@ Future<RawPosition?> _readWithGeolocator(Duration timeout) async {
   final last = await Geolocator.getLastKnownPosition();
   final position = last != null && DateTime.now().difference(last.timestamp) <= _maximumAge
       ? last
-      : await Geolocator.getCurrentPosition(
-          locationSettings: LocationSettings(accuracy: LocationAccuracy.high, timeLimit: timeout),
+      : await whileInFront(
+          Geolocator.getCurrentPosition(
+            locationSettings: const LocationSettings(accuracy: LocationAccuracy.high, timeLimit: _longestSearch),
+          ),
+          timeout,
         );
   return (latitude: position.latitude, longitude: position.longitude, accuracy: position.accuracy, timestamp: position.timestamp);
 }

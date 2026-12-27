@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:bagtrail/features/tag_guard/location.dart';
 import 'package:bagtrail/features/tag_guard/models.dart';
 import 'package:bagtrail/utils/airports.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -22,6 +25,48 @@ void main() {
       expect(isFresh(const GeoFix(lat: 0, lon: 0, accuracyM: 5, at: '2026-10-13T08:06:00Z'), now: now), isTrue);
       expect(isFresh(const GeoFix(lat: 0, lon: 0, accuracyM: 5, at: '2026-10-13T08:04:00Z'), now: now), isFalse);
       expect(isFresh(null, now: now), isFalse);
+    });
+  });
+
+  group('whileInFront', () {
+    const limit = Duration(seconds: 15);
+
+    testWidgets('gives up once the limit has passed', (tester) async {
+      Object? error;
+      unawaited(whileInFront(Completer<int>().future, limit).then((_) {}, onError: (Object err) => error = err));
+
+      await tester.pump(const Duration(seconds: 14));
+      expect(error, isNull);
+      await tester.pump(const Duration(seconds: 2));
+      expect(error, isA<TimeoutException>());
+    });
+
+    testWidgets('does not count the time a prompt is over the app', (tester) async {
+      final answer = Completer<int>();
+      int? found;
+      unawaited(whileInFront(answer.future, limit).then((value) => found = value));
+
+      await tester.pump(const Duration(seconds: 10));
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      await tester.pump(const Duration(seconds: 60));
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump(const Duration(seconds: 14));
+      answer.complete(7);
+      await tester.pump();
+
+      expect(found, 7);
+    });
+
+    testWidgets('gives up after the prompt too', (tester) async {
+      Object? error;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      unawaited(whileInFront(Completer<int>().future, limit).then((_) {}, onError: (Object err) => error = err));
+
+      await tester.pump(const Duration(seconds: 60));
+      expect(error, isNull);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump(const Duration(seconds: 16));
+      expect(error, isA<TimeoutException>());
     });
   });
 
