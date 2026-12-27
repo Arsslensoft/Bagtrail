@@ -94,6 +94,11 @@ jobs:
           api-level: 34
           arch: x86_64
           target: google_apis
+          # A phone's size: without a profile the screen is 320 x 640.
+          profile: pixel_7
+          # Emulator 36.1.9. The current one, 37.3.10, crashes in the flows when it draws in software,
+          # as it does here: "Failed to find ColorBuffer", then "device 'emulator-5554' not found".
+          emulator-build: 13823996
           disable-animations: true
           working-directory: mobile
           script: |
