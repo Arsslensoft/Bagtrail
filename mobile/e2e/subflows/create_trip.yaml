@@ -3,15 +3,20 @@
 appId: com.arsslensoft.bagtrail
 ---
 - tapOn: "(?s)(Create trip|New trip)"
-# The name field has the focus when the sheet opens. On a slow simulator the
-# first letters can come before it does, and are lost.
+# The name field has the focus when the sheet opens. The first time the
+# keyboard is used on a slow simulator, iOS can close it again and lose
+# letters, so the name is typed until it is right.
 - waitForAnimationToEnd:
     timeout: 5000
 - inputText: Lisbon in spring
-- runFlow:
-    when:
+- repeat:
+    times: 3
+    while:
       notVisible: "(?s).*Lisbon in spring.*"
     commands:
+      - tapOn: "(?s).*Trip name.*"
+      - waitForAnimationToEnd:
+          timeout: 5000
       - eraseText
       - inputText: Lisbon in spring
 - assertVisible: "(?s).*Lisbon in spring.*"
