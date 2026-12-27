@@ -26,6 +26,14 @@ name: Tag guard records a bag at home and at the desk, asking for the location a
 # At the desk, where the record notes the airport (tool/e2e.sh puts the
 # simulator at YUL), and the tag number names the airline.
 - tapOn: "Allow While Using App|While using the app"
+# Google's services can then ask for better accuracy, over the page.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          text: Turn on
+          optional: true
 - assertVisible: "Step 5 of 7: Desk.*"
 - assertVisible: "At YUL: the record will show where it was made."
 - tapOn: "(?s)Tag number for Blue carry-on.*"

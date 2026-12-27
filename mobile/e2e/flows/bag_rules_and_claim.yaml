@@ -15,7 +15,10 @@ name: A bag is checked against the airline's rules and has a claim pack
     file: ../subflows/add_item.yaml
     env:
       NAME: Rain jacket
-- tapOn: Done
+# The keyboard has a "Done" key too, at its right edge.
+- tapOn:
+    text: Done
+    leftOf: "Add to bag"
 - assertVisible: 2 items
 
 # A power bank may fly in the cabin but not in the hold.
