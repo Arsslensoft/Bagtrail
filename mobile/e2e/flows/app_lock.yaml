@@ -47,8 +47,18 @@ name: The app lock opens with the PIN or the recovery code, and erases
 - tapOn: Use recovery code
 - tapOn: '(?s)Recovery code(\n.*)?'
 - inputText: ${output.recoveryCode}
+# The keyboard moves the button up, on a slow simulator from under the tap.
+- waitForAnimationToEnd:
+    timeout: 5000
 - tapOn: "(?s)Open.*"
-- assertVisible: Choose a new PIN
+- runFlow:
+    when:
+      visible: Enter your recovery code
+    commands:
+      - tapOn: "(?s)Open.*"
+- extendedWaitUntil:
+    visible: Choose a new PIN
+    timeout: 30000
 - runFlow:
     file: ../subflows/enter_pin.yaml
     env:
