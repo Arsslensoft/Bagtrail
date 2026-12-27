@@ -136,13 +136,14 @@ class _PinEntryState extends State<PinEntry> with SingleTickerProviderStateMixin
         ])
           Padding(
             padding: const EdgeInsets.only(bottom: 14),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (final key in row)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: switch (key) {
+            // Three keys with 24 between them, closer together where the screen is too narrow for that.
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 3 * (_keySize + 24)),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  for (final key in row)
+                    switch (key) {
                       '' => const SizedBox(width: _keySize, height: _keySize),
                       '<' => _Key(
                         label: 'Delete',
@@ -156,8 +157,8 @@ class _PinEntryState extends State<PinEntry> with SingleTickerProviderStateMixin
                         child: Text(key, style: context.t.mono(size: 26, weight: FontWeight.w500)),
                       ),
                     },
-                  ),
-              ],
+                ],
+              ),
             ),
           ),
       ],

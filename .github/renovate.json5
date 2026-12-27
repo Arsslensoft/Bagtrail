@@ -4,7 +4,7 @@
   // watches only what Dependabot cannot read: the Flutter version CI and the test container use,
   // with the SHA-256 Flutter publishes for it, and the container's base image. They open and merge
   // by themselves once the checks pass, by the automerge label
-  // (.github/workflows/dependabot-automerge.yml). tool/ci/check_flutter_pin.mjs, in CI, checks that
+  // (.github/workflows/renovate-approve.yml). tool/ci/check_flutter_pin.mjs, in CI, checks that
   // every place names one Flutter and that the checksum is its own.
   extends: ['config:best-practices'],
   enabledManagers: ['custom.regex', 'dockerfile'],

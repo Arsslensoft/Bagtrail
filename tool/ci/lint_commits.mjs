@@ -36,7 +36,8 @@ function headerProblems(header) {
   if (scope !== undefined && !SCOPES.includes(scope)) {
     problems.push(`the scope "${scope}" is not one of CLAUDE.md's (${SCOPES.join(", ")})`);
   }
-  if (/^[A-Z]/.test(description)) problems.push("the description starts with a capital: lowercase after the colon");
+  // Dependabot writes "Bump" with a capital until it has a commit of its own to copy.
+  if (/^[A-Z]/.test(description) && !(scope !== undefined && /^Bump \S/.test(description))) problems.push("the description starts with a capital: lowercase after the colon");
   if (/[.]$/.test(description)) problems.push("the description ends with a period");
   if (header.length > MAX_HEADER) problems.push(`the subject is ${header.length} characters, over ${MAX_HEADER}`);
   return problems;

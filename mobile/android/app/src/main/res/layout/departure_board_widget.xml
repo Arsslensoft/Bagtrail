@@ -30,7 +30,8 @@
         </LinearLayout>
     </LinearLayout>
 
-    <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <!-- Takes the space left. Not a View: Android refuses one in a widget. -->
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
 
     <TextView android:id="@+id/board_headline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:textStyle="bold" android:textSize="12sp" android:textColor="@color/board_text2" />
     <Chronometer android:id="@+id/board_countdown" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="monospace" android:textStyle="bold" android:textSize="22sp" android:textColor="@color/board_accent" />
