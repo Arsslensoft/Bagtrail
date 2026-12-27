@@ -10,22 +10,23 @@ name: Tag guard records a bag at home and at the desk, asking for the location a
     element: "(?s)Start at home.*"
 - tapOn: "(?s)Start at home.*"
 
-- assertVisible: "Step 1 of 7: Bags"
+# Android adds "Progress" to the step's label.
+- assertVisible: "Step 1 of 7: Bags.*"
 - tapOn: Blue carry-on
 - tapOn: "(?s)Next.*"
 # The photos need a camera, which a simulator lacks; they can be skipped.
-- assertVisible: "Step 2 of 7: Photos"
+- assertVisible: "Step 2 of 7: Photos.*"
 - tapOn: "(?s)Next: details.*"
-- assertVisible: "Step 3 of 7: Details"
+- assertVisible: "Step 3 of 7: Details.*"
 - tapOn: "(?s)Next: seal at home.*"
 # The seal at home can be left out.
-- assertVisible: "Step 4 of 7: Seal at home"
+- assertVisible: "Step 4 of 7: Seal at home.*"
 - tapOn: Skip
 
 # At the desk, where the record notes the airport (tool/e2e.sh puts the
 # simulator at YUL), and the tag number names the airline.
 - tapOn: "Allow While Using App|While using the app"
-- assertVisible: "Step 5 of 7: Desk"
+- assertVisible: "Step 5 of 7: Desk.*"
 - assertVisible: "At YUL: the record will show where it was made."
 - tapOn: "(?s)Tag number for Blue carry-on.*"
 - inputText: "0014123456"

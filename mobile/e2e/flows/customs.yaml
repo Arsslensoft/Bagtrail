@@ -14,4 +14,4 @@ name: The customs check runs on the phone
 
 - tapOn: "(?s)Run customs check.*"
 - assertVisible: 'Arriving Lisbon \(LIS\)'
-- assertVisible: 'Lisbon \(LIS, Portugal\)'
+- assertVisible: 'Lisbon \(LIS, PT\)'
