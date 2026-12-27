@@ -21,6 +21,7 @@ name: The customs check runs on the phone
     element: "(?s)Run customs check.*"
     centerElement: true
     speed: 10
+    timeout: 60000
 - tapOn: "(?s)Run customs check.*"
 - assertVisible: 'Arriving Lisbon \(LIS\)'
 - assertVisible: 'Lisbon \(LIS, PT\)'

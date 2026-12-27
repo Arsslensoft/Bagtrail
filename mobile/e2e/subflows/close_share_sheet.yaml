@@ -1,0 +1,15 @@
+# Closes the phone's share sheet. iOS 26 has no button for it: a tap on the
+# page above the sheet does.
+appId: com.arsslensoft.bagtrail
+---
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          point: 50%, 30%
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back

@@ -1,0 +1,18 @@
+# Drags the page up, a little at a time, until TEXT shows. Slowly, so that
+# the page stops with the finger: after a swipe it glides on, on a slow
+# simulator past what was looked for or away from under the next tap. A
+# drag is shorter than what shows of a form while the keyboard is up.
+appId: com.arsslensoft.bagtrail
+---
+- waitForAnimationToEnd:
+    timeout: 5000
+- repeat:
+    times: 20
+    while:
+      notVisible: ${TEXT}
+    commands:
+      - swipe:
+          start: 50%, 44%
+          end: 50%, 26%
+          duration: 1500
+- assertVisible: ${TEXT}

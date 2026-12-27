@@ -7,8 +7,10 @@ name: The app lock opens with the PIN or the recovery code, and erases
 
 # Turn the lock on, keeping the recovery code.
 - tapOn: "(?s)Settings.*"
-- scrollUntilVisible:
-    element: Lock with a PIN, Off
+- runFlow:
+    file: ../subflows/drag_to.yaml
+    env:
+      TEXT: Lock with a PIN, Off
 - tapOn: Lock with a PIN, Off
 - runFlow:
     file: ../subflows/enter_pin.yaml

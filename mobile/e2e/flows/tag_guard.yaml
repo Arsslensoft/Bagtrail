@@ -5,9 +5,11 @@ name: Tag guard records a bag at home and at the desk, asking for the location a
 - runFlow: ../subflows/create_trip.yaml
 - scrollUntilVisible:
     element: "Tag guard, .*"
+    timeout: 60000
 - tapOn: "Tag guard, .*"
 - scrollUntilVisible:
     element: "(?s)Start at home.*"
+    timeout: 60000
 - tapOn: "(?s)Start at home.*"
 
 # Android adds "Progress" to the step's label.
