@@ -3,8 +3,18 @@
 appId: com.arsslensoft.bagtrail
 ---
 - tapOn: "(?s)(Create trip|New trip)"
-# The name field has the focus when the sheet opens.
+# The name field has the focus when the sheet opens. On a slow simulator the
+# first letters can come before it does, and are lost.
+- waitForAnimationToEnd:
+    timeout: 5000
 - inputText: Lisbon in spring
+- runFlow:
+    when:
+      notVisible: "(?s).*Lisbon in spring.*"
+    commands:
+      - eraseText
+      - inputText: Lisbon in spring
+- assertVisible: "(?s).*Lisbon in spring.*"
 # The route is below the fold while the keyboard is up.
 - pressKey: Enter
 - runFlow:

@@ -2,6 +2,9 @@
 # the page stops with the finger: after a swipe it glides on, on a slow
 # simulator past what was looked for or away from under the next tap. A
 # drag is shorter than what shows of a form while the keyboard is up.
+#
+# What has gone under the page's header still counts as visible, but a tap
+# on it hits the header: TEXT has to be below the back button.
 appId: com.arsslensoft.bagtrail
 ---
 - waitForAnimationToEnd:
@@ -9,7 +12,9 @@ appId: com.arsslensoft.bagtrail
 - repeat:
     times: 8
     while:
-      notVisible: ${TEXT}
+      notVisible:
+        text: ${TEXT}
+        below: Go back|Back.*
     commands:
       - swipe:
           start: 50%, 44%
@@ -17,16 +22,32 @@ appId: com.arsslensoft.bagtrail
           duration: 1500
       - waitForAnimationToEnd:
           timeout: 2000
-# Gone past it after all: back down.
-- repeat:
-    times: 12
-    while:
-      notVisible: ${TEXT}
+# Gone past it after all: back down, and a little more, clear of the header.
+- runFlow:
+    when:
+      notVisible:
+        text: ${TEXT}
+        below: Go back|Back.*
     commands:
+      - repeat:
+          times: 12
+          while:
+            notVisible:
+              text: ${TEXT}
+              below: Go back|Back.*
+          commands:
+            - swipe:
+                start: 50%, 28%
+                end: 50%, 40%
+                duration: 1500
+            - waitForAnimationToEnd:
+                timeout: 2000
       - swipe:
           start: 50%, 28%
           end: 50%, 40%
           duration: 1500
       - waitForAnimationToEnd:
           timeout: 2000
-- assertVisible: ${TEXT}
+- assertVisible:
+    text: ${TEXT}
+    below: Go back|Back.*
