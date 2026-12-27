@@ -12,3 +12,6 @@ appId: com.arsslensoft.bagtrail
       platform: Android
     commands:
       - hideKeyboard
+# The page's buttons move down with it.
+- waitForAnimationToEnd:
+    timeout: 5000

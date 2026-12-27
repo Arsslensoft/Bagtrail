@@ -7,7 +7,7 @@ appId: com.arsslensoft.bagtrail
 - waitForAnimationToEnd:
     timeout: 5000
 - repeat:
-    times: 20
+    times: 8
     while:
       notVisible: ${TEXT}
     commands:
@@ -15,4 +15,18 @@ appId: com.arsslensoft.bagtrail
           start: 50%, 44%
           end: 50%, 26%
           duration: 1500
+      - waitForAnimationToEnd:
+          timeout: 2000
+# Gone past it after all: back down.
+- repeat:
+    times: 12
+    while:
+      notVisible: ${TEXT}
+    commands:
+      - swipe:
+          start: 50%, 28%
+          end: 50%, 40%
+          duration: 1500
+      - waitForAnimationToEnd:
+          timeout: 2000
 - assertVisible: ${TEXT}

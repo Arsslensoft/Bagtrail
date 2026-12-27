@@ -1,0 +1,19 @@
+# Answers a prompt of the system with its button ANSWER. Android ignores a
+# tap that lands while the prompt is still opening, so it taps until the
+# prompt is gone.
+appId: com.arsslensoft.bagtrail
+---
+- extendedWaitUntil:
+    visible: ${ANSWER}
+    timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 3000
+- repeat:
+    times: 5
+    while:
+      visible: ${ANSWER}
+    commands:
+      - tapOn:
+          text: ${ANSWER}
+          optional: true
+- assertNotVisible: ${ANSWER}
