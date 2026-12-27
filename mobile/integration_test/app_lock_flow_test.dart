@@ -43,6 +43,9 @@ void main() {
   }
 
   Future<void> typePin(WidgetTester tester, String digits) async {
+    // On a small screen the pad's last row is below the fold.
+    await tester.ensureVisible(find.bySemanticsLabel('0'));
+    await tester.pump(const Duration(milliseconds: 100));
     for (final digit in digits.split('')) {
       await tester.tap(find.bySemanticsLabel(digit));
       await tester.pump(const Duration(milliseconds: 50));
@@ -96,6 +99,8 @@ void main() {
     await pumpApp(tester, location: Routes.settings, storage: storage, overrides: [appLockProvider.overrideWithValue(lock)]);
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('Lock with a PIN'), 300);
+    // Away from the edge: on a small screen it stops behind the bar at the top.
+    await Scrollable.ensureVisible(tester.element(find.text('Lock with a PIN')), alignment: 0.5);
     await tester.pumpAndSettle();
     expect(find.text('Off'), findsOneWidget);
 

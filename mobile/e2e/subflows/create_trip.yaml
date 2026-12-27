@@ -5,8 +5,13 @@ appId: com.arsslensoft.bagtrail
 - tapOn: "(?s)(Create trip|New trip)"
 # The name field has the focus when the sheet opens.
 - inputText: Lisbon in spring
-# The name's "next" brings the route into view.
+# The route is below the fold while the keyboard is up.
 - pressKey: Enter
+- scrollUntilVisible:
+    element: '(?s)From(\n.*)?'
+    # Slowly, or a swipe goes past it.
+    speed: 10
+    timeout: 40000
 - tapOn: '(?s)From(\n.*)?'
 - inputText: yul
 - assertVisible: Montreal
@@ -16,7 +21,15 @@ appId: com.arsslensoft.bagtrail
 - runFlow: hide_keyboard.yaml
 - tapOn: Create
 - tapOn: "Lisbon in spring, YUL to LIS, 0 bags"
+- scrollUntilVisible:
+    element: Add bag
+    speed: 10
 - tapOn: Add bag
 - inputText: Blue carry-on
 - tapOn: Create
+# Centered, clear of the buttons that float at the bottom.
+- scrollUntilVisible:
+    element: "Blue carry-on, 0 items, 0 products, No tag yet"
+    centerElement: true
+    speed: 10
 - assertVisible: "Blue carry-on, 0 items, 0 products, No tag yet"

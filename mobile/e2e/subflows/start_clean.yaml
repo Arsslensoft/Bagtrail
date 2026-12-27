@@ -12,6 +12,8 @@ appId: com.arsslensoft.bagtrail
     clearKeychain: true
     permissions:
       all: unset
+# The first start after the records are cleared takes over 40 seconds on an
+# emulated simulator, such as the one CI runs under Rosetta.
 - extendedWaitUntil:
     visible: Trips
-    timeout: 30000
+    timeout: 120000
