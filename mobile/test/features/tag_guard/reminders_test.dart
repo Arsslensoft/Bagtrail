@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:bagtrail/core/storage/record_store.dart';
 import 'package:bagtrail/data/trips_repository.dart';
@@ -262,6 +263,13 @@ void main() {
       await phone.cancel(7);
       expect(calls.where((call) => call.method == 'initialize'), hasLength(1));
       expect(calls.last.method, 'cancel');
+    });
+
+    test("has an icon that is the app's own, and that release builds keep", () {
+      const res = 'android/app/src/main/res';
+
+      expect(File('$res/${reminderIcon.substring(1)}.xml').existsSync(), isTrue);
+      expect(File('$res/raw/keep.xml').readAsStringSync(), contains('tools:keep="$reminderIcon"'));
     });
   });
 }

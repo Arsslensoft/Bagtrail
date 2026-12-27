@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The icon of tag guard's reminders: tool/icons/monochrome.svg, cropped to the bag. Android draws a
+     notification's icon in one colour from its alpha alone, so the launcher icon, which has a
+     background, would be a plain disc. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="82"
+    android:viewportHeight="82">
+    <group android:translateX="-9" android:translateY="-8.5">
+        <path
+            android:pathData="M41,27V22.5Q41,18 45.5,18H54.5Q59,18 59,22.5V27"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="5"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M32.5,77H35.5A2.5,2.5 0,0 1,38 79.5V81A2.5,2.5 0,0 1,35.5 83.5H32.5A2.5,2.5 0,0 1,30 81V79.5A2.5,2.5 0,0 1,32.5 77Z"
+            android:fillColor="#FFFFFFFF" />
+        <path
+            android:pathData="M64.5,77H67.5A2.5,2.5 0,0 1,70 79.5V81A2.5,2.5 0,0 1,67.5 83.5H64.5A2.5,2.5 0,0 1,62 81V79.5A2.5,2.5 0,0 1,64.5 77Z"
+            android:fillColor="#FFFFFFFF" />
+        <path
+            android:pathData="M33,27H67A11,11 0,0 1,78 38V68A11,11 0,0 1,67 79H33A11,11 0,0 1,22 68V38A11,11 0,0 1,33 27ZM33,34H49A4,4 0,0 1,53 38V47A4,4 0,0 1,49 51H33A4,4 0,0 1,29 47V38A4,4 0,0 1,33 34ZM51,55H67A4,4 0,0 1,71 59V68A4,4 0,0 1,67 72H51A4,4 0,0 1,47 68V59A4,4 0,0 1,51 55Z"
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd" />
+    </group>
+</vector>

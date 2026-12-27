@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resources only Dart names: a release build would otherwise drop them as unused.
+     ic_reminder: the reminders' icon, lib/features/tag_guard/reminders.dart. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@drawable/ic_reminder" />
