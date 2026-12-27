@@ -220,9 +220,23 @@ abstract class ScannerSource {
 /// ```
 final scannerSourceProvider = Provider<ScannerSource Function(ScannerConfig config)>((ref) => MobileScannerSource.new);
 
-/// How long the same code is ignored after a read, so a barcode held in
-/// front of the camera counts once, not five times a second.
+/// How long the same code is ignored after it was last in view, so a barcode
+/// held in front of the camera counts once, however long it is held.
 const scanCooldown = Duration(seconds: 2);
+
+/// Tells a code still held in view, or gone for less than [scanCooldown], from one scanned again.
+class HeldCode {
+  String? _value;
+  DateTime _seenAt = DateTime.fromMillisecondsSinceEpoch(0);
+
+  /// Notes that [value] was seen at [now]. True when it is the code already read.
+  bool isHeld(String value, DateTime now) {
+    final held = value == _value && now.difference(_seenAt) < scanCooldown;
+    _value = value;
+    _seenAt = now;
+    return held;
+  }
+}
 
 /// Our formats as `mobile_scanner`'s. Interleaved 2 of 5 is three formats
 /// there: iOS's Vision reads a ten-digit bag tag only as `i2of5`, and
@@ -300,10 +314,8 @@ class MobileScannerSource extends ScannerSource {
   late final StreamSubscription<BarcodeCapture> _subscription;
   bool _disposed = false;
 
-  /// The last value passed on, and when: repeats inside [scanCooldown] are
-  /// dropped here too, so a code held in view isn't photographed again and again.
-  String? _lastValue;
-  DateTime _lastAt = DateTime.fromMillisecondsSinceEpoch(0);
+  /// The code in view: its repeats are dropped here, so it isn't counted or photographed again and again.
+  final HeldCode _held = HeldCode();
 
   @override
   ValueListenable<ScannerState> get state => _state;
@@ -339,10 +351,7 @@ class MobileScannerSource extends ScannerSource {
     final barcode = capture.barcodes.where((b) => (b.rawValue ?? '').isNotEmpty).firstOrNull;
     if (barcode == null || _disposed) return;
     final value = barcode.rawValue!;
-    final now = DateTime.now();
-    if (value == _lastValue && now.difference(_lastAt) < scanCooldown) return;
-    _lastValue = value;
-    _lastAt = now;
+    if (_held.isHeld(value, DateTime.now())) return;
     final image = capture.image;
     final snapshot = _config.snapshots && image != null ? await scanSnapshot(image) : null;
     if (_disposed) return;
