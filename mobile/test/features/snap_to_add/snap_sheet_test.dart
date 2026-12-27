@@ -126,6 +126,19 @@ void main() {
       expect(await storage.itemPhotos.load(added.photoId!), fakePhotoBytes);
     });
 
+    testWidgets('closes the keyboard when the camera opens over it', (tester) async {
+      await open(tester);
+      await openSnap(tester);
+      await tap(tester, nameField());
+      await tester.enterText(nameField(), 'Hat');
+      expect(tester.testTextInput.isVisible, isTrue);
+
+      await tap(tester, find.bySemanticsLabel('Take a photo of the item'));
+
+      expect(tester.testTextInput.isVisible, isFalse);
+      expect(name(tester), 'Hat');
+    });
+
     testWidgets('lets the traveller pick another suggestion or a common item', (tester) async {
       final (container, _) = await open(tester);
       await openSnap(tester);
