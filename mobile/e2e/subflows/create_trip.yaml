@@ -3,15 +3,29 @@
 appId: com.arsslensoft.bagtrail
 ---
 - tapOn: "(?s)(Create trip|New trip)"
-# The name field has the focus when the sheet opens.
+# The name field has the focus when the sheet opens. The first time the
+# keyboard is used on a slow simulator, iOS can close it again and lose
+# letters, so the name is typed until it is right.
+- waitForAnimationToEnd:
+    timeout: 5000
 - inputText: Lisbon in spring
+- repeat:
+    times: 3
+    while:
+      notVisible: "(?s).*Lisbon in spring.*"
+    commands:
+      - tapOn: "(?s).*Trip name.*"
+      - waitForAnimationToEnd:
+          timeout: 5000
+      - eraseText
+      - inputText: Lisbon in spring
+- assertVisible: "(?s).*Lisbon in spring.*"
 # The route is below the fold while the keyboard is up.
 - pressKey: Enter
-- scrollUntilVisible:
-    element: '(?s)From(\n.*)?'
-    # Slowly, or a swipe goes past it.
-    speed: 10
-    timeout: 40000
+- runFlow:
+    file: drag_to.yaml
+    env:
+      TEXT: '(?s)From(\n.*)?'
 - tapOn: '(?s)From(\n.*)?'
 - inputText: yul
 - assertVisible: Montreal
@@ -21,9 +35,10 @@ appId: com.arsslensoft.bagtrail
 - runFlow: hide_keyboard.yaml
 - tapOn: Create
 - tapOn: "Lisbon in spring, YUL to LIS, 0 bags"
-- scrollUntilVisible:
-    element: Add bag
-    speed: 10
+- runFlow:
+    file: drag_to.yaml
+    env:
+      TEXT: Add bag
 - tapOn: Add bag
 - inputText: Blue carry-on
 - tapOn: Create
@@ -32,4 +47,5 @@ appId: com.arsslensoft.bagtrail
     element: "Blue carry-on, 0 items, 0 products, No tag yet"
     centerElement: true
     speed: 10
+    timeout: 60000
 - assertVisible: "Blue carry-on, 0 items, 0 products, No tag yet"

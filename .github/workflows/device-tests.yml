@@ -88,12 +88,31 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      # The emulator's own software renderer, SwiftShader, crashes while the app draws and takes the
+      # emulator with it. Mesa's doesn't. The emulator uses it as if it were the graphics card's, which
+      # needs a display.
+      - name: Software graphics
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends xvfb libgl1-mesa-dri libglx-mesa0 libegl-mesa0 libegl1 libgl1
+          Xvfb :99 -screen 0 1280x1024x24 >/dev/null 2>&1 &
+          echo "DISPLAY=:99" >> "$GITHUB_ENV"
+          echo "LIBGL_ALWAYS_SOFTWARE=1" >> "$GITHUB_ENV"
+
       - name: Test on the emulator
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 34
           arch: x86_64
           target: google_apis
+          # A phone's size: without a profile the screen is 320 x 640.
+          profile: pixel_7
+          # All of the runner's processors; with the action's two, the system itself stops responding.
+          cores: 4
+          ram-size: 4096M
+          # Emulator 36.1.9, the version the flows are known to pass on here.
+          emulator-build: 13823996
+          emulator-options: -no-window -gpu host -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
           working-directory: mobile
           script: |

@@ -57,6 +57,38 @@ void main() {
       handle.dispose();
     });
 
+    testWidgets('leaves no field with the focus on the page under it, so closing it brings back no keyboard', (tester) async {
+      late BuildContext page;
+      await pumpScreen(
+        tester,
+        Builder(
+          builder: (context) {
+            page = context;
+            return const Material(child: TextField());
+          },
+        ),
+      );
+      await tester.tap(find.byType(TextField));
+      await tester.pump();
+      expect(tester.testTextInput.isVisible, isTrue);
+
+      for (final open in [
+        () => showAppSheet<void>(page, (_) => const AppSheet(title: 'Details')),
+        () => showChoiceSheet<int>(page, title: 'Details', choices: const [SheetChoice(1, 'One')]),
+      ]) {
+        await tester.tap(find.byType(TextField));
+        await tester.pump();
+        final closed = open();
+        await tester.pumpAndSettle();
+        expect(find.text('Details'), findsOneWidget);
+
+        Navigator.of(page).pop();
+        await tester.pumpAndSettle();
+        await closed;
+        expect(tester.testTextInput.isVisible, isFalse);
+      }
+    });
+
     testWidgets('opens with showAppSheet and resolves to what it pops with', (tester) async {
       String? picked;
       await pumpScreen(

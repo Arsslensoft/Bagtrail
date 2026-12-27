@@ -399,6 +399,8 @@ class _CameraCaptureState extends State<CameraCapture> with SingleTickerProvider
   }
 
   void _show() {
+    // The keyboard would stay up over the camera and cover its shutter.
+    FocusManager.instance.primaryFocus?.unfocus();
     _session++;
     _portal.show();
     unawaited(_shown.forward());

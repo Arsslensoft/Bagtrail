@@ -7,8 +7,10 @@ name: The app lock opens with the PIN or the recovery code, and erases
 
 # Turn the lock on, keeping the recovery code.
 - tapOn: "(?s)Settings.*"
-- scrollUntilVisible:
-    element: Lock with a PIN, Off
+- runFlow:
+    file: ../subflows/drag_to.yaml
+    env:
+      TEXT: Lock with a PIN, Off
 - tapOn: Lock with a PIN, Off
 - runFlow:
     file: ../subflows/enter_pin.yaml
@@ -26,8 +28,7 @@ name: The app lock opens with the PIN or the recovery code, and erases
 - assertVisible: "Lock with a PIN, On: everything on this phone is encrypted"
 
 # Started again, the app is shut until the PIN; a wrong one is refused.
-- stopApp
-- launchApp
+- runFlow: ../subflows/restart.yaml
 - assertVisible: Enter your PIN
 - assertNotVisible: "Lisbon in spring, YUL to LIS, 1 bag"
 - runFlow:
@@ -42,13 +43,22 @@ name: The app lock opens with the PIN or the recovery code, and erases
 - assertVisible: "Lisbon in spring, YUL to LIS, 1 bag"
 
 # The recovery code opens it too, and a new PIN is chosen.
-- stopApp
-- launchApp
+- runFlow: ../subflows/restart.yaml
 - tapOn: Use recovery code
 - tapOn: '(?s)Recovery code(\n.*)?'
 - inputText: ${output.recoveryCode}
+# The keyboard moves the button up, on a slow simulator from under the tap.
+- waitForAnimationToEnd:
+    timeout: 5000
 - tapOn: "(?s)Open.*"
-- assertVisible: Choose a new PIN
+- runFlow:
+    when:
+      visible: Enter your recovery code
+    commands:
+      - tapOn: "(?s)Open.*"
+- extendedWaitUntil:
+    visible: Choose a new PIN
+    timeout: 30000
 - runFlow:
     file: ../subflows/enter_pin.yaml
     env:
@@ -59,8 +69,7 @@ name: The app lock opens with the PIN or the recovery code, and erases
     env:
       PIN: "975310"
 - assertVisible: "Lisbon in spring, YUL to LIS, 1 bag"
-- stopApp
-- launchApp
+- runFlow: ../subflows/restart.yaml
 - runFlow:
     file: ../subflows/enter_pin.yaml
     env:
@@ -68,12 +77,10 @@ name: The app lock opens with the PIN or the recovery code, and erases
 - assertVisible: "Lisbon in spring, YUL to LIS, 1 bag"
 
 # A forgotten PIN: erasing deletes everything and turns the lock off.
-- stopApp
-- launchApp
+- runFlow: ../subflows/restart.yaml
 - tapOn: Forgot it\?
 - assertVisible: Erase everything\?
 - tapOn: Erase
 - assertVisible: "(?s)No trips yet.*"
-- stopApp
-- launchApp
+- runFlow: ../subflows/restart.yaml
 - assertVisible: "(?s)No trips yet.*"

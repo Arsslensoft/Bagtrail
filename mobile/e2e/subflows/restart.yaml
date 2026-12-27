@@ -1,0 +1,10 @@
+# Stops the app and starts it again, as after a night in a pocket, and waits
+# until it shows the trips or, with the lock on, asks for the PIN.
+appId: com.arsslensoft.bagtrail
+---
+- stopApp
+- launchApp
+# A start can take over 30 seconds on an emulated simulator, such as CI's.
+- extendedWaitUntil:
+    visible: Trips|Enter your PIN
+    timeout: 120000

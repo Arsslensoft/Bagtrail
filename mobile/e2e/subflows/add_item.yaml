@@ -3,6 +3,10 @@
 # soon to check for, so callers check the bag's count afterwards.
 appId: com.arsslensoft.bagtrail
 ---
+# The note about the item before pushes the name down, and the photo box to
+# where the name was.
+- waitForAnimationToEnd:
+    timeout: 5000
 # After an item is added the name keeps the focus, scrolled out of view.
 - tapOn:
     text: '(?s)Name(\n.*)?'

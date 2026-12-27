@@ -15,7 +15,10 @@ name: A bag is checked against the airline's rules and has a claim pack
     file: ../subflows/add_item.yaml
     env:
       NAME: Rain jacket
-- tapOn: Done
+# The keyboard has a "Done" key too, at its right edge.
+- tapOn:
+    text: Done
+    leftOf: "Add to bag"
 - assertVisible: 2 items
 
 # A power bank may fly in the cabin but not in the hold.
@@ -24,13 +27,16 @@ name: A bag is checked against the airline's rules and has a claim pack
 - assertVisible: 18.3 kg left of 23 kg
 - scrollUntilVisible:
     element: Heaviest items
+    timeout: 60000
 - assertVisible: "(?s)Not allowed in checked bags: Power bank.*"
 - scrollUntilVisible:
     element: Cabin
     direction: UP
+    timeout: 60000
 - tapOn: Cabin
 - scrollUntilVisible:
     element: Heaviest items
+    timeout: 60000
 - assertNotVisible: "(?s)Not allowed in checked bags: Power bank.*"
 - tapOn: Done
 
@@ -42,12 +48,17 @@ name: A bag is checked against the airline's rules and has a claim pack
 - runFlow: ../subflows/hide_keyboard.yaml
 - scrollUntilVisible:
     element: "Power bank, no value yet"
+    # Clear of the button that floats at the bottom.
+    centerElement: true
+    timeout: 60000
 - tapOn: "Power bank, no value yet"
 - tapOn: '(?s)Value of one(\n.*)?'
 - inputText: "45"
 - tapOn: Done
 - assertVisible: 'Power bank, \$45\.00'
-- assertVisible: 'Total \$45\.00'
+- scrollUntilVisible:
+    element: 'Total \$45\.00'
+    timeout: 60000
 
 # It is made into a PDF for the airline, handed to the share sheet.
 - tapOn: "(?s)Create claim PDF.*"
@@ -55,23 +66,21 @@ name: A bag is checked against the airline's rules and has a claim pack
     when:
       platform: iOS
     commands:
-      - assertVisible: Print
-      - tapOn: Close
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - back
+      - extendedWaitUntil:
+          visible: Print
+          timeout: 30000
+- runFlow: ../subflows/close_share_sheet.yaml
 
 # How the bag flies and the claim are still there when the app starts again.
-- stopApp
-- launchApp
+- runFlow: ../subflows/restart.yaml
 - tapOn: "Lisbon in spring, YUL to LIS, 1 bag"
 - scrollUntilVisible:
     element: Blue carry-on
+    timeout: 60000
 - tapOn: Blue carry-on
 - assertVisible: 2 items
 - assertVisible: "Weight and rules: about 3.2 kg of 8 kg"
 - tapOn: "Claim pack, Delayed"
 - scrollUntilVisible:
     element: 'Power bank, \$45\.00'
+    timeout: 60000

@@ -5,9 +5,11 @@ name: Tag guard records a bag at home and at the desk, asking for the location a
 - runFlow: ../subflows/create_trip.yaml
 - scrollUntilVisible:
     element: "Tag guard, .*"
+    timeout: 60000
 - tapOn: "Tag guard, .*"
 - scrollUntilVisible:
     element: "(?s)Start at home.*"
+    timeout: 60000
 - tapOn: "(?s)Start at home.*"
 
 # Android adds "Progress" to the step's label.
@@ -25,18 +27,38 @@ name: Tag guard records a bag at home and at the desk, asking for the location a
 
 # At the desk, where the record notes the airport (tool/e2e.sh puts the
 # simulator at YUL), and the tag number names the airline.
-- tapOn: "Allow While Using App|While using the app"
+- runFlow:
+    file: ../subflows/answer_prompt.yaml
+    env:
+      ANSWER: "Allow While Using App|While using the app"
+# Google's services can then ask for better accuracy, over the page.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          text: Turn on
+          optional: true
 - assertVisible: "Step 5 of 7: Desk.*"
 - assertVisible: "At YUL: the record will show where it was made."
 - tapOn: "(?s)Tag number for Blue carry-on.*"
 - inputText: "0014123456"
 - assertVisible: Air Canada \(AC\) · Interline
 - tapOn: "(?s)Close.*"
+# On a slow machine the first tap may only close the keyboard.
+- runFlow:
+    when:
+      visible: "Step 5 of 7: Desk.*"
+    commands:
+      - tapOn: "(?s)Close.*"
 - assertVisible: "1 bag picked · 0 photos · 1 of 1 stub. Not sealed yet."
 
 # The phone asks before reminders can be sent.
 - tapOn: "Reminders, At the desk before departure, and when you land"
-- tapOn: "Allow"
+- runFlow:
+    file: ../subflows/answer_prompt.yaml
+    env:
+      ANSWER: "Allow"
 - assertVisible:
     text: "Reminders, At the desk before departure, and when you land"
     checked: true

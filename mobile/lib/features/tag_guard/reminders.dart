@@ -24,6 +24,9 @@ import 'settings.dart';
 /// How long before departure the desk reminder fires: about when people reach the check-in desk.
 const deskLead = Duration(hours: 3);
 
+/// The reminders' icon on Android, a drawable of the app (`res/drawable`), kept in release builds by `res/raw/keep.xml`.
+const reminderIcon = '@drawable/ic_reminder';
+
 class PlannedReminder {
   const PlannedReminder({required this.id, required this.at, required this.title, required this.body, required this.route, this.countdown});
 
@@ -212,7 +215,7 @@ class LocalReminderNotifications implements ReminderNotifications {
     _zone = await _phoneZone();
     await _plugin.initialize(
       settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        android: AndroidInitializationSettings(reminderIcon),
         // Permission is asked for when the traveller turns reminders on, not at start.
         iOS: DarwinInitializationSettings(requestAlertPermission: false, requestBadgePermission: false, requestSoundPermission: false),
       ),

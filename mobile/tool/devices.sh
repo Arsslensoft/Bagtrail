@@ -49,5 +49,8 @@ android_device() {
     until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; do sleep 2; done
     serial="$(adb devices | awk '$1 ~ /^emulator-/ && $2 == "device" { print $1; exit }')"
   fi
+  # On a slow machine the emulator's own launcher stops responding, and the system's dialog about it
+  # would cover the app in every flow. A fault in the app still fails the flow it happens in.
+  adb -s "$serial" shell settings put global hide_error_dialogs 1 >/dev/null
   echo "$serial"
 }

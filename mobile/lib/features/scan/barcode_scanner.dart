@@ -27,7 +27,7 @@ enum ScannerVariant {
 /// the camera goes live; a line sweeps through it while it looks. On a
 /// read it beeps, ticks, squeezes its corners in the accent colour and
 /// names the code over the viewfinder, then calls [onScan]. The same code
-/// is ignored for [scanCooldown] after it was read, so a barcode held in
+/// is ignored until [scanCooldown] after it was last in view, so a barcode held in
 /// front of the camera counts once.
 ///
 /// The camera comes from [scannerSourceProvider]; widget tests swap it for

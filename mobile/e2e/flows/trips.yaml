@@ -17,8 +17,7 @@ name: Trips and bags stay on the phone until deleted
 - assertVisible: "1 upcoming · 1 bag · 0 items"
 
 # The app starts again and reads the trip back from its files.
-- stopApp
-- launchApp
+- runFlow: ../subflows/restart.yaml
 - tapOn: "Lisbon in spring, YUL to LIS, 1 bag"
 - assertVisible: "Blue carry-on, 0 items, 0 products, No tag yet"
 
@@ -29,6 +28,5 @@ name: Trips and bags stay on the phone until deleted
     below: Delete trip\?
 - assertVisible: "(?s)No trips yet.*"
 
-- stopApp
-- launchApp
+- runFlow: ../subflows/restart.yaml
 - assertVisible: "(?s)No trips yet.*"

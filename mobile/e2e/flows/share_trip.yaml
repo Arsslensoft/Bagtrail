@@ -9,11 +9,8 @@ name: A trip is shared as a file
     when:
       platform: iOS
     commands:
-      - assertVisible: Plain Text and 1 Document
-      - tapOn: Close
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - back
+      - extendedWaitUntil:
+          visible: Plain Text and 1 Document
+          timeout: 30000
+- runFlow: ../subflows/close_share_sheet.yaml
 - assertVisible: "Blue carry-on, 0 items, 0 products, No tag yet"

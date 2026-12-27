@@ -9,9 +9,19 @@ name: The customs check runs on the phone
     file: ../subflows/add_item.yaml
     env:
       NAME: Power bank
-- tapOn: Done
+# The keyboard has a "Done" key too, at its right edge.
+- tapOn:
+    text: Done
+    leftOf: "Add to bag"
+- assertVisible: 1 item
 - tapOn: "(?s)Go back.*"
 
+# Centered, clear of the buttons that float at the bottom.
+- scrollUntilVisible:
+    element: "(?s)Run customs check.*"
+    centerElement: true
+    speed: 10
+    timeout: 60000
 - tapOn: "(?s)Run customs check.*"
 - assertVisible: 'Arriving Lisbon \(LIS\)'
 - assertVisible: 'Lisbon \(LIS, PT\)'
