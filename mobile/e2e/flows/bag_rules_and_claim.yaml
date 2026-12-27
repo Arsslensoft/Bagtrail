@@ -67,8 +67,7 @@ name: A bag is checked against the airline's rules and has a claim pack
       - back
 
 # How the bag flies and the claim are still there when the app starts again.
-- stopApp
-- launchApp
+- runFlow: ../subflows/restart.yaml
 - tapOn: "Lisbon in spring, YUL to LIS, 1 bag"
 - scrollUntilVisible:
     element: Blue carry-on
