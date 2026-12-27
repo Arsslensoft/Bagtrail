@@ -8,8 +8,18 @@ appId: com.arsslensoft.bagtrail
     commands:
       - tapOn:
           point: 50%, 30%
+# Android's takes a moment to open, and a back before that is lost: the sheet
+# would stay above the app, even when that starts again.
 - runFlow:
     when:
       platform: Android
     commands:
+      - extendedWaitUntil:
+          visible: Sharing .*|Quick Share|Nearby Share|Bluetooth
+          timeout: 30000
+      - waitForAnimationToEnd:
+          timeout: 5000
       - back
+      - extendedWaitUntil:
+          notVisible: Sharing .*|Quick Share|Nearby Share|Bluetooth
+          timeout: 10000

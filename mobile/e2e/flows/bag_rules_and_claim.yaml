@@ -48,13 +48,17 @@ name: A bag is checked against the airline's rules and has a claim pack
 - runFlow: ../subflows/hide_keyboard.yaml
 - scrollUntilVisible:
     element: "Power bank, no value yet"
+    # Clear of the button that floats at the bottom.
+    centerElement: true
     timeout: 60000
 - tapOn: "Power bank, no value yet"
 - tapOn: '(?s)Value of one(\n.*)?'
 - inputText: "45"
 - tapOn: Done
 - assertVisible: 'Power bank, \$45\.00'
-- assertVisible: 'Total \$45\.00'
+- scrollUntilVisible:
+    element: 'Total \$45\.00'
+    timeout: 60000
 
 # It is made into a PDF for the airline, handed to the share sheet.
 - tapOn: "(?s)Create claim PDF.*"
