@@ -10,8 +10,14 @@ import 'top_bar.dart';
 /// Opens [builder]'s sheet as a screen of its own, pushed over the page
 /// with the platform's transition (and iOS's swipe back). Resolves to what
 /// the sheet pops with.
-Future<T?> showAppSheet<T>(BuildContext context, WidgetBuilder builder) =>
-    Navigator.of(context).push<T>(MaterialPageRoute<T>(builder: builder));
+Future<T?> showAppSheet<T>(BuildContext context, WidgetBuilder builder) {
+  _dropFocus();
+  return Navigator.of(context).push<T>(MaterialPageRoute<T>(builder: builder));
+}
+
+/// Takes the focus from the field being typed in, before a sheet covers it. The page would otherwise give it
+/// back as the sheet closes: the keyboard comes up again, and the page scrolls to a field the traveller had left.
+void _dropFocus() => FocusManager.instance.primaryFocus?.unfocus();
 
 /// A form or detail opened over a page: a back button, an icon tile with
 /// the title, scrolling content, and actions pinned at the bottom. The
@@ -187,34 +193,37 @@ class SheetChoice<T> {
 
 /// A short list of choices sliding up from the bottom, like "Take a photo"
 /// or "Pick from files". Resolves to the one picked, or null.
-Future<T?> showChoiceSheet<T>(BuildContext context, {String? title, required List<SheetChoice<T>> choices}) => showModalBottomSheet<T>(
-  context: context,
-  useSafeArea: true,
-  showDragHandle: true,
-  builder: (context) {
-    final c = context.c;
-    final t = context.t;
-    return Padding(
-      padding: EdgeInsets.fromLTRB(12, 0, 12, 12 + MediaQuery.paddingOf(context).bottom),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (title != null)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-              child: Text(title, style: t.section),
-            ),
-          for (final choice in choices)
-            ListTile(
-              leading: choice.icon == null ? null : Icon(choice.icon, color: choice.destructive ? c.danger : c.text2),
-              title: Text(choice.label, style: t.bodyStrong.copyWith(color: choice.destructive ? c.danger : c.text)),
-              subtitle: choice.subtitle == null ? null : Text(choice.subtitle!, style: t.caption),
-              minTileHeight: 56,
-              onTap: () => Navigator.pop(context, choice.value),
-            ),
-        ],
-      ),
-    );
-  },
-);
+Future<T?> showChoiceSheet<T>(BuildContext context, {String? title, required List<SheetChoice<T>> choices}) {
+  _dropFocus();
+  return showModalBottomSheet<T>(
+    context: context,
+    useSafeArea: true,
+    showDragHandle: true,
+    builder: (context) {
+      final c = context.c;
+      final t = context.t;
+      return Padding(
+        padding: EdgeInsets.fromLTRB(12, 0, 12, 12 + MediaQuery.paddingOf(context).bottom),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (title != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                child: Text(title, style: t.section),
+              ),
+            for (final choice in choices)
+              ListTile(
+                leading: choice.icon == null ? null : Icon(choice.icon, color: choice.destructive ? c.danger : c.text2),
+                title: Text(choice.label, style: t.bodyStrong.copyWith(color: choice.destructive ? c.danger : c.text)),
+                subtitle: choice.subtitle == null ? null : Text(choice.subtitle!, style: t.caption),
+                minTileHeight: 56,
+                onTap: () => Navigator.pop(context, choice.value),
+              ),
+          ],
+        ),
+      );
+    },
+  );
+}
