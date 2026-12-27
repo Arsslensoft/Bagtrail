@@ -2,96 +2,85 @@
 # versions it updates whole, is approved here and set to squash-merge once the main ruleset's required checks pass.
 #
 # The approval is the code owner's, given with DEPENDABOT_APPROVE_TOKEN (dependabot-automerge.yml). The job reads it
-# from the automation environment, which admits main alone (a pull_request_target run is main's), so that no
-# workflow on another branch holds a token that approves as the code owner: keep it there and as a Dependabot
-# secret, and never among the repository's own Actions secrets.
+# from the automation environment, which admits main alone, so that no workflow on another branch holds a token that
+# approves as the code owner: keep it there and as a Dependabot secret, and never among the repository's own Actions
+# secrets. That is why this is a daily run on main, which can be started by hand too, and not a run of the pull
+# request: GitHub does not start pull_request_target in a public repository.
 #
 # Nobody else's code is approved, and what a commit says of itself is not enough: GitHub's own squash of a pull
 # request the bot opened, in any repository, names the bot as its author and carries GitHub's signature, whatever
 # was on the branch. So every commit must be the bot's and signed, and the bot must be the one that pushed the
-# last of them. The approval and the merge name the commit that was checked.
-#
-# pull_request_target, so that the workflow is always main's own, never the pull request's. It checks out nothing
-# and runs no code of the pull request.
+# last of them. The approval and the merge name the commit that was checked. Nothing is checked out and no code of
+# a pull request runs.
 name: Renovate approval
 on:
-  pull_request_target: # zizmor: ignore[dangerous-triggers] nothing of the pull request is checked out or run
-    # labeled: Renovate adds its labels after opening the pull request
-    types: [opened, synchronize, reopened, labeled]
-    branches: [main]
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
 permissions: {}
 concurrency:
-  group: renovate-approve-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: renovate-approve
 jobs:
   approve:
     name: Approve
-    if: >-
-      github.event.pull_request.user.login == 'renovate[bot]' &&
-      contains(github.event.pull_request.labels.*.name, 'automerge') &&
-      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-26.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     environment: automation
     permissions:
       contents: write # turn on auto-merge, and read who pushed the branch
       pull-requests: write
     steps:
-      - name: Check that every commit is Renovate's own
+      - name: Check, approve and merge when the required checks pass
         env:
           GH_TOKEN: ${{ github.token }}
-          COMMITS_URL: repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/commits
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GH_REPO: ${{ github.repository }}
+          APPROVE_TOKEN: ${{ secrets.DEPENDABOT_APPROVE_TOKEN }}
         run: |
           set -euo pipefail
-          commits="$(gh api --paginate "$COMMITS_URL" \
-            --jq '.[] | [.sha, (.author.login == "renovate[bot]" and .committer.login == "web-flow" and .commit.verification.verified)] | @tsv')"
-          others="$(awk '$2 != "true" { print $1 }' <<<"$commits")"
-          if [ -n "$others" ]; then
-            echo "::error title=Renovate approval::commits not made and signed by Renovate, left for the code owner: ${others//$'\n'/ }"
+          if [ -z "$APPROVE_TOKEN" ]; then
+            echo "::error title=Renovate approval::DEPENDABOT_APPROVE_TOKEN is not set in the automation environment"
             exit 1
           fi
-          # A push since this run started has a run of its own
-          if [ "$(tail -n 1 <<<"$commits" | cut -f 1)" != "$HEAD_SHA" ]; then
-            echo "::error title=Renovate approval::$HEAD_SHA is no longer the pull request's last commit"
-            exit 1
-          fi
-      # The repository's own record of the push, which no commit can write for itself: GitHub's squash of anything can name
-      # the bot as its author and carry the same signature. It may trail the push by a moment, so it is asked for up to a
-      # minute
-      - name: Check that Renovate pushed the last commit
-        env:
-          GH_TOKEN: ${{ github.token }}
-          HEAD_REF: ${{ github.event.pull_request.head.ref }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          set -euo pipefail
-          for _ in 1 2 3 4 5 6; do
-            pushed="$(gh api -X GET "repos/$GITHUB_REPOSITORY/activity" -f ref="refs/heads/$HEAD_REF" -F per_page=1 \
-              --jq '.[0] | [.after, .actor.login] | @tsv')" || pushed=""
-            [[ "${pushed%%$'\t'*}" == "$HEAD_SHA" ]] && break
-            sleep 10
+          left() { echo "::error title=Renovate approval::#$1 is left for the code owner: $2"; exit 1; }
+
+          take() (
+            set -euo pipefail
+            pull="$(gh api "repos/$GH_REPO/pulls/$1")"
+            jq -e --arg repository "$GH_REPO" '
+              .state == "open" and .base.ref == "main" and .head.repo.full_name == $repository and
+              .user.login == "renovate[bot]" and any(.labels[]; .name == "automerge")
+            ' <<<"$pull" > /dev/null || left "$1" "it is not an open pull request of Renovate's with the label"
+            head="$(jq -r .head.sha <<<"$pull")"
+            ref="$(jq -r .head.ref <<<"$pull")"
+
+            commits="$(gh api --paginate "repos/$GH_REPO/pulls/$1/commits" \
+              --jq '.[] | [.sha, (.author.login == "renovate[bot]" and .committer.login == "web-flow" and .commit.verification.verified)] | @tsv')"
+            others="$(awk '$2 != "true" { print $1 }' <<<"$commits")"
+            if [ -n "$others" ]; then left "$1" "commits not made and signed by Renovate: ${others//$'\n'/ }"; fi
+            if [ "$(tail -n 1 <<<"$commits" | cut -f 1)" != "$head" ]; then left "$1" "the branch moved while it was read"; fi
+
+            # The repository's own record of the push, which no commit can write for itself
+            pushed="$(gh api -X GET "repos/$GH_REPO/activity" -f ref="refs/heads/$ref" -F per_page=1 \
+              --jq '.[0] | [.after, .actor.login] | @tsv')"
+            if [ "$pushed" != "$head"$'\t'"renovate[bot]" ]; then left "$1" "$head was not pushed by renovate[bot]"; fi
+
+            # By name (commit_id): a push that lands after the checks is not approved with what they saw
+            GH_TOKEN="$APPROVE_TOKEN" gh api --silent -X POST "repos/$GH_REPO/pulls/$1/reviews" \
+              -f event=APPROVE -f commit_id="$head"
+            gh pr merge --auto --squash --match-head-commit "$head" "$1"
+          )
+
+          # Those not approved yet
+          numbers="$(gh pr list --app renovate --label automerge --base main --state open --limit 100 \
+            --json number,reviewDecision --jq '.[] | select(.reviewDecision != "APPROVED") | .number')"
+          failed=0
+          for number in $numbers; do
+            echo "::group::Pull request $number"
+            set +e
+            take "$number"
+            status=$?
+            set -e
+            if [ "$status" -ne 0 ]; then failed=1; fi
+            echo "::endgroup::"
           done
-          if [[ "$pushed" != "$HEAD_SHA"$'\t'"renovate[bot]" ]]; then
-            echo "::error title=Renovate approval::$HEAD_SHA was not pushed to $HEAD_REF by renovate[bot], left for the code owner"
-            exit 1
-          fi
-      # By name (commit_id): a push that lands after the checks is not approved with what they saw
-      - name: Approve as the code owner
-        env:
-          GH_TOKEN: ${{ secrets.DEPENDABOT_APPROVE_TOKEN }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          set -euo pipefail
-          if [ -z "$GH_TOKEN" ]; then
-            echo "::error title=Renovate approval::DEPENDABOT_APPROVE_TOKEN is not set in the automation environment; approve this pull request by hand"
-            exit 1
-          fi
-          gh api --silent "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/reviews" -f event=APPROVE -f commit_id="$HEAD_SHA"
-      - name: Merge when the required checks pass
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: gh pr merge --auto --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
+          exit "$failed"
